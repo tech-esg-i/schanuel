@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Please cite this software and the OpenAI mathematics sources identified in upstream/ORIGIN.md."
+type: software
+title: "Schanuel’s conjecture in Lean: Tangent spaces and logarithmic jets"
+authors:
+  - family-names: Cheung
+    given-names: Kai
+    affiliation: ESG-i Research
+    email: kai.cheung@esg-i.com
+keywords:
+  - Schanuel's conjecture
+  - transcendence theory
+  - formal verification
+  - Lean

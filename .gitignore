@@ -1,0 +1,13 @@
+/results/
+__pycache__/
+*.py[cod]
+*.olean
+*.olean.*
+*.ilean
+*.ir
+/.lake/
+/.lsp/
+/.vscode/
+/.idea/
+.DS_Store
+*.zip
