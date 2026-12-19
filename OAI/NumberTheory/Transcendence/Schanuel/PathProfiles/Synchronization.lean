@@ -7,6 +7,7 @@ import OAI.NumberTheory.Transcendence.Schanuel.PathProfiles.Measurement
 import OAI.NumberTheory.Transcendence.Schanuel.Broadcast.RecordBounds
 import OAI.NumberTheory.Transcendence.Schanuel.Presentation.Permutation
 
+-- MathDB adaptation. Explicit proofs below replace the upstream tactic calls.
 /-!
 # Synchronization of site measurements
 
@@ -87,7 +88,26 @@ lemma AsymptoticImage.close (hx : AsymptoticImage T s g a x)
     ∀ᶠ i in f.V, dist (x i) (x' i) ≤ ε := by
   subst a'
   have id (i) : (p.pattern (f.n i)).embed (AddEquiv.refl (X i)).toEquiv = idG := by
-    door!
+    refine (
+        let cert11 := (@Schanuel.Calibration.SelectedScales.n (@p) (@f) (@i));
+        let cert12 := (@Schanuel.Calibration.Plan.sky (@p) cert11);
+        let cert15 := (@Schanuel.Calibration.Plan.pattern (@p) cert11);
+        let cert28 := ((inferInstance : (∀ (xarg1 : (@Schanuel.Calibration.SelectedScales.I (@p) (@f))),
+          (@Schanuel.Alphabet (@X (@xarg1))))) (@i));
+        let cert29 := (@Schanuel.Pattern.block ℕ cert12 cert15 (@X (@i)) cert28);
+        let cert45 := (@_root_.AddCommMagma.toAdd (@X (@i)) (@_root_.AddCommSemigroup.toAddCommMagma (@X (@i))
+          (@_root_.AddCommMonoid.toAddCommSemigroup (@X (@i)) (@_root_.AddCommGroup.toAddCommMonoid (@X (@i))
+          ((inferInstance : (∀ (xarg1 : (@Schanuel.Calibration.SelectedScales.I (@p) (@f))), (@_root_.AddCommGroup (@X
+          (@xarg1))))) (@i))))));
+        let cert49 := (@Schanuel.Pattern.embedEquiv ℕ cert12 cert15 (@X (@i)) (@X (@i)) cert28 cert28
+          (@_root_.AddEquiv.toEquiv (@X (@i)) (@X (@i)) cert45 cert45 (@_root_.AddEquiv.refl (@X (@i)) cert45)));
+        (@Schanuel.Presentation.MatrixIso.PermTrace.finish ℕ cert12 cert29 cert29 (@Schanuel.Presentation.MatrixIso.perm ℕ
+          cert12 cert29 cert29 cert49) (@Schanuel.Circuit.GateSystem.idG (@Schanuel.Presentation.ThermalReg ℕ cert12)
+          (@Schanuel.Presentation.MatrixIso.instGateSystemThermalReg ℕ cert12) cert29) cert49 (@fun (xarg1 : ℕ) =>
+          (@_root_.Equiv.refl (@Schanuel.Presentation.Frame.idx ℕ (@Schanuel.Presentation.Reg.toFrame ℕ
+          (@Schanuel.Presentation.ThermalReg.toReg ℕ cert12 cert29)) (@xarg1))))
+          (@Schanuel.Presentation.MatrixIso.PermTrace.leaf ℕ cert12 cert29 cert29 cert49)
+          (@Schanuel.Presentation.MatrixIso.perm_idG ℕ cert12 cert29) ?_))
     intros; rfl
   refine (hx.close_run hx' (fun _ => .refl _) a.relabel_refl
     (k := fun _ => idG) (fun i => by rw [id, seq_id, id_seq]) hε).mono fun i hi => ?_
@@ -290,7 +310,180 @@ lemma SiteEstimate.report (ht : SiteEstimate T s F t y) (hx : X.Valid F) :
       rw [cloth,body_stable (F s) size h x.tendsto shy] at q
       exact q
     · intro i
-      door!
+      refine (
+          let cert12 := (@Schanuel.Calibration.SelectedScales.n (@p) (@f) (@i));
+          let cert13 := (@Schanuel.Calibration.Plan.sky (@p) cert12);
+          let cert16 := (@Schanuel.Calibration.Plan.pattern (@p) cert12);
+          let cert23 := (@Schanuel.PathProfiles.photo (@p) (@f) (@d) (@ι) (@R) (@i));
+          let cert24 := (@_root_.Prod cert23 cert23);
+          let cert32 := (@Schanuel.Pattern.block ℕ cert13 cert16 cert24 (@Schanuel.Alphabet.instProd cert23 cert23
+            (inferInstance : Alphabet (Ix d ι → Line (band p R (f.n i)))) (inferInstance : Alphabet (Ix d ι → Line (band p R
+            (f.n i))))));
+          let cert39 := (@Schanuel.Specialization.band (@p) (@R));
+          let cert41 := (@Schanuel.Calibration.Rack.post (@Schanuel.PathTransport.duoRack (@d) (@ι) (inferInstanceAs
+            (@_root_.Fintype (@ι))) (inferInstanceAs (@_root_.DecidableEq (@ι))) cert39) (@p) cert12);
+          let cert44 := (@Schanuel.Presentation.ThermalReg ℕ cert13);
+          let cert46 := (@Schanuel.Presentation.MatrixIso.instGateSystemThermalReg ℕ cert13);
+          let cert50 := (@Schanuel.PathProfiles.ticker (@d) (@ι) cert39);
+          let cert55 := (@fun (xarg1 : ℕ) => (@Schanuel.PathTransport.Speed.instFintypeComplexDigitsIx (@ι) (inferInstanceAs
+            (@_root_.Fintype (@ι))) (inferInstanceAs (@_root_.DecidableEq (@ι))) (@d) (@Schanuel.Specialization.band (@p)
+            (@R) (@xarg1))));
+          let cert65 := (@fun (xarg1 : ℕ) => let cert64 := (@fun (xarg2 : (@Schanuel.PathProfiles.ticker (@d) (@ι) cert39
+            (@xarg1))) => (@fun (xarg3 : (@Schanuel.PathProfiles.ticker (@d) (@ι) cert39 (@xarg1))) =>
+            (@Schanuel.PathTransport.Speed.instDecidableEqComplexDigitsIx (@ι) (inferInstanceAs (@_root_.Fintype (@ι)))
+            (inferInstanceAs (@_root_.DecidableEq (@ι))) (@d) (@Schanuel.Specialization.band (@p) (@R) (@xarg1)) (@xarg2)
+            (@xarg3))));
+          cert64);
+          let cert69 := (@Schanuel.Calibration.Rack.post (@Schanuel.Calibration.bandRack cert50 cert55 cert65 (fun (n : ℕ) =>
+            (inferInstance : Nonempty (Ix d ι → Line (band p R n))))) (@p) cert12);
+          let cert70 := (@Schanuel.Circuit.GateSystem.pair cert44 cert46 cert69 cert69);
+          let cert71 := (@Schanuel.Pattern.block ℕ cert13 cert16 cert23 (inferInstance : Alphabet (Ix d ι → Line (band p R
+            (f.n i)))));
+          let cert72 := (@Schanuel.Circuit.GateSystem.pair cert44 cert46 cert71 cert71);
+          let cert76 := (@Schanuel.Pattern.zipEquiv ℕ cert13 cert16 cert23 cert23 (inferInstance : Alphabet (Ix d ι → Line
+            (band p R (f.n i)))) (inferInstance : Alphabet (Ix d ι → Line (band p R (f.n i)))));
+          let cert77 := (@Schanuel.Presentation.MatrixIso.perm ℕ cert13 cert72 cert32 cert76);
+          let cert78 := (@Schanuel.Circuit.GateSystem.invG cert44 cert46 cert72 cert32 cert77);
+          let cert84 := (@Schanuel.Calibration.Rack.post (@Schanuel.Calibration.Plan.block (@p) cert50 (fun (n : ℕ) =>
+            (inferInstance : Alphabet (Ix d ι → Line (band p R n))))) (@p) cert12);
+          let cert86 := (@Schanuel.Calibration.Plan.readLabel (@p) cert50 (fun (n : ℕ) => (inferInstance : Alphabet (Ix d ι →
+            Line (band p R n)))) cert55 cert65 (fun (n : ℕ) => (inferInstance : Nonempty (Ix d ι → Line (band p R n))))
+            cert12);
+          let cert87 := (@Schanuel.Presentation.MatrixIso.perm ℕ cert13 cert84 cert69 cert86);
+          let cert88 := (@Schanuel.Circuit.GateSystem.par cert44 cert46 cert84 cert84 cert69 cert69 cert87 cert87);
+          let cert89 := (@Schanuel.Circuit.GateSystem.seq cert44 cert46 cert32 cert72 cert70 cert78 cert88);
+          let cert93 := (@Schanuel.Specialization.band (@p) (@R) cert12);
+          let cert103 := (@fun (xarg1 : ℕ) => let cert102 := (@Schanuel.PathTransport.pairPerm (@P) (@d) cert93
+            (@Schanuel.Calibration.Site (@xarg1)) (@ι) (inferInstanceAs (@_root_.Fintype (@ι))) (inferInstanceAs
+            (@_root_.DecidableEq (@ι))) (@j) (@a (@i)));
+          cert102);
+          let cert104 := (@Schanuel.Presentation.MatrixIso.perm ℕ cert13 cert41 cert41 cert103);
+          let cert108 := (@Schanuel.Holonomy.Ix (@d) (@ι));
+          let cert114 := (@Schanuel.Holonomy.W (@d));
+          let cert10 := (@Schanuel.Calibration.SelectedScales.I (@p) (@f));
+          let cert135 := (@Schanuel.Alphabet.instForallOfFinite cert108 (@fun (xarg1 : cert108) => (@Schanuel.Line cert93))
+            (@_root_.Pi.finite (@ι) (@fun (xarg1 : (@ι)) => cert114) (@_root_.Finite.of_fintype (@ι) (inferInstanceAs
+            (@_root_.Fintype (@ι)))) (@fun (xarg1 : (@ι)) => (@_root_.Finite.of_fintype cert114
+            (@Curves.instFintypeWordOfFinite (@_root_.Bool) (@d) (@_root_.Bool.instFinite))))) (@fun (xarg1 : cert108) =>
+            ((@fun (xarg2 : cert10) => let cert127 := (@Schanuel.Specialization.band (@p) (@R)
+            (@Schanuel.Calibration.SelectedScales.n (@p) (@f) (@xarg2)));
+          let cert128 := (@Schanuel.Bits cert127);
+          let cert130 := (@Schanuel.Alphabet.instZModHPowNatOfNat cert127);
+          (@Schanuel.Alphabet.instProd cert128 cert128 cert130 cert130)) (@i))));
+          let cert136 := (@Schanuel.Alphabet.instProd cert23 cert23 cert135 cert135);
+          let cert137 := (@Schanuel.Pattern.block ℕ cert13 cert16 cert24 cert136);
+          let cert161 := (@_root_.OAI.Analysis.Scale.U cert10 (@Schanuel.Growth.ScaledFamily.toScale cert10
+            (@Schanuel.DiskDiagram.DiagramScale.batch cert10 (@Schanuel.Calibration.Plan.P (@p))
+            (@Schanuel.Calibration.SelectedScales.venue (@p) (@f) (@A)) (@s))));
+          let cert163 := (@Schanuel.Specialization.ramp (@p) (@f));
+          let cert164 := (@Schanuel.MovingFlags.screen cert10 cert161 cert163 (@R) (@i));
+          let cert165 := (@Schanuel.ComplexDigits cert164 cert108);
+          let cert195 := (@_root_.Pi.addCommGroup cert108 (@fun (xarg1 : cert108) => (@Schanuel.Line cert164)) (@fun (xarg1 :
+            cert108) => ((@fun (xarg2 : cert10) => let cert169 := (@Schanuel.MovingFlags.screen cert10 cert161 cert163 (@R)
+            (@xarg2));
+          let cert170 := (@Schanuel.Bits cert169);
+          let cert190 := (@_root_.Ring.toAddCommGroup cert170 (@_root_.CommRing.toRing cert170 (@_root_.ZMod.commRing
+            (@_root_.HPow.hPow ℕ ℕ ℕ (@_root_.instHPow ℕ ℕ (@_root_.NPow.toPow ℕ (@_root_.Monoid.toNPow ℕ
+            (@_root_.Nat.instMonoid)))) (nat_lit 2) cert169))));
+          (@_root_.Prod.instAddCommGroup cert170 cert170 cert190 cert190)) (@i))));
+          let cert200 := (@_root_.AddCommMagma.toAdd cert24 (@_root_.AddCommSemigroup.toAddCommMagma cert24
+            (@_root_.AddCommMonoid.toAddCommSemigroup cert24 (@_root_.AddCommGroup.toAddCommMonoid cert24
+            (@_root_.Prod.instAddCommGroup cert165 cert165 cert195 cert195)))));
+          let cert203 := (@_root_.AddEquiv.toEquiv cert24 cert24 cert200 cert200 (@Schanuel.PathProfiles.pairAdd (@P) (@d)
+            (@ι) (inferInstanceAs (@_root_.Fintype (@ι))) (inferInstanceAs (@_root_.DecidableEq (@ι))) cert93 (@j) (@a
+            (@i))));
+          let cert204 := (@Schanuel.Pattern.embedEquiv ℕ cert13 cert16 cert24 cert24 cert136 cert136 cert203);
+          let cert205 := (@Schanuel.Presentation.MatrixIso.perm ℕ cert13 cert137 cert137 cert204);
+          let cert245 := (@fun (xarg1 : ℕ) => let cert213 := (@Schanuel.Presentation.Frame.idx ℕ
+            (@Schanuel.Presentation.Reg.toFrame ℕ (@Schanuel.Presentation.ThermalReg.toReg ℕ cert13 cert32)) (@xarg1));
+          let cert222 := (@Schanuel.Presentation.Frame.idx ℕ (@Schanuel.Presentation.Reg.toFrame ℕ
+            (@Schanuel.Presentation.ThermalReg.toReg ℕ cert13 cert72)) (@xarg1));
+          let cert216 := (@Schanuel.Presentation.Frame.idx ℕ (@Schanuel.Presentation.Reg.toFrame ℕ
+            (@Schanuel.Presentation.ThermalReg.toReg ℕ cert13 cert70)) (@xarg1));
+          let cert225 := (@_root_.Equiv.symm cert222 cert213 (@Schanuel.Pattern.zipEquiv ℕ cert13 cert16 cert23 cert23
+            (inferInstance : Alphabet (Ix d ι → Line (band p R (f.n i)))) (inferInstance : Alphabet (Ix d ι → Line (band p R
+            (f.n i)))) (@xarg1)));
+          let cert229 := (@Schanuel.Presentation.Frame.idx ℕ (@Schanuel.Presentation.Reg.toFrame ℕ
+            (@Schanuel.Presentation.ThermalReg.toReg ℕ cert13 cert84)) (@xarg1));
+          let cert232 := (@Schanuel.Presentation.Frame.idx ℕ (@Schanuel.Presentation.Reg.toFrame ℕ
+            (@Schanuel.Presentation.ThermalReg.toReg ℕ cert13 cert69)) (@xarg1));
+          let cert233 := (@Schanuel.Calibration.Plan.readLabel (@p) cert50 (fun (n : ℕ) => (inferInstance : Alphabet (Ix d ι
+            → Line (band p R n)))) cert55 cert65 (fun (n : ℕ) => (inferInstance : Nonempty (Ix d ι → Line (band p R n))))
+            cert12 (@xarg1));
+          let cert234 := (@_root_.Equiv.prodCongr cert229 cert232 cert229 cert232 cert233 cert233);
+          let cert235 := (@_root_.Equiv.trans cert213 cert222 cert216 cert225 cert234);
+          cert235);
+          let cert253 := (@Schanuel.Presentation.MatrixIso.PermTrace.leaf ℕ cert13 cert84 cert69 cert86);
+          let cert255 := (@Schanuel.Presentation.MatrixIso.PermTrace.stepSeq ℕ cert13 cert32 cert72 cert70 cert78 cert88
+            (@fun (xarg1 : ℕ) => let cert222 := (@Schanuel.Presentation.Frame.idx ℕ (@Schanuel.Presentation.Reg.toFrame ℕ
+            (@Schanuel.Presentation.ThermalReg.toReg ℕ cert13 cert72)) (@xarg1));
+          let cert213 := (@Schanuel.Presentation.Frame.idx ℕ (@Schanuel.Presentation.Reg.toFrame ℕ
+            (@Schanuel.Presentation.ThermalReg.toReg ℕ cert13 cert32)) (@xarg1));
+          let cert225 := (@_root_.Equiv.symm cert222 cert213 (@Schanuel.Pattern.zipEquiv ℕ cert13 cert16 cert23 cert23
+            (inferInstance : Alphabet (Ix d ι → Line (band p R (f.n i)))) (inferInstance : Alphabet (Ix d ι → Line (band p R
+            (f.n i)))) (@xarg1)));
+          cert225) (@fun (xarg1 : ℕ) => let cert229 := (@Schanuel.Presentation.Frame.idx ℕ
+            (@Schanuel.Presentation.Reg.toFrame ℕ (@Schanuel.Presentation.ThermalReg.toReg ℕ cert13 cert84)) (@xarg1));
+          let cert232 := (@Schanuel.Presentation.Frame.idx ℕ (@Schanuel.Presentation.Reg.toFrame ℕ
+            (@Schanuel.Presentation.ThermalReg.toReg ℕ cert13 cert69)) (@xarg1));
+          let cert233 := (@Schanuel.Calibration.Plan.readLabel (@p) cert50 (fun (n : ℕ) => (inferInstance : Alphabet (Ix d ι
+            → Line (band p R n)))) cert55 cert65 (fun (n : ℕ) => (inferInstance : Nonempty (Ix d ι → Line (band p R n))))
+            cert12 (@xarg1));
+          let cert234 := (@_root_.Equiv.prodCongr cert229 cert232 cert229 cert232 cert233 cert233);
+          cert234) (@Schanuel.Presentation.MatrixIso.PermTrace.stepInv ℕ cert13 cert72 cert32 cert77 cert76
+            (@Schanuel.Presentation.MatrixIso.PermTrace.leaf ℕ cert13 cert72 cert32 cert76))
+            (@Schanuel.Presentation.MatrixIso.PermTrace.stepPar ℕ cert13 cert84 cert69 cert84 cert69 cert87 cert87 cert86
+            cert86 cert253 cert253));
+          (@Schanuel.Presentation.MatrixIso.PermTrace.finish ℕ cert13 cert32 cert41 (@Schanuel.Circuit.GateSystem.seq cert44
+            cert46 cert32 cert70 cert41 cert89 cert104) (@Schanuel.Circuit.GateSystem.seq cert44 cert46 cert137 cert137
+            cert70 cert205 cert89) (@fun (xarg1 : ℕ) => let cert213 := (@Schanuel.Presentation.Frame.idx ℕ
+            (@Schanuel.Presentation.Reg.toFrame ℕ (@Schanuel.Presentation.ThermalReg.toReg ℕ cert13 cert32)) (@xarg1));
+          let cert216 := (@Schanuel.Presentation.Frame.idx ℕ (@Schanuel.Presentation.Reg.toFrame ℕ
+            (@Schanuel.Presentation.ThermalReg.toReg ℕ cert13 cert70)) (@xarg1));
+          let cert222 := (@Schanuel.Presentation.Frame.idx ℕ (@Schanuel.Presentation.Reg.toFrame ℕ
+            (@Schanuel.Presentation.ThermalReg.toReg ℕ cert13 cert72)) (@xarg1));
+          let cert225 := (@_root_.Equiv.symm cert222 cert213 (@Schanuel.Pattern.zipEquiv ℕ cert13 cert16 cert23 cert23
+            (inferInstance : Alphabet (Ix d ι → Line (band p R (f.n i)))) (inferInstance : Alphabet (Ix d ι → Line (band p R
+            (f.n i)))) (@xarg1)));
+          let cert229 := (@Schanuel.Presentation.Frame.idx ℕ (@Schanuel.Presentation.Reg.toFrame ℕ
+            (@Schanuel.Presentation.ThermalReg.toReg ℕ cert13 cert84)) (@xarg1));
+          let cert232 := (@Schanuel.Presentation.Frame.idx ℕ (@Schanuel.Presentation.Reg.toFrame ℕ
+            (@Schanuel.Presentation.ThermalReg.toReg ℕ cert13 cert69)) (@xarg1));
+          let cert233 := (@Schanuel.Calibration.Plan.readLabel (@p) cert50 (fun (n : ℕ) => (inferInstance : Alphabet (Ix d ι
+            → Line (band p R n)))) cert55 cert65 (fun (n : ℕ) => (inferInstance : Nonempty (Ix d ι → Line (band p R n))))
+            cert12 (@xarg1));
+          let cert234 := (@_root_.Equiv.prodCongr cert229 cert232 cert229 cert232 cert233 cert233);
+          let cert235 := (@_root_.Equiv.trans cert213 cert222 cert216 cert225 cert234);
+          let cert102 := (@Schanuel.PathTransport.pairPerm (@P) (@d) cert93 (@Schanuel.Calibration.Site (@xarg1)) (@ι)
+            (inferInstanceAs (@_root_.Fintype (@ι))) (inferInstanceAs (@_root_.DecidableEq (@ι))) (@j) (@a (@i)));
+          (@_root_.Equiv.trans cert213 cert216 (@Schanuel.Presentation.Frame.idx ℕ (@Schanuel.Presentation.Reg.toFrame ℕ
+            (@Schanuel.Presentation.ThermalReg.toReg ℕ cert13 cert41)) (@xarg1)) cert235 cert102)) (@fun (xarg1 : ℕ) => let
+            cert240 := (@Schanuel.Presentation.Frame.idx ℕ (@Schanuel.Presentation.Reg.toFrame ℕ
+            (@Schanuel.Presentation.ThermalReg.toReg ℕ cert13 cert137)) (@xarg1));
+          let cert216 := (@Schanuel.Presentation.Frame.idx ℕ (@Schanuel.Presentation.Reg.toFrame ℕ
+            (@Schanuel.Presentation.ThermalReg.toReg ℕ cert13 cert70)) (@xarg1));
+          let cert213 := (@Schanuel.Presentation.Frame.idx ℕ (@Schanuel.Presentation.Reg.toFrame ℕ
+            (@Schanuel.Presentation.ThermalReg.toReg ℕ cert13 cert32)) (@xarg1));
+          let cert222 := (@Schanuel.Presentation.Frame.idx ℕ (@Schanuel.Presentation.Reg.toFrame ℕ
+            (@Schanuel.Presentation.ThermalReg.toReg ℕ cert13 cert72)) (@xarg1));
+          let cert225 := (@_root_.Equiv.symm cert222 cert213 (@Schanuel.Pattern.zipEquiv ℕ cert13 cert16 cert23 cert23
+            (inferInstance : Alphabet (Ix d ι → Line (band p R (f.n i)))) (inferInstance : Alphabet (Ix d ι → Line (band p R
+            (f.n i)))) (@xarg1)));
+          let cert229 := (@Schanuel.Presentation.Frame.idx ℕ (@Schanuel.Presentation.Reg.toFrame ℕ
+            (@Schanuel.Presentation.ThermalReg.toReg ℕ cert13 cert84)) (@xarg1));
+          let cert232 := (@Schanuel.Presentation.Frame.idx ℕ (@Schanuel.Presentation.Reg.toFrame ℕ
+            (@Schanuel.Presentation.ThermalReg.toReg ℕ cert13 cert69)) (@xarg1));
+          let cert233 := (@Schanuel.Calibration.Plan.readLabel (@p) cert50 (fun (n : ℕ) => (inferInstance : Alphabet (Ix d ι
+            → Line (band p R n)))) cert55 cert65 (fun (n : ℕ) => (inferInstance : Nonempty (Ix d ι → Line (band p R n))))
+            cert12 (@xarg1));
+          let cert234 := (@_root_.Equiv.prodCongr cert229 cert232 cert229 cert232 cert233 cert233);
+          let cert235 := (@_root_.Equiv.trans cert213 cert222 cert216 cert225 cert234);
+          (@_root_.Equiv.trans cert240 cert240 cert216 (@Schanuel.Pattern.embedEquiv ℕ cert13 cert16 cert24 cert24 cert136
+            cert136 cert203 (@xarg1)) cert235)) (@Schanuel.Presentation.MatrixIso.PermTrace.stepSeq ℕ cert13 cert32 cert70
+            cert41 cert89 cert104 cert245 cert103 cert255 (@Schanuel.Presentation.MatrixIso.PermTrace.leaf ℕ cert13 cert41
+            cert41 cert103)) (@Schanuel.Presentation.MatrixIso.PermTrace.stepSeq ℕ cert13 cert137 cert137 cert70 cert205
+            cert89 cert204 cert245 (@Schanuel.Presentation.MatrixIso.PermTrace.leaf ℕ cert13 cert137 cert137 cert204)
+            cert255) ?_))
       intros
       rfl
 
@@ -320,14 +513,358 @@ theorem SiteStates.Valid.contract [∀ i s, (E i s).Kit] [HasMarkedCover] [Cauch
     refine st.close_run st (fun i => cableAdd _ u v)
       (relabel_cable (F s) size (calm x.tendsto) u v green) ?_ hε
     intro i
-    door!
+    refine (
+        let cert12 := (@Schanuel.Calibration.SelectedScales.n (@p) (@f) (@i));
+        let cert13 := (@Schanuel.Calibration.Plan.sky (@p) cert12);
+        let cert16 := (@Schanuel.Calibration.Plan.pattern (@p) cert12);
+        let cert23 := (@Schanuel.PathProfiles.photo (@p) (@f) (@d) (@ι) (@R) (@i));
+        let cert24 := (@_root_.Prod cert23 cert23);
+        let cert32 := (@Schanuel.Pattern.block ℕ cert13 cert16 cert24 (@Schanuel.Alphabet.instProd cert23 cert23
+          (inferInstance : Alphabet (Ix d ι → Line (band p R (f.n i)))) (inferInstance : Alphabet (Ix d ι → Line (band p R
+          (f.n i))))));
+        let cert39 := (@Schanuel.Specialization.band (@p) (@R));
+        let cert41 := (@Schanuel.Calibration.Rack.post (@Schanuel.PathTransport.duoRack (@d) (@ι) (inferInstanceAs
+          (@_root_.Fintype (@ι))) (inferInstanceAs (@_root_.DecidableEq (@ι))) cert39) (@p) cert12);
+        let cert44 := (@Schanuel.Presentation.ThermalReg ℕ cert13);
+        let cert46 := (@Schanuel.Presentation.MatrixIso.instGateSystemThermalReg ℕ cert13);
+        let cert50 := (@Schanuel.PathProfiles.ticker (@d) (@ι) cert39);
+        let cert55 := (@fun (xarg1 : ℕ) => (@Schanuel.PathTransport.Speed.instFintypeComplexDigitsIx (@ι) (inferInstanceAs
+          (@_root_.Fintype (@ι))) (inferInstanceAs (@_root_.DecidableEq (@ι))) (@d) (@Schanuel.Specialization.band (@p)
+          (@R) (@xarg1))));
+        let cert65 := (@fun (xarg1 : ℕ) => let cert64 := (@fun (xarg2 : (@Schanuel.PathProfiles.ticker (@d) (@ι) cert39
+          (@xarg1))) => (@fun (xarg3 : (@Schanuel.PathProfiles.ticker (@d) (@ι) cert39 (@xarg1))) =>
+          (@Schanuel.PathTransport.Speed.instDecidableEqComplexDigitsIx (@ι) (inferInstanceAs (@_root_.Fintype (@ι)))
+          (inferInstanceAs (@_root_.DecidableEq (@ι))) (@d) (@Schanuel.Specialization.band (@p) (@R) (@xarg1)) (@xarg2)
+          (@xarg3))));
+        cert64);
+        let cert69 := (@Schanuel.Calibration.Rack.post (@Schanuel.Calibration.bandRack cert50 cert55 cert65 (fun (n : ℕ) =>
+          (inferInstance : Nonempty (Ix d ι → Line (band p R n))))) (@p) cert12);
+        let cert70 := (@Schanuel.Circuit.GateSystem.pair cert44 cert46 cert69 cert69);
+        let cert71 := (@Schanuel.Pattern.block ℕ cert13 cert16 cert23 (inferInstance : Alphabet (Ix d ι → Line (band p R
+          (f.n i)))));
+        let cert72 := (@Schanuel.Circuit.GateSystem.pair cert44 cert46 cert71 cert71);
+        let cert76 := (@Schanuel.Pattern.zipEquiv ℕ cert13 cert16 cert23 cert23 (inferInstance : Alphabet (Ix d ι → Line
+          (band p R (f.n i)))) (inferInstance : Alphabet (Ix d ι → Line (band p R (f.n i)))));
+        let cert77 := (@Schanuel.Presentation.MatrixIso.perm ℕ cert13 cert72 cert32 cert76);
+        let cert78 := (@Schanuel.Circuit.GateSystem.invG cert44 cert46 cert72 cert32 cert77);
+        let cert84 := (@Schanuel.Calibration.Rack.post (@Schanuel.Calibration.Plan.block (@p) cert50 (fun (n : ℕ) =>
+          (inferInstance : Alphabet (Ix d ι → Line (band p R n))))) (@p) cert12);
+        let cert86 := (@Schanuel.Calibration.Plan.readLabel (@p) cert50 (fun (n : ℕ) => (inferInstance : Alphabet (Ix d ι →
+          Line (band p R n)))) cert55 cert65 (fun (n : ℕ) => (inferInstance : Nonempty (Ix d ι → Line (band p R n))))
+          cert12);
+        let cert87 := (@Schanuel.Presentation.MatrixIso.perm ℕ cert13 cert84 cert69 cert86);
+        let cert88 := (@Schanuel.Circuit.GateSystem.par cert44 cert46 cert84 cert84 cert69 cert69 cert87 cert87);
+        let cert89 := (@Schanuel.Circuit.GateSystem.seq cert44 cert46 cert32 cert72 cert70 cert78 cert88);
+        let cert91 := (@Schanuel.Specialization.band (@p) (@R) cert12);
+        let cert95 := (@Schanuel.Holonomy.Ix (@d) (@ι));
+        let cert98 := (@Schanuel.Holonomy.W (@d));
+        let cert99 := (@fun (xarg2 : (@ι)) => cert98);
+        let cert103 := (@Curves.instFintypeWordOfFinite (@_root_.Bool) (@d) (@_root_.Bool.instFinite));
+        let cert111 := (@fun (xarg1 : ℕ) => let cert110 := (@Schanuel.PathTransport.cable cert91
+          (@Schanuel.Calibration.Site (@xarg1)) cert95 (@_root_.Pi.instFintype (@ι) cert99 (inferInstanceAs
+          (@_root_.DecidableEq (@ι))) (inferInstanceAs (@_root_.Fintype (@ι))) (@fun (xarg2 : (@ι)) => cert103)) (@u) (@v));
+        cert110);
+        let cert112 := (@Schanuel.Presentation.MatrixIso.perm ℕ cert13 cert41 cert41 cert111);
+        let cert10 := (@Schanuel.Calibration.SelectedScales.I (@p) (@f));
+        let cert134 := (@Schanuel.Alphabet.instForallOfFinite cert95 (@fun (xarg1 : cert95) => (@Schanuel.Line cert91))
+          (@_root_.Pi.finite (@ι) cert99 (@_root_.Finite.of_fintype (@ι) (inferInstanceAs (@_root_.Fintype (@ι)))) (@fun
+          (xarg1 : (@ι)) => (@_root_.Finite.of_fintype cert98 cert103))) (@fun (xarg1 : cert95) => ((@fun (xarg2 : cert10)
+          => let cert126 := (@Schanuel.Specialization.band (@p) (@R) (@Schanuel.Calibration.SelectedScales.n (@p) (@f)
+          (@xarg2)));
+        let cert127 := (@Schanuel.Bits cert126);
+        let cert129 := (@Schanuel.Alphabet.instZModHPowNatOfNat cert126);
+        (@Schanuel.Alphabet.instProd cert127 cert127 cert129 cert129)) (@i))));
+        let cert135 := (@Schanuel.Alphabet.instProd cert23 cert23 cert134 cert134);
+        let cert136 := (@Schanuel.Pattern.block ℕ cert13 cert16 cert24 cert135);
+        let cert160 := (@_root_.OAI.Analysis.Scale.U cert10 (@Schanuel.Growth.ScaledFamily.toScale cert10
+          (@Schanuel.DiskDiagram.DiagramScale.batch cert10 (@Schanuel.Calibration.Plan.P (@p))
+          (@Schanuel.Calibration.SelectedScales.venue (@p) (@f) (@A)) (@s))));
+        let cert162 := (@Schanuel.Specialization.ramp (@p) (@f));
+        let cert163 := (@Schanuel.MovingFlags.screen cert10 cert160 cert162 (@R) (@i));
+        let cert164 := (@Schanuel.ComplexDigits cert163 cert95);
+        let cert194 := (@_root_.Pi.addCommGroup cert95 (@fun (xarg1 : cert95) => (@Schanuel.Line cert163)) (@fun (xarg1 :
+          cert95) => ((@fun (xarg2 : cert10) => let cert168 := (@Schanuel.MovingFlags.screen cert10 cert160 cert162 (@R)
+          (@xarg2));
+        let cert169 := (@Schanuel.Bits cert168);
+        let cert189 := (@_root_.Ring.toAddCommGroup cert169 (@_root_.CommRing.toRing cert169 (@_root_.ZMod.commRing
+          (@_root_.HPow.hPow ℕ ℕ ℕ (@_root_.instHPow ℕ ℕ (@_root_.NPow.toPow ℕ (@_root_.Monoid.toNPow ℕ
+          (@_root_.Nat.instMonoid)))) (nat_lit 2) cert168))));
+        (@_root_.Prod.instAddCommGroup cert169 cert169 cert189 cert189)) (@i))));
+        let cert199 := (@_root_.AddCommMagma.toAdd cert24 (@_root_.AddCommSemigroup.toAddCommMagma cert24
+          (@_root_.AddCommMonoid.toAddCommSemigroup cert24 (@_root_.AddCommGroup.toAddCommMonoid cert24
+          (@_root_.Prod.instAddCommGroup cert164 cert164 cert194 cert194)))));
+        let cert202 := (@_root_.AddEquiv.toEquiv cert24 cert24 cert199 cert199 (@Schanuel.PathProfiles.cableAdd (@d) (@ι)
+          (inferInstanceAs (@_root_.Fintype (@ι))) (inferInstanceAs (@_root_.DecidableEq (@ι))) cert91 (@u) (@v)));
+        let cert203 := (@Schanuel.Pattern.embedEquiv ℕ cert13 cert16 cert24 cert24 cert135 cert135 cert202);
+        let cert204 := (@Schanuel.Presentation.MatrixIso.perm ℕ cert13 cert136 cert136 cert203);
+        let cert244 := (@fun (xarg1 : ℕ) => let cert212 := (@Schanuel.Presentation.Frame.idx ℕ
+          (@Schanuel.Presentation.Reg.toFrame ℕ (@Schanuel.Presentation.ThermalReg.toReg ℕ cert13 cert32)) (@xarg1));
+        let cert221 := (@Schanuel.Presentation.Frame.idx ℕ (@Schanuel.Presentation.Reg.toFrame ℕ
+          (@Schanuel.Presentation.ThermalReg.toReg ℕ cert13 cert72)) (@xarg1));
+        let cert215 := (@Schanuel.Presentation.Frame.idx ℕ (@Schanuel.Presentation.Reg.toFrame ℕ
+          (@Schanuel.Presentation.ThermalReg.toReg ℕ cert13 cert70)) (@xarg1));
+        let cert224 := (@_root_.Equiv.symm cert221 cert212 (@Schanuel.Pattern.zipEquiv ℕ cert13 cert16 cert23 cert23
+          (inferInstance : Alphabet (Ix d ι → Line (band p R (f.n i)))) (inferInstance : Alphabet (Ix d ι → Line (band p R
+          (f.n i)))) (@xarg1)));
+        let cert228 := (@Schanuel.Presentation.Frame.idx ℕ (@Schanuel.Presentation.Reg.toFrame ℕ
+          (@Schanuel.Presentation.ThermalReg.toReg ℕ cert13 cert84)) (@xarg1));
+        let cert231 := (@Schanuel.Presentation.Frame.idx ℕ (@Schanuel.Presentation.Reg.toFrame ℕ
+          (@Schanuel.Presentation.ThermalReg.toReg ℕ cert13 cert69)) (@xarg1));
+        let cert232 := (@Schanuel.Calibration.Plan.readLabel (@p) cert50 (fun (n : ℕ) => (inferInstance : Alphabet (Ix d ι
+          → Line (band p R n)))) cert55 cert65 (fun (n : ℕ) => (inferInstance : Nonempty (Ix d ι → Line (band p R n))))
+          cert12 (@xarg1));
+        let cert233 := (@_root_.Equiv.prodCongr cert228 cert231 cert228 cert231 cert232 cert232);
+        let cert234 := (@_root_.Equiv.trans cert212 cert221 cert215 cert224 cert233);
+        cert234);
+        let cert252 := (@Schanuel.Presentation.MatrixIso.PermTrace.leaf ℕ cert13 cert84 cert69 cert86);
+        let cert254 := (@Schanuel.Presentation.MatrixIso.PermTrace.stepSeq ℕ cert13 cert32 cert72 cert70 cert78 cert88
+          (@fun (xarg1 : ℕ) => let cert221 := (@Schanuel.Presentation.Frame.idx ℕ (@Schanuel.Presentation.Reg.toFrame ℕ
+          (@Schanuel.Presentation.ThermalReg.toReg ℕ cert13 cert72)) (@xarg1));
+        let cert212 := (@Schanuel.Presentation.Frame.idx ℕ (@Schanuel.Presentation.Reg.toFrame ℕ
+          (@Schanuel.Presentation.ThermalReg.toReg ℕ cert13 cert32)) (@xarg1));
+        let cert224 := (@_root_.Equiv.symm cert221 cert212 (@Schanuel.Pattern.zipEquiv ℕ cert13 cert16 cert23 cert23
+          (inferInstance : Alphabet (Ix d ι → Line (band p R (f.n i)))) (inferInstance : Alphabet (Ix d ι → Line (band p R
+          (f.n i)))) (@xarg1)));
+        cert224) (@fun (xarg1 : ℕ) => let cert228 := (@Schanuel.Presentation.Frame.idx ℕ
+          (@Schanuel.Presentation.Reg.toFrame ℕ (@Schanuel.Presentation.ThermalReg.toReg ℕ cert13 cert84)) (@xarg1));
+        let cert231 := (@Schanuel.Presentation.Frame.idx ℕ (@Schanuel.Presentation.Reg.toFrame ℕ
+          (@Schanuel.Presentation.ThermalReg.toReg ℕ cert13 cert69)) (@xarg1));
+        let cert232 := (@Schanuel.Calibration.Plan.readLabel (@p) cert50 (fun (n : ℕ) => (inferInstance : Alphabet (Ix d ι
+          → Line (band p R n)))) cert55 cert65 (fun (n : ℕ) => (inferInstance : Nonempty (Ix d ι → Line (band p R n))))
+          cert12 (@xarg1));
+        let cert233 := (@_root_.Equiv.prodCongr cert228 cert231 cert228 cert231 cert232 cert232);
+        cert233) (@Schanuel.Presentation.MatrixIso.PermTrace.stepInv ℕ cert13 cert72 cert32 cert77 cert76
+          (@Schanuel.Presentation.MatrixIso.PermTrace.leaf ℕ cert13 cert72 cert32 cert76))
+          (@Schanuel.Presentation.MatrixIso.PermTrace.stepPar ℕ cert13 cert84 cert69 cert84 cert69 cert87 cert87 cert86
+          cert86 cert252 cert252));
+        (@Schanuel.Presentation.MatrixIso.PermTrace.finish ℕ cert13 cert32 cert41 (@Schanuel.Circuit.GateSystem.seq cert44
+          cert46 cert32 cert70 cert41 cert89 cert112) (@Schanuel.Circuit.GateSystem.seq cert44 cert46 cert136 cert136
+          cert70 cert204 cert89) (@fun (xarg1 : ℕ) => let cert212 := (@Schanuel.Presentation.Frame.idx ℕ
+          (@Schanuel.Presentation.Reg.toFrame ℕ (@Schanuel.Presentation.ThermalReg.toReg ℕ cert13 cert32)) (@xarg1));
+        let cert215 := (@Schanuel.Presentation.Frame.idx ℕ (@Schanuel.Presentation.Reg.toFrame ℕ
+          (@Schanuel.Presentation.ThermalReg.toReg ℕ cert13 cert70)) (@xarg1));
+        let cert221 := (@Schanuel.Presentation.Frame.idx ℕ (@Schanuel.Presentation.Reg.toFrame ℕ
+          (@Schanuel.Presentation.ThermalReg.toReg ℕ cert13 cert72)) (@xarg1));
+        let cert224 := (@_root_.Equiv.symm cert221 cert212 (@Schanuel.Pattern.zipEquiv ℕ cert13 cert16 cert23 cert23
+          (inferInstance : Alphabet (Ix d ι → Line (band p R (f.n i)))) (inferInstance : Alphabet (Ix d ι → Line (band p R
+          (f.n i)))) (@xarg1)));
+        let cert228 := (@Schanuel.Presentation.Frame.idx ℕ (@Schanuel.Presentation.Reg.toFrame ℕ
+          (@Schanuel.Presentation.ThermalReg.toReg ℕ cert13 cert84)) (@xarg1));
+        let cert231 := (@Schanuel.Presentation.Frame.idx ℕ (@Schanuel.Presentation.Reg.toFrame ℕ
+          (@Schanuel.Presentation.ThermalReg.toReg ℕ cert13 cert69)) (@xarg1));
+        let cert232 := (@Schanuel.Calibration.Plan.readLabel (@p) cert50 (fun (n : ℕ) => (inferInstance : Alphabet (Ix d ι
+          → Line (band p R n)))) cert55 cert65 (fun (n : ℕ) => (inferInstance : Nonempty (Ix d ι → Line (band p R n))))
+          cert12 (@xarg1));
+        let cert233 := (@_root_.Equiv.prodCongr cert228 cert231 cert228 cert231 cert232 cert232);
+        let cert234 := (@_root_.Equiv.trans cert212 cert221 cert215 cert224 cert233);
+        let cert110 := (@Schanuel.PathTransport.cable cert91 (@Schanuel.Calibration.Site (@xarg1)) cert95
+          (@_root_.Pi.instFintype (@ι) cert99 (inferInstanceAs (@_root_.DecidableEq (@ι))) (inferInstanceAs
+          (@_root_.Fintype (@ι))) (@fun (xarg2 : (@ι)) => cert103)) (@u) (@v));
+        (@_root_.Equiv.trans cert212 cert215 (@Schanuel.Presentation.Frame.idx ℕ (@Schanuel.Presentation.Reg.toFrame ℕ
+          (@Schanuel.Presentation.ThermalReg.toReg ℕ cert13 cert41)) (@xarg1)) cert234 cert110)) (@fun (xarg1 : ℕ) => let
+          cert239 := (@Schanuel.Presentation.Frame.idx ℕ (@Schanuel.Presentation.Reg.toFrame ℕ
+          (@Schanuel.Presentation.ThermalReg.toReg ℕ cert13 cert136)) (@xarg1));
+        let cert215 := (@Schanuel.Presentation.Frame.idx ℕ (@Schanuel.Presentation.Reg.toFrame ℕ
+          (@Schanuel.Presentation.ThermalReg.toReg ℕ cert13 cert70)) (@xarg1));
+        let cert212 := (@Schanuel.Presentation.Frame.idx ℕ (@Schanuel.Presentation.Reg.toFrame ℕ
+          (@Schanuel.Presentation.ThermalReg.toReg ℕ cert13 cert32)) (@xarg1));
+        let cert221 := (@Schanuel.Presentation.Frame.idx ℕ (@Schanuel.Presentation.Reg.toFrame ℕ
+          (@Schanuel.Presentation.ThermalReg.toReg ℕ cert13 cert72)) (@xarg1));
+        let cert224 := (@_root_.Equiv.symm cert221 cert212 (@Schanuel.Pattern.zipEquiv ℕ cert13 cert16 cert23 cert23
+          (inferInstance : Alphabet (Ix d ι → Line (band p R (f.n i)))) (inferInstance : Alphabet (Ix d ι → Line (band p R
+          (f.n i)))) (@xarg1)));
+        let cert228 := (@Schanuel.Presentation.Frame.idx ℕ (@Schanuel.Presentation.Reg.toFrame ℕ
+          (@Schanuel.Presentation.ThermalReg.toReg ℕ cert13 cert84)) (@xarg1));
+        let cert231 := (@Schanuel.Presentation.Frame.idx ℕ (@Schanuel.Presentation.Reg.toFrame ℕ
+          (@Schanuel.Presentation.ThermalReg.toReg ℕ cert13 cert69)) (@xarg1));
+        let cert232 := (@Schanuel.Calibration.Plan.readLabel (@p) cert50 (fun (n : ℕ) => (inferInstance : Alphabet (Ix d ι
+          → Line (band p R n)))) cert55 cert65 (fun (n : ℕ) => (inferInstance : Nonempty (Ix d ι → Line (band p R n))))
+          cert12 (@xarg1));
+        let cert233 := (@_root_.Equiv.prodCongr cert228 cert231 cert228 cert231 cert232 cert232);
+        let cert234 := (@_root_.Equiv.trans cert212 cert221 cert215 cert224 cert233);
+        (@_root_.Equiv.trans cert239 cert239 cert215 (@Schanuel.Pattern.embedEquiv ℕ cert13 cert16 cert24 cert24 cert135
+          cert135 cert202 (@xarg1)) cert234)) (@Schanuel.Presentation.MatrixIso.PermTrace.stepSeq ℕ cert13 cert32 cert70
+          cert41 cert89 cert112 cert244 cert111 cert254 (@Schanuel.Presentation.MatrixIso.PermTrace.leaf ℕ cert13 cert41
+          cert41 cert111)) (@Schanuel.Presentation.MatrixIso.PermTrace.stepSeq ℕ cert13 cert136 cert136 cert70 cert204
+          cert89 cert203 cert244 (@Schanuel.Presentation.MatrixIso.PermTrace.leaf ℕ cert13 cert136 cert136 cert203)
+          cert254) ?_))
     intros
     rfl
   mirror s x _ hε := by
     have st := hx.joint (T := T) (s := s) size x
     refine st.close_run st (fun i => mirrorAdd d ι _) (relabel_mirror (F s)) ?_ hε
     intro i
-    door!
+    refine (
+        let cert12 := (@Schanuel.Calibration.SelectedScales.n (@p) (@f) (@i));
+        let cert13 := (@Schanuel.Calibration.Plan.sky (@p) cert12);
+        let cert16 := (@Schanuel.Calibration.Plan.pattern (@p) cert12);
+        let cert23 := (@Schanuel.PathProfiles.photo (@p) (@f) (@d) (@ι) (@R) (@i));
+        let cert24 := (@_root_.Prod cert23 cert23);
+        let cert32 := (@Schanuel.Pattern.block ℕ cert13 cert16 cert24 (@Schanuel.Alphabet.instProd cert23 cert23
+          (inferInstance : Alphabet (Ix d ι → Line (band p R (f.n i)))) (inferInstance : Alphabet (Ix d ι → Line (band p R
+          (f.n i))))));
+        let cert39 := (@Schanuel.Specialization.band (@p) (@R));
+        let cert41 := (@Schanuel.Calibration.Rack.post (@Schanuel.PathTransport.duoRack (@d) (@ι) (inferInstanceAs
+          (@_root_.Fintype (@ι))) (inferInstanceAs (@_root_.DecidableEq (@ι))) cert39) (@p) cert12);
+        let cert44 := (@Schanuel.Presentation.ThermalReg ℕ cert13);
+        let cert46 := (@Schanuel.Presentation.MatrixIso.instGateSystemThermalReg ℕ cert13);
+        let cert50 := (@Schanuel.PathProfiles.ticker (@d) (@ι) cert39);
+        let cert55 := (@fun (xarg1 : ℕ) => (@Schanuel.PathTransport.Speed.instFintypeComplexDigitsIx (@ι) (inferInstanceAs
+          (@_root_.Fintype (@ι))) (inferInstanceAs (@_root_.DecidableEq (@ι))) (@d) (@Schanuel.Specialization.band (@p)
+          (@R) (@xarg1))));
+        let cert65 := (@fun (xarg1 : ℕ) => let cert64 := (@fun (xarg2 : (@Schanuel.PathProfiles.ticker (@d) (@ι) cert39
+          (@xarg1))) => (@fun (xarg3 : (@Schanuel.PathProfiles.ticker (@d) (@ι) cert39 (@xarg1))) =>
+          (@Schanuel.PathTransport.Speed.instDecidableEqComplexDigitsIx (@ι) (inferInstanceAs (@_root_.Fintype (@ι)))
+          (inferInstanceAs (@_root_.DecidableEq (@ι))) (@d) (@Schanuel.Specialization.band (@p) (@R) (@xarg1)) (@xarg2)
+          (@xarg3))));
+        cert64);
+        let cert69 := (@Schanuel.Calibration.Rack.post (@Schanuel.Calibration.bandRack cert50 cert55 cert65 (fun (n : ℕ) =>
+          (inferInstance : Nonempty (Ix d ι → Line (band p R n))))) (@p) cert12);
+        let cert70 := (@Schanuel.Circuit.GateSystem.pair cert44 cert46 cert69 cert69);
+        let cert71 := (@Schanuel.Pattern.block ℕ cert13 cert16 cert23 (inferInstance : Alphabet (Ix d ι → Line (band p R
+          (f.n i)))));
+        let cert72 := (@Schanuel.Circuit.GateSystem.pair cert44 cert46 cert71 cert71);
+        let cert76 := (@Schanuel.Pattern.zipEquiv ℕ cert13 cert16 cert23 cert23 (inferInstance : Alphabet (Ix d ι → Line
+          (band p R (f.n i)))) (inferInstance : Alphabet (Ix d ι → Line (band p R (f.n i)))));
+        let cert77 := (@Schanuel.Presentation.MatrixIso.perm ℕ cert13 cert72 cert32 cert76);
+        let cert78 := (@Schanuel.Circuit.GateSystem.invG cert44 cert46 cert72 cert32 cert77);
+        let cert84 := (@Schanuel.Calibration.Rack.post (@Schanuel.Calibration.Plan.block (@p) cert50 (fun (n : ℕ) =>
+          (inferInstance : Alphabet (Ix d ι → Line (band p R n))))) (@p) cert12);
+        let cert86 := (@Schanuel.Calibration.Plan.readLabel (@p) cert50 (fun (n : ℕ) => (inferInstance : Alphabet (Ix d ι →
+          Line (band p R n)))) cert55 cert65 (fun (n : ℕ) => (inferInstance : Nonempty (Ix d ι → Line (band p R n))))
+          cert12);
+        let cert87 := (@Schanuel.Presentation.MatrixIso.perm ℕ cert13 cert84 cert69 cert86);
+        let cert88 := (@Schanuel.Circuit.GateSystem.par cert44 cert46 cert84 cert84 cert69 cert69 cert87 cert87);
+        let cert89 := (@Schanuel.Circuit.GateSystem.seq cert44 cert46 cert32 cert72 cert70 cert78 cert88);
+        let cert91 := (@Schanuel.Specialization.band (@p) (@R) cert12);
+        let cert95 := (@Schanuel.Holonomy.Ix (@d) (@ι));
+        let cert97 := (@fun (xarg1 : ℕ) => let cert96 := (@Schanuel.PathTransport.mirror cert91 (@Schanuel.Calibration.Site
+          (@xarg1)) cert95);
+        cert96);
+        let cert98 := (@Schanuel.Presentation.MatrixIso.perm ℕ cert13 cert41 cert41 cert97);
+        let cert106 := (@Schanuel.Holonomy.W (@d));
+        let cert10 := (@Schanuel.Calibration.SelectedScales.I (@p) (@f));
+        let cert127 := (@Schanuel.Alphabet.instForallOfFinite cert95 (@fun (xarg1 : cert95) => (@Schanuel.Line cert91))
+          (@_root_.Pi.finite (@ι) (@fun (xarg1 : (@ι)) => cert106) (@_root_.Finite.of_fintype (@ι) (inferInstanceAs
+          (@_root_.Fintype (@ι)))) (@fun (xarg1 : (@ι)) => (@_root_.Finite.of_fintype cert106
+          (@Curves.instFintypeWordOfFinite (@_root_.Bool) (@d) (@_root_.Bool.instFinite))))) (@fun (xarg1 : cert95) =>
+          ((@fun (xarg2 : cert10) => let cert119 := (@Schanuel.Specialization.band (@p) (@R)
+          (@Schanuel.Calibration.SelectedScales.n (@p) (@f) (@xarg2)));
+        let cert120 := (@Schanuel.Bits cert119);
+        let cert122 := (@Schanuel.Alphabet.instZModHPowNatOfNat cert119);
+        (@Schanuel.Alphabet.instProd cert120 cert120 cert122 cert122)) (@i))));
+        let cert128 := (@Schanuel.Alphabet.instProd cert23 cert23 cert127 cert127);
+        let cert129 := (@Schanuel.Pattern.block ℕ cert13 cert16 cert24 cert128);
+        let cert153 := (@_root_.OAI.Analysis.Scale.U cert10 (@Schanuel.Growth.ScaledFamily.toScale cert10
+          (@Schanuel.DiskDiagram.DiagramScale.batch cert10 (@Schanuel.Calibration.Plan.P (@p))
+          (@Schanuel.Calibration.SelectedScales.venue (@p) (@f) (@A)) (@s))));
+        let cert155 := (@Schanuel.Specialization.ramp (@p) (@f));
+        let cert156 := (@Schanuel.MovingFlags.screen cert10 cert153 cert155 (@R) (@i));
+        let cert157 := (@Schanuel.ComplexDigits cert156 cert95);
+        let cert187 := (@_root_.Pi.addCommGroup cert95 (@fun (xarg1 : cert95) => (@Schanuel.Line cert156)) (@fun (xarg1 :
+          cert95) => ((@fun (xarg2 : cert10) => let cert161 := (@Schanuel.MovingFlags.screen cert10 cert153 cert155 (@R)
+          (@xarg2));
+        let cert162 := (@Schanuel.Bits cert161);
+        let cert182 := (@_root_.Ring.toAddCommGroup cert162 (@_root_.CommRing.toRing cert162 (@_root_.ZMod.commRing
+          (@_root_.HPow.hPow ℕ ℕ ℕ (@_root_.instHPow ℕ ℕ (@_root_.NPow.toPow ℕ (@_root_.Monoid.toNPow ℕ
+          (@_root_.Nat.instMonoid)))) (nat_lit 2) cert161))));
+        (@_root_.Prod.instAddCommGroup cert162 cert162 cert182 cert182)) (@i))));
+        let cert192 := (@_root_.AddCommMagma.toAdd cert24 (@_root_.AddCommSemigroup.toAddCommMagma cert24
+          (@_root_.AddCommMonoid.toAddCommSemigroup cert24 (@_root_.AddCommGroup.toAddCommMonoid cert24
+          (@_root_.Prod.instAddCommGroup cert157 cert157 cert187 cert187)))));
+        let cert195 := (@_root_.AddEquiv.toEquiv cert24 cert24 cert192 cert192 (@Schanuel.PathProfiles.mirrorAdd (@d) (@ι)
+          cert91));
+        let cert196 := (@Schanuel.Pattern.embedEquiv ℕ cert13 cert16 cert24 cert24 cert128 cert128 cert195);
+        let cert197 := (@Schanuel.Presentation.MatrixIso.perm ℕ cert13 cert129 cert129 cert196);
+        let cert237 := (@fun (xarg1 : ℕ) => let cert205 := (@Schanuel.Presentation.Frame.idx ℕ
+          (@Schanuel.Presentation.Reg.toFrame ℕ (@Schanuel.Presentation.ThermalReg.toReg ℕ cert13 cert32)) (@xarg1));
+        let cert214 := (@Schanuel.Presentation.Frame.idx ℕ (@Schanuel.Presentation.Reg.toFrame ℕ
+          (@Schanuel.Presentation.ThermalReg.toReg ℕ cert13 cert72)) (@xarg1));
+        let cert208 := (@Schanuel.Presentation.Frame.idx ℕ (@Schanuel.Presentation.Reg.toFrame ℕ
+          (@Schanuel.Presentation.ThermalReg.toReg ℕ cert13 cert70)) (@xarg1));
+        let cert217 := (@_root_.Equiv.symm cert214 cert205 (@Schanuel.Pattern.zipEquiv ℕ cert13 cert16 cert23 cert23
+          (inferInstance : Alphabet (Ix d ι → Line (band p R (f.n i)))) (inferInstance : Alphabet (Ix d ι → Line (band p R
+          (f.n i)))) (@xarg1)));
+        let cert221 := (@Schanuel.Presentation.Frame.idx ℕ (@Schanuel.Presentation.Reg.toFrame ℕ
+          (@Schanuel.Presentation.ThermalReg.toReg ℕ cert13 cert84)) (@xarg1));
+        let cert224 := (@Schanuel.Presentation.Frame.idx ℕ (@Schanuel.Presentation.Reg.toFrame ℕ
+          (@Schanuel.Presentation.ThermalReg.toReg ℕ cert13 cert69)) (@xarg1));
+        let cert225 := (@Schanuel.Calibration.Plan.readLabel (@p) cert50 (fun (n : ℕ) => (inferInstance : Alphabet (Ix d ι
+          → Line (band p R n)))) cert55 cert65 (fun (n : ℕ) => (inferInstance : Nonempty (Ix d ι → Line (band p R n))))
+          cert12 (@xarg1));
+        let cert226 := (@_root_.Equiv.prodCongr cert221 cert224 cert221 cert224 cert225 cert225);
+        let cert227 := (@_root_.Equiv.trans cert205 cert214 cert208 cert217 cert226);
+        cert227);
+        let cert245 := (@Schanuel.Presentation.MatrixIso.PermTrace.leaf ℕ cert13 cert84 cert69 cert86);
+        let cert247 := (@Schanuel.Presentation.MatrixIso.PermTrace.stepSeq ℕ cert13 cert32 cert72 cert70 cert78 cert88
+          (@fun (xarg1 : ℕ) => let cert214 := (@Schanuel.Presentation.Frame.idx ℕ (@Schanuel.Presentation.Reg.toFrame ℕ
+          (@Schanuel.Presentation.ThermalReg.toReg ℕ cert13 cert72)) (@xarg1));
+        let cert205 := (@Schanuel.Presentation.Frame.idx ℕ (@Schanuel.Presentation.Reg.toFrame ℕ
+          (@Schanuel.Presentation.ThermalReg.toReg ℕ cert13 cert32)) (@xarg1));
+        let cert217 := (@_root_.Equiv.symm cert214 cert205 (@Schanuel.Pattern.zipEquiv ℕ cert13 cert16 cert23 cert23
+          (inferInstance : Alphabet (Ix d ι → Line (band p R (f.n i)))) (inferInstance : Alphabet (Ix d ι → Line (band p R
+          (f.n i)))) (@xarg1)));
+        cert217) (@fun (xarg1 : ℕ) => let cert221 := (@Schanuel.Presentation.Frame.idx ℕ
+          (@Schanuel.Presentation.Reg.toFrame ℕ (@Schanuel.Presentation.ThermalReg.toReg ℕ cert13 cert84)) (@xarg1));
+        let cert224 := (@Schanuel.Presentation.Frame.idx ℕ (@Schanuel.Presentation.Reg.toFrame ℕ
+          (@Schanuel.Presentation.ThermalReg.toReg ℕ cert13 cert69)) (@xarg1));
+        let cert225 := (@Schanuel.Calibration.Plan.readLabel (@p) cert50 (fun (n : ℕ) => (inferInstance : Alphabet (Ix d ι
+          → Line (band p R n)))) cert55 cert65 (fun (n : ℕ) => (inferInstance : Nonempty (Ix d ι → Line (band p R n))))
+          cert12 (@xarg1));
+        let cert226 := (@_root_.Equiv.prodCongr cert221 cert224 cert221 cert224 cert225 cert225);
+        cert226) (@Schanuel.Presentation.MatrixIso.PermTrace.stepInv ℕ cert13 cert72 cert32 cert77 cert76
+          (@Schanuel.Presentation.MatrixIso.PermTrace.leaf ℕ cert13 cert72 cert32 cert76))
+          (@Schanuel.Presentation.MatrixIso.PermTrace.stepPar ℕ cert13 cert84 cert69 cert84 cert69 cert87 cert87 cert86
+          cert86 cert245 cert245));
+        (@Schanuel.Presentation.MatrixIso.PermTrace.finish ℕ cert13 cert32 cert41 (@Schanuel.Circuit.GateSystem.seq cert44
+          cert46 cert32 cert70 cert41 cert89 cert98) (@Schanuel.Circuit.GateSystem.seq cert44 cert46 cert129 cert129 cert70
+          cert197 cert89) (@fun (xarg1 : ℕ) => let cert205 := (@Schanuel.Presentation.Frame.idx ℕ
+          (@Schanuel.Presentation.Reg.toFrame ℕ (@Schanuel.Presentation.ThermalReg.toReg ℕ cert13 cert32)) (@xarg1));
+        let cert208 := (@Schanuel.Presentation.Frame.idx ℕ (@Schanuel.Presentation.Reg.toFrame ℕ
+          (@Schanuel.Presentation.ThermalReg.toReg ℕ cert13 cert70)) (@xarg1));
+        let cert214 := (@Schanuel.Presentation.Frame.idx ℕ (@Schanuel.Presentation.Reg.toFrame ℕ
+          (@Schanuel.Presentation.ThermalReg.toReg ℕ cert13 cert72)) (@xarg1));
+        let cert217 := (@_root_.Equiv.symm cert214 cert205 (@Schanuel.Pattern.zipEquiv ℕ cert13 cert16 cert23 cert23
+          (inferInstance : Alphabet (Ix d ι → Line (band p R (f.n i)))) (inferInstance : Alphabet (Ix d ι → Line (band p R
+          (f.n i)))) (@xarg1)));
+        let cert221 := (@Schanuel.Presentation.Frame.idx ℕ (@Schanuel.Presentation.Reg.toFrame ℕ
+          (@Schanuel.Presentation.ThermalReg.toReg ℕ cert13 cert84)) (@xarg1));
+        let cert224 := (@Schanuel.Presentation.Frame.idx ℕ (@Schanuel.Presentation.Reg.toFrame ℕ
+          (@Schanuel.Presentation.ThermalReg.toReg ℕ cert13 cert69)) (@xarg1));
+        let cert225 := (@Schanuel.Calibration.Plan.readLabel (@p) cert50 (fun (n : ℕ) => (inferInstance : Alphabet (Ix d ι
+          → Line (band p R n)))) cert55 cert65 (fun (n : ℕ) => (inferInstance : Nonempty (Ix d ι → Line (band p R n))))
+          cert12 (@xarg1));
+        let cert226 := (@_root_.Equiv.prodCongr cert221 cert224 cert221 cert224 cert225 cert225);
+        let cert227 := (@_root_.Equiv.trans cert205 cert214 cert208 cert217 cert226);
+        let cert96 := (@Schanuel.PathTransport.mirror cert91 (@Schanuel.Calibration.Site (@xarg1)) cert95);
+        (@_root_.Equiv.trans cert205 cert208 (@Schanuel.Presentation.Frame.idx ℕ (@Schanuel.Presentation.Reg.toFrame ℕ
+          (@Schanuel.Presentation.ThermalReg.toReg ℕ cert13 cert41)) (@xarg1)) cert227 cert96)) (@fun (xarg1 : ℕ) => let
+          cert232 := (@Schanuel.Presentation.Frame.idx ℕ (@Schanuel.Presentation.Reg.toFrame ℕ
+          (@Schanuel.Presentation.ThermalReg.toReg ℕ cert13 cert129)) (@xarg1));
+        let cert208 := (@Schanuel.Presentation.Frame.idx ℕ (@Schanuel.Presentation.Reg.toFrame ℕ
+          (@Schanuel.Presentation.ThermalReg.toReg ℕ cert13 cert70)) (@xarg1));
+        let cert205 := (@Schanuel.Presentation.Frame.idx ℕ (@Schanuel.Presentation.Reg.toFrame ℕ
+          (@Schanuel.Presentation.ThermalReg.toReg ℕ cert13 cert32)) (@xarg1));
+        let cert214 := (@Schanuel.Presentation.Frame.idx ℕ (@Schanuel.Presentation.Reg.toFrame ℕ
+          (@Schanuel.Presentation.ThermalReg.toReg ℕ cert13 cert72)) (@xarg1));
+        let cert217 := (@_root_.Equiv.symm cert214 cert205 (@Schanuel.Pattern.zipEquiv ℕ cert13 cert16 cert23 cert23
+          (inferInstance : Alphabet (Ix d ι → Line (band p R (f.n i)))) (inferInstance : Alphabet (Ix d ι → Line (band p R
+          (f.n i)))) (@xarg1)));
+        let cert221 := (@Schanuel.Presentation.Frame.idx ℕ (@Schanuel.Presentation.Reg.toFrame ℕ
+          (@Schanuel.Presentation.ThermalReg.toReg ℕ cert13 cert84)) (@xarg1));
+        let cert224 := (@Schanuel.Presentation.Frame.idx ℕ (@Schanuel.Presentation.Reg.toFrame ℕ
+          (@Schanuel.Presentation.ThermalReg.toReg ℕ cert13 cert69)) (@xarg1));
+        let cert225 := (@Schanuel.Calibration.Plan.readLabel (@p) cert50 (fun (n : ℕ) => (inferInstance : Alphabet (Ix d ι
+          → Line (band p R n)))) cert55 cert65 (fun (n : ℕ) => (inferInstance : Nonempty (Ix d ι → Line (band p R n))))
+          cert12 (@xarg1));
+        let cert226 := (@_root_.Equiv.prodCongr cert221 cert224 cert221 cert224 cert225 cert225);
+        let cert227 := (@_root_.Equiv.trans cert205 cert214 cert208 cert217 cert226);
+        (@_root_.Equiv.trans cert232 cert232 cert208 (@Schanuel.Pattern.embedEquiv ℕ cert13 cert16 cert24 cert24 cert128
+          cert128 cert195 (@xarg1)) cert227)) (@Schanuel.Presentation.MatrixIso.PermTrace.stepSeq ℕ cert13 cert32 cert70
+          cert41 cert89 cert98 cert237 cert97 cert247 (@Schanuel.Presentation.MatrixIso.PermTrace.leaf ℕ cert13 cert41
+          cert41 cert97)) (@Schanuel.Presentation.MatrixIso.PermTrace.stepSeq ℕ cert13 cert129 cert129 cert70 cert197
+          cert89 cert196 cert237 (@Schanuel.Presentation.MatrixIso.PermTrace.leaf ℕ cert13 cert129 cert129 cert196)
+          cert247) ?_))
     intros
     rfl
   travel s := by

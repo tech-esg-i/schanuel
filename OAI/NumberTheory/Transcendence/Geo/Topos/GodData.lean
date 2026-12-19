@@ -1,5 +1,7 @@
 module
 
+-- MathDB adaptation. The vertical degree calculations use ordinary tactics.
+
 public import OAI.NumberTheory.Transcendence.Geo.Topos.Godement
 
 /-!
@@ -91,13 +93,13 @@ lemma extractEvalNext_bijective (n : ℕ) (U : Sh S) (i : ℤ) :
 def dataOfTot (p : S.pt) (i : ℤ) :
     (A.cosimp.stalk p).tot.E i →+ A.godData i p :=
   A.mkDataAdd
-    (((A.stalk p).reindex (by vomega)).comp
+    (((A.stalk p).reindex (by ((try dsimp only [OAI.NumberTheory.Transcendence.Cx.Tower.vdeg] at *); omega))).comp
       (((extract A.stalk p).f _).comp (Cx.Tower.eval 0)))
     (fun n => ((A.extractNext n p).f _).comp (Cx.Tower.eval (n+1)))
 
 lemma dataHead_ofTot (z : (A.cosimp.stalk p).tot.E i) :
     dataHead (A.dataOfTot p i z) =
-      (A.stalk p).reindex (by vomega) ((extract _ p).f _ (Cx.Tower.eval 0 z)) := rfl
+      (A.stalk p).reindex (by ((try dsimp only [OAI.NumberTheory.Transcendence.Cx.Tower.vdeg] at *); omega)) ((extract _ p).f _ (Cx.Tower.eval 0 z)) := rfl
 
 lemma dataTail_ofTot (n : ℕ) (z : (A.cosimp.stalk p).tot.E i) :
     dataTail n (A.dataOfTot p i z) =
@@ -127,7 +129,7 @@ variable {U : Sh S}
 
 lemma dataHead_eval (x : U p) (s : (A.cochains U).E i) :
     dataHead (A.dataEval U p x i s) =
-      (A.stalk p).reindex (by vomega) ((extractEval A.stalk U p x).f _
+      (A.stalk p).reindex (by ((try dsimp only [OAI.NumberTheory.Transcendence.Cx.Tower.vdeg] at *); omega)) ((extractEval A.stalk U p x).f _
         (Cx.Tower.eval 0 ((A.cochainUnpack U).f i s))) := rfl
 
 lemma dataTail_eval (n : ℕ) (x : U p) (s : (A.cochains U).E i) :
@@ -154,7 +156,7 @@ lemma dataEval_bijective (U : Sh S) (i : ℤ) :
   refine ⟨fun _ _ e => A.dataEval_ext (fun p x => congrFun (congrFun e p) x), ?_⟩
   intro z
   obtain ⟨a,ha⟩ := (extractEval_bijective A.stalk U (vdeg i 0)).2
-    (fun p x => (A.stalk p).reindex (by vomega) (dataHead (z p x)))
+    (fun p x => (A.stalk p).reindex (by ((try dsimp only [OAI.NumberTheory.Transcendence.Cx.Tower.vdeg] at *); omega)) (dataHead (z p x)))
   choose b hb using fun n =>
     (A.extractEvalNext_bijective n U _).2 (fun p x => dataTail n (z p x))
   let t : (A.cosimp.sec U).tot.E i :=
@@ -193,7 +195,7 @@ lemma stalkRetraction_augment (p : S.pt) :
 
 lemma dataHead_extract (z : (A.god.stalk p).E i) :
     dataHead (A.dataExtract p i z) = (A.stalkRetraction p).f i z :=
-  (Cx.Hom.f_reindex (extract A.stalk p) (by vomega)
+  (Cx.Hom.f_reindex (extract A.stalk p) (by ((try dsimp only [OAI.NumberTheory.Transcendence.Cx.Tower.vdeg] at *); omega))
     (Cx.Tower.eval 0 ((A.godProj p).f i z))).symm
 
 lemma dataExtract_augment (z : (A.stalk p).E i) :

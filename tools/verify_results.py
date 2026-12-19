@@ -1443,8 +1443,8 @@ def verify(file,source=None,target=None,require_replay=False,require_fresh=False
             expected_sources={n for n in src if (n.startswith(('Affine/','OAI/')) or n=='ArithmeticAssembly.lean') and n.endswith('.lean')}
             expect(len(plan)==len(expected_sources) and {d['path'] for d in plan.values()}==expected_sources,
                    'Full source manifest coverage')
-            expect(len(plan)==1964 and len(records)==967 and
-                   sum(n.startswith('OAI.') for n in rows)==s['upstream_modules']==1880 and
+            expect(len(plan)==1957 and len(records)==967 and
+                   sum(n.startswith('OAI.') for n in rows)==s['upstream_modules']==1873 and
                    sum(d['path'].startswith('Affine/') for d in plan.values())==s['local_modules'],
                    'Full source set or audit counts')
             expect(all(d['audit'] for d in plan.values() if d['path'].startswith('Affine/')),

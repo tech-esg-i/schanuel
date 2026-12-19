@@ -1,5 +1,7 @@
 module
 
+-- MathDB adaptation. The vertical degree calculations use ordinary tactics.
+
 public import OAI.NumberTheory.Transcendence.Geo.Topos.GodData
 public import OAI.NumberTheory.Transcendence.Geo.Topos.GodExact
 import OAI.NumberTheory.Transcendence.Geo.Topos.Fiber
@@ -86,7 +88,7 @@ lemma proj_bijective_on (U : Sh S) {b}
     {p} (x : U p) (i) :
     Function.Bijective ((T.proj p).f i) :=
   T.proj_bijective_local p i <| (U.often_hom x).mono fun _ ⟨k⟩ =>
-    ⟨(i-b+1).toNat, fun n _ q y => h n q (k q y) _ (by vomega)⟩
+    ⟨(i-b+1).toNat, fun n _ q y => h n q (k q y) _ (by ((try dsimp only [OAI.NumberTheory.Transcendence.Cx.Tower.vdeg] at *); omega))⟩
 
 lemma proj_bijective {b} (h : ∀ n, (X n).IsGE b) (p i) :
     Function.Bijective ((T.proj p).f i) :=

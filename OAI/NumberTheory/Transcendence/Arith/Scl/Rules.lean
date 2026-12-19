@@ -1,5 +1,7 @@
 module
 
+-- MathDB adaptation. The mathematical lemmas are retained without the upstream proof automation.
+
 public import OAI.NumberTheory.Transcendence.Arith.Scl.Pack
 public import Mathlib.Analysis.SpecialFunctions.Log.Base
 import Mathlib.Analysis.Complex.ExponentialBounds
@@ -7,8 +9,7 @@ import Mathlib.Analysis.Complex.ExponentialBounds
 /-!
 # Inference rules for `scl`
 
-First the log-linear rules, then some for asymptotics. Finally define
-the shared metavocabulary for the solver (`Pf`, `Rule`, `Edges`, `LP`).
+Log-linear rules, asymptotic bounds and comparison lemmas for the arithmetic certificates.
 
 We use a single logarithm `L` globally within a problem. It transforms
 products into sums; we choose its scale (base 2 or natural) according to
@@ -909,148 +910,4 @@ end RealTerm
 end
 end
 
-public meta section
-open Lean
-
-/-- Lazy proof term with dependency bitset for branch decisions. -/
-structure Pf where
-  deps : Nat
-  /-- Coarse recursion guard (length of chain of lazy proof constructors). -/
-  height : Nat
-  val : Thunk Expr
-  deriving Inhabited
-
-namespace Pf
-
-def pure (t : Thunk Expr) : Pf := ⟨0, 0, t⟩
-def get (p : Pf) : Expr := p.val.get
-def map (p : Pf) (f : Expr → Expr) : Pf := ⟨p.deps, p.height + 1, Thunk.mk fun _ => f p.get⟩
-def map₂ (p q : Pf) (f : Expr → Expr → Expr) : Pf :=
-  ⟨p.deps ||| q.deps, max p.height q.height + 1, Thunk.mk fun _ => f p.get q.get⟩
-
-def app (f a : Pf) : Pf := f.map₂ a mkApp
-
-end Pf
-
-structure Fact where
-  lit : Lit
-  pf : Pf
-  rank : Nat := 0
-  deriving Inhabited
-
-def Fact.weaken (v : Array Expr) (f : Fact) : Fact :=
-  if f.lit.r == .le then f else
-  let a := f.lit.lhs
-  let b := f.lit.rhs
-  let lem := if f.lit.strict then ``RealTerm.weaken else ``RealTerm.eqLe
-  ⟨.le a b, f.pf.map fun h => mkApp3 (mkConst lem) (a.real v) (b.real v) h, f.rank⟩
-
-namespace Farkas
-
-def fromFacts (v : Array Expr) (ps : Array (Fact × Int)) (target : Option (Lit × Nat)) : Expr :=
-  emit v (ps.map fun (f, c) => (f.lit, f.pf.get, c)) target
-
-/-- Rough resource guardrails: depth of chained lazy proofs and
-size of a large Pack certificate. -/
-def heightLimit : Nat := 600
-
-def height (ps : Array (Fact × Int)) : Nat :=
-  ps.foldl (fun h p => max h p.1.pf.height) 0 + 1
-
-def large (ps : Array (Fact × Int)) (target : Option (Lit × Nat)) : Bool :=
-  if ps.size < 24 then false else
-  let scan := Combo.scan (ps.map fun (f, c) => (f.lit, default, c)) target
-  scan.mass.log2 * scan.vars.size * ps.size > 100000000
-
-def certify (exprs : Array Expr) (premises : Array Fact) (cert : Simplex.Table.Cert)
-    (target : Option Lit) : Pf :=
-  let n := exprs.size
-  let (ps, c, d) := cert.foldl (fun (ps, c, d) (i, k) =>
-    let j := i - n
-    if j == premises.size then (ps, k.natAbs, d)
-    else
-      let f := premises[j]!
-      (ps.push (f, k), c, d ||| f.pf.deps))
-    ((#[], 0, 0) : Array (Fact × Int) × Nat × Nat)
-  -- In entailment queries `target` is present and we started feasible,
-  -- so the coefficient c of its negation is positive.
-  let target := target.map (·, c)
-  let h := if large ps target then heightLimit + 1 else height ps
-  ⟨d, h, Thunk.mk fun _ => fromFacts exprs ps target⟩
-
-end Farkas
-
-/-- Feasible linear state. -/
-structure LP where
-  v : Array Expr
-  t : Simplex.Table
-  assumptions : Array Fact := #[]
-
-namespace LP
-
-def init (v : Array Expr) : LP where
-  v
-  t := Simplex.init v.size
-
-/-- Assert a fact without re-checking consistency yet. -/
-def push (lp : LP) (f : Fact) : LP :=
-  { lp with
-    t := lp.t.push f.lit.r f.lit.form
-    assumptions := lp.assumptions.push f }
-
-@[inline] def test (lp : LP) (l : Lit) : Bool :=
-  lp.t.holds l.form l.strict &&
-  (l.r != .eq || lp.t.holds l.opp.form false)
-
-/-- Try proving an inequality (not equality). LP must currently be feasible. -/
-def prove (lp : LP) (l : Lit) (budget : Nat) : Option Pf :=
-  (lp.t.prove l.form l.strict budget).map fun c =>
-    Farkas.certify lp.v lp.assumptions c (some l)
-
-end LP
-
-/-- A guarded constraint. Guards are inequalities. Proof takes
-the guards in order as arguments. -/
-structure Rule where
-  guards : List Lit := []
-  result : Lit
-  pf : Pf
-  rank : Nat := 0
-  deriving Inhabited
-
-def Rule.fire (r : Rule) (proofs : List Pf) : Fact :=
-  ⟨r.result, proofs.foldl Pf.app r.pf, r.rank⟩
-
-def Fact.eqGe (v : Array Expr) (f : Fact) : Fact :=
-  let a := f.lit.lhs
-  let b := f.lit.rhs
-  ⟨.le b a, f.pf.map fun h => mkApp3 (mkConst ``RealTerm.eqGe) (a.real v) (b.real v) h, f.rank⟩
-
-structure Edges where
-  binary : Bool
-  one : Nat
-  logTwo : Nat
-  log : Array (Option Nat)
-
-register_option trace.scl : Bool := {
-  defValue := false
-  descr := "scl: trace statistics (including search effort)"
-}
-
-register_option trace.scl.steps : Bool := {
-  defValue := false
-  descr := "scl: trace search splits"
-}
-
-register_option trace.scl.cuts : Bool := {
-  defValue := false
-  descr := "scl: trace cut generation and use"
-}
-
-register_option trace.scl.model : Bool := {
-  defValue := false
-  descr := "scl: trace final LP snapshot on failure"
-}
-
-end
 end OAI.NumberTheory.Transcendence.Arith.Scl

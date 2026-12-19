@@ -2,6 +2,7 @@ module
 
 public import OAI.NumberTheory.Transcendence.Schanuel.StateSpace.Projection
 
+-- MathDB adaptation. Explicit proofs below replace the upstream tactic calls.
 /-!
 # Metric and entropic laws for grading (§D6)
 -/
@@ -305,7 +306,32 @@ lemma ok_gradeQuotient_pack {A : StateSpace} {X Q K : Type} (e : X ≃ Q × K) (
 lemma ok_gradeQuotient_allQ {A : StateSpace} {X : Type} (x : A X) :
     gradeQuotient (allQ X) x = x := by
   have h : run (allQ X) x = x ⊠ vac := by
-    state_circuit
+    refine (
+        let cert6 := (@Schanuel.Circuit.GateSystem.unitR (Sort 1) (@Schanuel.Circuit.instGateSystemType));
+        let cert7 := (@Schanuel.Circuit.GateSystem.pair (Sort 1) (@Schanuel.Circuit.instGateSystemType) (@X) cert6);
+        let cert10 := (@_root_.Prod (@X) (@_root_.Unit));
+        let cert14 := (@Schanuel.StateSpace.S (@A));
+        let cert16 := (@Schanuel.StateSpace.wires (@A));
+        let cert18 := (@Schanuel.allQ (@X));
+        let cert21 := (@Schanuel.Circuit.GateSystem.idG (Sort 1) (@Schanuel.Circuit.instGateSystemType) (@X));
+        let cert22 := (@Schanuel.Circuit.GateSystem.idG (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert6);
+        let cert26 := (@Schanuel.Circuit.GateSystem.rightG (Sort 1) (@Schanuel.Circuit.instGateSystemType) (@X));
+        let cert32 := (@Schanuel.Circuit.Wires.toWiring (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert14 cert16);
+        let cert34 := (@Schanuel.Circuit.Wiring.vac (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert14 cert32);
+        let cert35 := (@Schanuel.Circuit.Wiring.pack (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert14 cert32 (@X)
+          cert6 (@x) cert34);
+        let cert37 := (@Schanuel.Circuit.Wiring.run (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert14 cert32 (@X)
+          cert10 cert18 (@x));
+        (@Schanuel.Circuit.Checks.finished_state (Sort 1) (@Schanuel.Circuit.instGateSystemType) (@X) cert7 cert10 cert14
+          cert16 cert18 (@Schanuel.Circuit.GateSystem.par (Sort 1) (@Schanuel.Circuit.instGateSystemType) (@X) cert6 (@X)
+          cert6 cert21 cert22) (@Schanuel.Circuit.GateSystem.invG (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert7
+          (@X) cert26) (@x) cert35 cert37 cert35 (@_root_.Eq.refl (@Schanuel.StateSpace.S (@A) cert10) cert37)
+          (@Schanuel.Circuit.Checks.ev_par (Sort 1) (@Schanuel.Circuit.instGateSystemType) (@X) cert6 (@X) cert6 cert14
+          cert16 cert21 cert22 (@x) cert34 (@x) cert34 (@Schanuel.Circuit.Wires.run_id (Sort 1)
+          (@Schanuel.Circuit.instGateSystemType) cert14 cert16 (@X) (@x)) (@Schanuel.Circuit.Wires.run_id (Sort 1)
+          (@Schanuel.Circuit.instGateSystemType) cert14 cert16 cert6 cert34)) ?_ (@Schanuel.Circuit.Checks.ev_inv (Sort 1)
+          (@Schanuel.Circuit.instGateSystemType) cert7 (@X) cert14 cert16 cert26 cert35 (@x)
+          (@Schanuel.Circuit.Wires.run_right (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert14 cert16 (@X) (@x)))))
     exact Equiv.ext fun _ => rfl
   exact (agrees_product _ _ h).1
 
@@ -338,7 +364,32 @@ lemma ok_gradeKernel_pack {A : StateSpace} {X Q K : Type} (e : X ≃ Q × K) (q 
 lemma ok_gradeKernel_allK {A : StateSpace} {X : Type} (x : A X) :
     gradeKernel (allK X) x = x := by
   have h : run (allK X) x = vac ⊠ x := by
-    state_circuit
+    refine (
+        let cert6 := (@Schanuel.Circuit.GateSystem.unitR (Sort 1) (@Schanuel.Circuit.instGateSystemType));
+        let cert7 := (@Schanuel.Circuit.GateSystem.pair (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert6 (@X));
+        let cert10 := (@_root_.Prod (@_root_.Unit) (@X));
+        let cert14 := (@Schanuel.StateSpace.S (@A));
+        let cert16 := (@Schanuel.StateSpace.wires (@A));
+        let cert18 := (@Schanuel.allK (@X));
+        let cert21 := (@Schanuel.Circuit.GateSystem.idG (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert6);
+        let cert22 := (@Schanuel.Circuit.GateSystem.idG (Sort 1) (@Schanuel.Circuit.instGateSystemType) (@X));
+        let cert26 := (@Schanuel.Circuit.GateSystem.leftG (Sort 1) (@Schanuel.Circuit.instGateSystemType) (@X));
+        let cert32 := (@Schanuel.Circuit.Wires.toWiring (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert14 cert16);
+        let cert34 := (@Schanuel.Circuit.Wiring.vac (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert14 cert32);
+        let cert35 := (@Schanuel.Circuit.Wiring.pack (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert14 cert32 cert6
+          (@X) cert34 (@x));
+        let cert37 := (@Schanuel.Circuit.Wiring.run (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert14 cert32 (@X)
+          cert10 cert18 (@x));
+        (@Schanuel.Circuit.Checks.finished_state (Sort 1) (@Schanuel.Circuit.instGateSystemType) (@X) cert7 cert10 cert14
+          cert16 cert18 (@Schanuel.Circuit.GateSystem.par (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert6 (@X) cert6
+          (@X) cert21 cert22) (@Schanuel.Circuit.GateSystem.invG (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert7 (@X)
+          cert26) (@x) cert35 cert37 cert35 (@_root_.Eq.refl (@Schanuel.StateSpace.S (@A) cert10) cert37)
+          (@Schanuel.Circuit.Checks.ev_par (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert6 (@X) cert6 (@X) cert14
+          cert16 cert21 cert22 cert34 (@x) cert34 (@x) (@Schanuel.Circuit.Wires.run_id (Sort 1)
+          (@Schanuel.Circuit.instGateSystemType) cert14 cert16 cert6 cert34) (@Schanuel.Circuit.Wires.run_id (Sort 1)
+          (@Schanuel.Circuit.instGateSystemType) cert14 cert16 (@X) (@x))) ?_ (@Schanuel.Circuit.Checks.ev_inv (Sort 1)
+          (@Schanuel.Circuit.instGateSystemType) cert7 (@X) cert14 cert16 cert26 cert35 (@x)
+          (@Schanuel.Circuit.Wires.run_left (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert14 cert16 (@X) (@x)))))
     exact Equiv.ext fun _ => rfl
   exact (agrees_product _ _ h).2
 

@@ -1,5 +1,7 @@
 module
 
+-- MathDB adaptation. The vertical degree calculations use ordinary tactics.
+
 public import OAI.NumberTheory.Transcendence.Geo.Cx.Fiber
 import Mathlib.Tactic.Abel
 
@@ -140,26 +142,23 @@ end Hom
 from definitional simplification (cast through addition). -/
 abbrev vdeg (i : ℤ) (p : ℕ) : ℤ := i - p
 
-/-- Solve vertical degree equations. Open `OAI.NumberTheory.Transcendence.Cx.Tower` to use. -/
-scoped macro "vomega" : tactic =>
-  `(tactic| ((try dsimp only [vdeg] at *); omega))
 
 abbrev Entries (_ : Tower X) (i : ℤ) := ∀ p : ℕ, (X p).E (vdeg i p)
 
 def horAux (T : Tower X) (h : i+1=j) : T.Entries i →+ T.Entries j :=
   AddMonoidHom.pi fun
     | 0 => 0
-    | p+1 => ((X (p+1)).reindex (by vomega)).comp <|
+    | p+1 => ((X (p+1)).reindex (by ((try dsimp only [OAI.NumberTheory.Transcendence.Cx.Tower.vdeg] at *); omega))).comp <|
         ((T.d p).f _).comp (Pi.evalAddMonoidHom _ p)
 
 def verAux (T : Tower X) (h : i+1=j) : T.Entries i →+ T.Entries j :=
-  AddMonoidHom.pi fun p => sign p • (((X p).d (by vomega)).comp (Pi.evalAddMonoidHom _ p))
+  AddMonoidHom.pi fun p => sign p • (((X p).d (by ((try dsimp only [OAI.NumberTheory.Transcendence.Cx.Tower.vdeg] at *); omega))).comp (Pi.evalAddMonoidHom _ p))
 
 @[simp] lemma horAux_zero (h : i+1=j) (x : T.Entries i) : T.horAux h x 0 = 0 := rfl
 @[simp] lemma horAux_succ (h : i+1=j) (x : T.Entries i) (p : ℕ) :
-    T.horAux h x (p+1) = (X (p+1)).reindex (by vomega) ((T.d p).f _ (x p)) := rfl
+    T.horAux h x (p+1) = (X (p+1)).reindex (by ((try dsimp only [OAI.NumberTheory.Transcendence.Cx.Tower.vdeg] at *); omega)) ((T.d p).f _ (x p)) := rfl
 @[simp] lemma verAux_apply (h : i+1=j) (x : T.Entries i) (p : ℕ) :
-    T.verAux h x p = sign p • (X p).d (by vomega) (x p) := rfl
+    T.verAux h x p = sign p • (X p).d (by ((try dsimp only [OAI.NumberTheory.Transcendence.Cx.Tower.vdeg] at *); omega)) (x p) := rfl
 
 /-- Product total, differential `d_h + sign p • d_v`. -/
 @[implicit_reducible] def tot (T : Tower X) : Cx where
@@ -183,7 +182,7 @@ def pack (T : Tower X) (x : T.Entries i) : T.tot.E i := x
   funext h
 
 @[simp] lemma eval_reindex (p : ℕ) (h : i=j) (x : T.tot.E i) :
-    eval p (T.tot.reindex h x) = (X p).reindex (by vomega) (eval p x) := by subst j; rfl
+    eval p (T.tot.reindex h x) = (X p).reindex (by ((try dsimp only [OAI.NumberTheory.Transcendence.Cx.Tower.vdeg] at *); omega)) (eval p x) := by subst j; rfl
 
 /-- Horizontal part. -/
 def hor (T : Tower X) (h : i+1=j) : T.tot.E i →+ T.tot.E j := T.horAux h
@@ -193,20 +192,20 @@ def ver (T : Tower X) (h : i+1=j) : T.tot.E i →+ T.tot.E j := T.verAux h
 @[simp] lemma eval_zero_hor (h : i+1=j) (x : T.tot.E i) : eval 0 (T.hor h x) = 0 := rfl
 @[simp] lemma eval_succ_hor (p : ℕ) (h : i+1=j) (x : T.tot.E i) :
     eval (p+1) (T.hor h x) =
-      (X (p+1)).reindex (by vomega) ((T.d p).f _ (eval p x)) := rfl
+      (X (p+1)).reindex (by ((try dsimp only [OAI.NumberTheory.Transcendence.Cx.Tower.vdeg] at *); omega)) ((T.d p).f _ (eval p x)) := rfl
 @[simp] lemma eval_ver (p : ℕ) (h : i+1=j) (x : T.tot.E i) :
-    eval p (T.ver h x) = sign p • (X p).d (by vomega) (eval p x) := rfl
+    eval p (T.ver h x) = sign p • (X p).d (by ((try dsimp only [OAI.NumberTheory.Transcendence.Cx.Tower.vdeg] at *); omega)) (eval p x) := rfl
 
 lemma tot_d (T : Tower X) (h : i+1=j) :
     T.tot.d h = T.hor h + T.ver h := rfl
 
 @[simp] lemma eval_zero_d (h : i+1=j) (x : T.tot.E i) :
-    eval 0 (T.tot.d h x) = (X 0).d (by vomega) (eval 0 x) := by simp [tot_d]
+    eval 0 (T.tot.d h x) = (X 0).d (by ((try dsimp only [OAI.NumberTheory.Transcendence.Cx.Tower.vdeg] at *); omega)) (eval 0 x) := by simp [tot_d]
 
 @[simp] lemma eval_succ_d (p : ℕ) (h : i+1=j) (x : T.tot.E i) :
     eval (p+1) (T.tot.d h x) =
-      (X (p+1)).reindex (by vomega) ((T.d p).f _ (eval p x)) -
-        sign p • (X (p+1)).d (by vomega) (eval (p+1) x) := by
+      (X (p+1)).reindex (by ((try dsimp only [OAI.NumberTheory.Transcendence.Cx.Tower.vdeg] at *); omega)) ((T.d p).f _ (eval p x)) -
+        sign p • (X (p+1)).d (by ((try dsimp only [OAI.NumberTheory.Transcendence.Cx.Tower.vdeg] at *); omega)) (eval (p+1) x) := by
   simp [tot_d, sub_eq_add_neg]
 
 /-- Include one entry. -/
@@ -221,8 +220,8 @@ def entry (T : Tower X) (p : ℕ) (h : j = vdeg i p) : (X p).E j →+ T.tot.E i 
 
 lemma d_entry (g : i+1=k) (p : ℕ) (h : j = vdeg i p) (x : (X p).E j) :
     T.tot.d g (T.entry p h x) =
-      T.entry (p+1) (by vomega) ((T.d p).f _ x) +
-        sign p • T.entry p rfl ((X p).d (by vomega) x) := by
+      T.entry (p+1) (by ((try dsimp only [OAI.NumberTheory.Transcendence.Cx.Tower.vdeg] at *); omega)) ((T.d p).f _ x) +
+        sign p • T.entry p rfl ((X p).d (by ((try dsimp only [OAI.NumberTheory.Transcendence.Cx.Tower.vdeg] at *); omega)) x) := by
   ext q
   simp only [tot_d, AddMonoidHom.add_apply, map_add, eval_ver, map_zsmul]
   congr 1
@@ -240,7 +239,7 @@ lemma subsingleton_tot (h : ∀ p, Subsingleton ((X p).E (vdeg i p))) :
   ⟨fun _ _ => tot_ext (fun _ => Subsingleton.elim _ _)⟩
 
 lemma isGE_tot {b : ℤ} (h : ∀ p, (X p).IsGE b) : T.tot.IsGE b :=
-  fun _ _ => subsingleton_tot (fun p => h p _ (by vomega))
+  fun _ _ => subsingleton_tot (fun p => h p _ (by ((try dsimp only [OAI.NumberTheory.Transcendence.Cx.Tower.vdeg] at *); omega)))
 
 section
 variable [∀ p, (X p).Scalar R] [T.IsLinear R]
@@ -355,18 +354,18 @@ end Hom
 /-! ## Edge -/
 
 def π (T : Tower X) : T.tot ⟶ₖ X 0 where
-  f _ := ((X 0).reindex (by vomega)).comp (eval 0)
+  f _ := ((X 0).reindex (by ((try dsimp only [OAI.NumberTheory.Transcendence.Cx.Tower.vdeg] at *); omega))).comp (eval 0)
   comm _ _ := by simp
 
 @[simp] lemma π_f_apply (x : T.tot.E i) :
-    T.π.f i x = (X 0).reindex (by vomega) (eval 0 x) := rfl
+    T.π.f i x = (X 0).reindex (by ((try dsimp only [OAI.NumberTheory.Transcendence.Cx.Tower.vdeg] at *); omega)) (eval 0 x) := rfl
 
 @[simp] lemma π_tot (f : T.Hom U) : U.π.comp f.tot = (f.app 0).comp T.π := by ext; simp
 
 @[simp] lemma linear_π [∀ p, (X p).Scalar R] [T.IsLinear R] : T.π.Linear R := by intro i r x; simp
 
 def πHomotopy (T : Tower X) : Homotopy ((T.d 0).comp T.π) 0 where
-  s _ := ((X 1).reindex (by vomega)).comp (eval 1)
+  s _ := ((X 1).reindex (by ((try dsimp only [OAI.NumberTheory.Transcendence.Cx.Tower.vdeg] at *); omega))).comp (eval 1)
   s_d _ _ := by simp
 
 @[simp] lemma d_π_H (x : T.tot.H i) : (T.d 0).H i (T.π.H i x) = 0 := by
@@ -375,7 +374,7 @@ def πHomotopy (T : Tower X) : Homotopy ((T.d 0).comp T.π) 0 where
 variable {Z : Cx} {Z' : Cx}
 
 def aug (T : Tower X) (a : Z ⟶ₖ X 0) (w : (T.d 0).comp a = 0) : Z ⟶ₖ T.tot where
-  f _ := (T.entry 0 (by vomega)).comp (a.f _)
+  f _ := (T.entry 0 (by ((try dsimp only [OAI.NumberTheory.Transcendence.Cx.Tower.vdeg] at *); omega))).comp (a.f _)
   comm h z := by
     have e : (T.d 0).f _ (a.f _ z) = 0 := Cx.Hom.congr_f w z
     simp [d_entry, e, ← Cx.Hom.comm]
@@ -386,7 +385,7 @@ section
 variable (a : Z ⟶ₖ X 0) (w : (T.d 0).comp a = 0)
 
 @[simp] lemma aug_f_apply (z : Z.E i) :
-    (T.aug a w).f i z = T.entry 0 (by vomega) (a.f i z) := rfl
+    (T.aug a w).f i z = T.entry 0 (by ((try dsimp only [OAI.NumberTheory.Transcendence.Cx.Tower.vdeg] at *); omega)) (a.f i z) := rfl
 
 @[simp] lemma π_aug : T.π.comp (T.aug a w) = a := by ext; simp
 
@@ -431,14 +430,14 @@ def totFiber (f : T.Hom U) : Cx.fiber f.tot ≅ f.fiber.tot where
   hom := {
     f _ := f.fiber.packAdd fun p => fiberAdd
       ((eval p).comp Cx.fiber.fst)
-      (sign p • (((Y p).reindex (by vomega)).comp ((eval p).comp Cx.fiber.snd)))
+      (sign p • (((Y p).reindex (by ((try dsimp only [OAI.NumberTheory.Transcendence.Cx.Tower.vdeg] at *); omega))).comp ((eval p).comp Cx.fiber.snd)))
     comm _ _ := by
       ext p <;> cases p <;> simp [smul_sub]
       abel }
   inv := {
     f _ := fiberAdd
       (T.packAdd fun p => Cx.fiber.fst.comp (eval p))
-      (U.packAdd fun p => sign p • (((Y p).reindex (by vomega)).comp (Cx.fiber.snd.comp (eval p))))
+      (U.packAdd fun p => sign p • (((Y p).reindex (by ((try dsimp only [OAI.NumberTheory.Transcendence.Cx.Tower.vdeg] at *); omega))).comp (Cx.fiber.snd.comp (eval p))))
     comm _ _ := by
       ext p <;> cases p <;> simp [smul_sub]
       abel }
@@ -450,14 +449,14 @@ variable (f : T.Hom U)
 @[simp] lemma eval_totFiber_hom (p : ℕ) (x : (Cx.fiber f.tot).E i) :
     eval p (f.totFiber.hom.f _ x) =
       Cx.fiber.mk (eval p (Cx.fiber.fst x))
-        (sign p • (Y p).reindex (by vomega) (eval p (Cx.fiber.snd x))) := rfl
+        (sign p • (Y p).reindex (by ((try dsimp only [OAI.NumberTheory.Transcendence.Cx.Tower.vdeg] at *); omega)) (eval p (Cx.fiber.snd x))) := rfl
 
 @[simp] lemma eval_fst_totFiber_inv (p : ℕ) (x : f.fiber.tot.E i) :
     eval p (Cx.fiber.fst (f.totFiber.inv.f _ x)) = Cx.fiber.fst (eval p x) := rfl
 
 @[simp] lemma eval_snd_totFiber_inv (p : ℕ) (x : f.fiber.tot.E i) :
     eval p (Cx.fiber.snd (f.totFiber.inv.f _ x)) =
-      sign p • (Y p).reindex (by vomega) (Cx.fiber.snd (eval p x)) := rfl
+      sign p • (Y p).reindex (by ((try dsimp only [OAI.NumberTheory.Transcendence.Cx.Tower.vdeg] at *); omega)) (Cx.fiber.snd (eval p x)) := rfl
 
 variable [∀ p, (X p).Scalar R] [∀ p, (Y p).Scalar R] [T.IsLinear R] [U.IsLinear R]
   [hf : ∀ p, Fact ((f.app p).Linear R)]

@@ -1,5 +1,7 @@
 module
 
+-- MathDB adaptation. The vertical degree calculations use ordinary tactics.
+
 public import OAI.NumberTheory.Transcendence.Geo.Cx.Tower
 
 /-!
@@ -60,7 +62,7 @@ lemma inFil_entry (T : Tower X) (p : ℕ) (h : j = vdeg i p) (x : (X p).E j) :
   fun _ hq => eval_entry_ne hq.ne h x
 
 lemma InFil.leading_d (hx : InFil p x) (h : i+1=j) :
-    eval p (T.tot.d h x) = sign p • (X p).d (by vomega) (eval p x) := by
+    eval p (T.tot.d h x) = sign p • (X p).d (by ((try dsimp only [OAI.NumberTheory.Transcendence.Cx.Tower.vdeg] at *); omega)) (eval p x) := by
   cases p with
   | zero => simp
   | succ p => simp [hx p]
@@ -73,13 +75,13 @@ lemma InFil.cycle (hx : InFil p x) (hc : T.tot.Cycle x) :
     (X p).Cycle (eval p x) := by
   have e := hx.leading_d rfl
   rw [hc.d_zero, map_zero, eq_comm, sign_smul_eq_zero] at e
-  exact (cycle_iff (by vomega : vdeg i p+1 = vdeg (i+1) p) _).mpr e
+  exact (cycle_iff (by ((try dsimp only [OAI.NumberTheory.Transcendence.Cx.Tower.vdeg] at *); omega) : vdeg i p+1 = vdeg (i+1) p) _).mpr e
 
 lemma bdry_d_eval (hc : T.tot.Cycle x) (p : ℕ) :
     (X (p+1)).Bdry ((T.d p).f _ (eval p x)) := by
   have e := congrArg (eval (p+1)) (hc.d_zero rfl)
   rw [eval_succ_d, map_zero, sub_eq_zero] at e
-  rw [← bdry_reindex (by vomega : vdeg i p = vdeg (i+1) (p+1)), e]
+  rw [← bdry_reindex (by ((try dsimp only [OAI.NumberTheory.Transcendence.Cx.Tower.vdeg] at *); omega) : vdeg i p = vdeg (i+1) (p+1)), e]
   exact (bdry_d ..).zsmul _
 
 lemma InFil.leading_class (hx : InFil p x) (hc : T.tot.Cycle x) :
@@ -90,12 +92,12 @@ lemma InFil.leading_class (hx : InFil p x) (hc : T.tot.Cycle x) :
 
 lemma d_entry_cycle (T : Tower X) (g : i+1=k)
     (h : j = vdeg i p) {a : (X p).E j} (ha : (X p).Cycle a) :
-    T.tot.d g (T.entry p h a) = T.entry (p+1) (by vomega) ((T.d p).f _ a) := by
+    T.tot.d g (T.entry p h a) = T.entry (p+1) (by ((try dsimp only [OAI.NumberTheory.Transcendence.Cx.Tower.vdeg] at *); omega)) ((T.d p).f _ a) := by
   simp [d_entry, ha.d_zero]
 
 lemma InFil.clear (hx : InFil p x) (hb : (X p).Bdry (eval p x)) (g : j+1=i) :
     ∃ z, InFil p z ∧ InFil (p+1) (x - T.tot.d g z) := by
-  obtain ⟨a,ha⟩ := hb.exists_d_eq (by vomega : vdeg j p + 1 = _)
+  obtain ⟨a,ha⟩ := hb.exists_d_eq (by ((try dsimp only [OAI.NumberTheory.Transcendence.Cx.Tower.vdeg] at *); omega) : vdeg j p + 1 = _)
   have hz := inFil_entry T p (i := j) rfl (sign p • a)
   refine ⟨_, hz, inFil_succ.mpr ⟨hx.sub (hz.d g), ?_⟩⟩
   rw [map_sub, hz.leading_d]
@@ -109,7 +111,7 @@ lemma InFil.clear_succ (hx : InFil (p+1) x) (hc : T.tot.Cycle x)
   obtain ⟨a,ha⟩ := (he _).mp (hx.leading_class hc)
   obtain ⟨b,hb,rfl⟩ := cl_surj a
   rw [Cx.Hom.H_cl _ hb, eq_comm, cl_eq_cl (hx.cycle hc) (hb.map _)] at ha
-  let w := T.entry p (by vomega : vdeg i (p+1) = vdeg j p) b
+  let w := T.entry p (by ((try dsimp only [OAI.NumberTheory.Transcendence.Cx.Tower.vdeg] at *); omega) : vdeg i (p+1) = vdeg j p) b
   have dw : T.tot.d g w = T.entry (p+1) rfl ((T.d p).f _ b) := d_entry_cycle T g _ hb
   obtain ⟨z,hz,e⟩ := (hx.sub (inFil_entry _ _ (i := i) rfl ((T.d p).f _ b))).clear
     (by simpa) g
@@ -203,7 +205,7 @@ lemma edge_exact (i : ℤ)
   · obtain ⟨b,hb,rfl⟩ := cl_surj a
     rw [Cx.Hom.H_cl _ hb, cl_eq_zero (hb.map _)]
     intro h
-    obtain ⟨x,_,hx,e⟩ := T.lift_leading (by vomega : i = vdeg i 0) hb h he
+    obtain ⟨x,_,hx,e⟩ := T.lift_leading (by ((try dsimp only [OAI.NumberTheory.Transcendence.Cx.Tower.vdeg] at *); omega) : i = vdeg i 0) hb h he
     exact ⟨T.tot.cl x, by simp [hx,e]⟩
   · rintro ⟨_,rfl⟩; simp
 
@@ -213,13 +215,13 @@ lemma exact_H_subsingleton (p : ℕ) (h : Subsingleton ((X (p+1)).H i)) :
 
 lemma edge_low (i : ℤ) (h : ∀ p j, j < i → Subsingleton ((X p).H j)) :
     Function.Injective (T.π.H i) ∧ Function.Exact (T.π.H i) ((T.d 0).H i) :=
-  ⟨T.edge_injective i (fun _ => T.exact_H_subsingleton _ (h _ _ (by vomega))),
-   T.edge_exact i (fun _ _ => T.exact_H_subsingleton _ (h _ _ (by vomega)))⟩
+  ⟨T.edge_injective i (fun _ => T.exact_H_subsingleton _ (h _ _ (by ((try dsimp only [OAI.NumberTheory.Transcendence.Cx.Tower.vdeg] at *); omega)))),
+   T.edge_exact i (fun _ _ => T.exact_H_subsingleton _ (h _ _ (by ((try dsimp only [OAI.NumberTheory.Transcendence.Cx.Tower.vdeg] at *); omega))))⟩
 
 lemma exact_of_columns (i : ℤ) (h : ∀ p, Subsingleton ((X p).H (vdeg i p))) :
     Subsingleton (T.tot.H i) := by
   have h0 := h 0
-  rw [show vdeg i 0 = i by vomega] at h0
+  rw [show vdeg i 0 = i by ((try dsimp only [OAI.NumberTheory.Transcendence.Cx.Tower.vdeg] at *); omega)] at h0
   exact ⟨fun _ _ => T.edge_injective i (fun _ => T.exact_H_subsingleton _ (h _))
     (Subsingleton.elim ..)⟩
 
@@ -287,7 +289,7 @@ lemma Ends.clear (hx : Ends (p+1) x) (hd : Ends (p+1) (T.tot.d rfl x))
     (he : Function.Exact ((T.d p).f (vdeg i (p+1))) ((T.d (p+1)).f _)) (g : j+1=i) :
     ∃ z, Ends p z ∧ Ends p (x - T.tot.d g z) := by
   obtain ⟨a,ha⟩ := (he _).mp (hx.leading _ hd)
-  have hz := T.ends_entry p (by vomega : vdeg i (p+1) = vdeg j p) a
+  have hz := T.ends_entry p (by ((try dsimp only [OAI.NumberTheory.Transcendence.Cx.Tower.vdeg] at *); omega) : vdeg i (p+1) = vdeg j p) a
   refine ⟨_, hz, ends_iff.mpr ⟨hx.sub (hz.d g), ?_⟩⟩
   simp [ha]
 
@@ -312,7 +314,7 @@ lemma FiniteDiagonal.ends (hf : FiniteDiagonal X i) (x : T.tot.E i) : ∃ p, End
   exact ⟨b, fun _ h => (hb _ h).allEq ..⟩
 
 lemma finiteDiagonal_of_isGE {b : ℤ} (hb : ∀ p, (X p).IsGE b) (i : ℤ) : FiniteDiagonal X i :=
-  ⟨(i-b).toNat, fun _ _ => hb _ _ (by vomega)⟩
+  ⟨(i-b).toNat, fun _ _ => hb _ _ (by ((try dsimp only [OAI.NumberTheory.Transcendence.Cx.Tower.vdeg] at *); omega))⟩
 
 lemma exact_of_rows (T : Tower X) (i : ℤ) (hf : FiniteDiagonal X i)
     (hz : Function.Injective ((T.d 0).f i))
@@ -328,7 +330,7 @@ lemma exact_of_rows (T : Tower X) (i : ℤ) (hf : FiniteDiagonal X i)
   rw [map_zero]
   cases q with
   | zero =>
-    rw [← show vdeg i 0 = i by vomega] at hz
+    rw [← show vdeg i 0 = i by ((try dsimp only [OAI.NumberTheory.Transcendence.Cx.Tower.vdeg] at *); omega)] at hz
     apply hz
     rw [hy.leading rfl (by simp [hx.d_zero]), map_zero]
   | succ q => exact hy _ (by omega)
@@ -421,7 +423,7 @@ structure ColHomotopy (f g : T.Hom U) where
 variable {f g : T.Hom U}
 
 def RowHomotopy.tot (H : RowHomotopy f g) : Homotopy f.tot g.tot where
-  s _ := U.packAdd fun p => ((Y p).reindex (by vomega)).comp
+  s _ := U.packAdd fun p => ((Y p).reindex (by ((try dsimp only [OAI.NumberTheory.Transcendence.Cx.Tower.vdeg] at *); omega))).comp
     (((H.s p).f _).comp (eval (p+1)))
   s_d h x := by
     ext p
@@ -437,7 +439,7 @@ def RowHomotopy.tot (H : RowHomotopy f g) : Homotopy f.tot g.tot where
       rw [sub_sub_eq_add_sub, sub_add_eq_add_sub]
 
 def ColHomotopy.tot (H : ColHomotopy f g) : Homotopy f.tot g.tot where
-  s _ := U.packAdd fun p => sign p • (((Y p).reindex (by vomega)).comp
+  s _ := U.packAdd fun p => sign p • (((Y p).reindex (by ((try dsimp only [OAI.NumberTheory.Transcendence.Cx.Tower.vdeg] at *); omega))).comp
     (((H.app p).s _).comp (eval p)))
   s_d h x := by
     ext p
@@ -446,11 +448,11 @@ def ColHomotopy.tot (H : ColHomotopy f g) : Homotopy f.tot g.tot where
 
 @[simp] lemma RowHomotopy.eval_tot_s (H : RowHomotopy f g) (p : ℕ) (x : T.tot.E i) :
     eval p (H.tot.s _ x) =
-      (Y p).reindex (by vomega) ((H.s p).f _ (eval (p+1) x)) := rfl
+      (Y p).reindex (by ((try dsimp only [OAI.NumberTheory.Transcendence.Cx.Tower.vdeg] at *); omega)) ((H.s p).f _ (eval (p+1) x)) := rfl
 
 @[simp] lemma ColHomotopy.eval_tot_s (H : ColHomotopy f g) (p : ℕ) (x : T.tot.E i) :
     eval p (H.tot.s _ x) =
-      sign p • (Y p).reindex (by vomega) ((H.app p).s _ (eval p x)) := rfl
+      sign p • (Y p).reindex (by ((try dsimp only [OAI.NumberTheory.Transcendence.Cx.Tower.vdeg] at *); omega)) ((H.app p).s _ (eval p x)) := rfl
 
 /-! ## Splittings -/
 
@@ -508,7 +510,7 @@ def homotopy :
 
 @[simp] lemma eval_homotopy_s (p : ℕ) (x : T.tot.E i) :
     eval p ((H.homotopy w).s _ x) =
-      (X p).reindex (by vomega) ((H.s p).f _ (eval (p+1) x)) := by
+      (X p).reindex (by ((try dsimp only [OAI.NumberTheory.Transcendence.Cx.Tower.vdeg] at *); omega)) ((H.s p).f _ (eval (p+1) x)) := by
   simp [homotopy, Homotopy.trans, Homotopy.ofEq, rowHomotopy]
 
 include H

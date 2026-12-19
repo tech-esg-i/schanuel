@@ -1,5 +1,7 @@
 module
 
+-- MathDB adaptation. The vertical degree calculations use ordinary tactics.
+
 public import OAI.NumberTheory.Transcendence.Geo.Topos.Tower
 
 /-!
@@ -341,7 +343,7 @@ open scoped Cx.Tower
 
 def π : T.tot.Hom (X 0) where
   app p := (T.stalk p).π.comp (T.proj p)
-  map i := ((X 0).map_reindex (show vdeg i 0 = i by vomega)).comp (T.component i 0).map
+  map i := ((X 0).map_reindex (show vdeg i 0 = i by ((try dsimp only [OAI.NumberTheory.Transcendence.Cx.Tower.vdeg] at *); omega))).comp (T.component i 0).map
 
 lemma π_stalk (p : S.pt) : T.π.app p = (T.stalk p).π.comp (T.proj p) := rfl
 

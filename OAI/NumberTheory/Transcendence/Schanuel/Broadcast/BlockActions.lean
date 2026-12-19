@@ -5,6 +5,7 @@ public import OAI.NumberTheory.Transcendence.Schanuel.Broadcast.Readout
 import OAI.NumberTheory.Transcendence.Schanuel.Broadcast.StableCore
 import OAI.NumberTheory.Transcendence.Schanuel.Presentation.Permutation
 
+-- MathDB adaptation. Explicit proofs below replace the upstream tactic calls.
 /-!
 # Broadcasting to full blocks
 
@@ -42,15 +43,712 @@ def model : Model (ThermalReg w) where
   map := P.embed
   zip := P.zip
   nil := P.zipEmpty
-  map_id _ _ := by door!; intros; rfl
-  map_symm _ := by door!; intros; rfl
-  map_trans _ _ := by door!; intros; rfl
-  map_par _ _ := by door!; intros; rfl
-  map_swap _ _ _ _ := by door!; intros; rfl
-  map_assoc _ _ _ _ _ _ := by door!; intros; rfl
-  map_left _ _ := by door!; intros; rfl
-  map_right _ _ := by door!; intros; rfl
-  map_shuttle _ _ _ _ := by door!; intros; rfl
+  map_id _ _ := by rename_i arg4 arg5; refine (
+      let cert14 := (@Schanuel.Pattern.block (@ι) (@w) (@P) (@arg4) (@arg5));
+      let cert19 := (@Schanuel.Pattern.embedEquiv (@ι) (@w) (@P) (@arg4) (@arg4) (@arg5) (@arg5) (@_root_.Equiv.refl
+        (@arg4)));
+      (@Schanuel.Presentation.MatrixIso.PermTrace.finish (@ι) (@w) cert14 cert14 (@Schanuel.Presentation.MatrixIso.perm
+        (@ι) (@w) cert14 cert14 cert19) (@Schanuel.Circuit.GateSystem.idG (@Schanuel.Presentation.ThermalReg (@ι) (@w))
+        (@Schanuel.Presentation.MatrixIso.instGateSystemThermalReg (@ι) (@w)) cert14) cert19 (@fun (xarg1 : (@ι)) =>
+        (@_root_.Equiv.refl (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+        (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert14)) (@xarg1))))
+        (@Schanuel.Presentation.MatrixIso.PermTrace.leaf (@ι) (@w) cert14 cert14 cert19)
+        (@Schanuel.Presentation.MatrixIso.perm_idG (@ι) (@w) cert14) ?_)); intros; rfl
+  map_symm _ := by rename_i arg4 arg5 _ _ arg8; refine (
+      let cert14 := (@Schanuel.Pattern.block (@ι) (@w) (@P) (@arg5) (inferInstanceAs (@Schanuel.Alphabet (@arg5))));
+      let cert18 := (@Schanuel.Pattern.block (@ι) (@w) (@P) (@arg4) (inferInstanceAs (@Schanuel.Alphabet (@arg4))));
+      let cert26 := (@Schanuel.Pattern.embedEquiv (@ι) (@w) (@P) (@arg5) (@arg4) (inferInstanceAs (@Schanuel.Alphabet
+        (@arg5))) (inferInstanceAs (@Schanuel.Alphabet (@arg4))) (@_root_.Equiv.symm (@arg4) (@arg5) (@arg8)));
+      let cert33 := (@Schanuel.Pattern.embedEquiv (@ι) (@w) (@P) (@arg4) (@arg5) (inferInstanceAs (@Schanuel.Alphabet
+        (@arg4))) (inferInstanceAs (@Schanuel.Alphabet (@arg5))) (@arg8));
+      let cert34 := (@Schanuel.Presentation.MatrixIso.perm (@ι) (@w) cert18 cert14 cert33);
+      (@Schanuel.Presentation.MatrixIso.PermTrace.finish (@ι) (@w) cert14 cert18 (@Schanuel.Presentation.MatrixIso.perm
+        (@ι) (@w) cert14 cert18 cert26) (@Schanuel.Circuit.GateSystem.invG (@Schanuel.Presentation.ThermalReg (@ι) (@w))
+        (@Schanuel.Presentation.MatrixIso.instGateSystemThermalReg (@ι) (@w)) cert18 cert14 cert34) cert26 (@fun (xarg1 :
+        (@ι)) => (@_root_.Equiv.symm (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+        (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert18)) (@xarg1)) (@Schanuel.Presentation.Frame.idx (@ι)
+        (@Schanuel.Presentation.Reg.toFrame (@ι) (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert14)) (@xarg1))
+        (@Schanuel.Pattern.embedEquiv (@ι) (@w) (@P) (@arg4) (@arg5) (inferInstanceAs (@Schanuel.Alphabet (@arg4)))
+        (inferInstanceAs (@Schanuel.Alphabet (@arg5))) (@arg8) (@xarg1))))
+        (@Schanuel.Presentation.MatrixIso.PermTrace.leaf (@ι) (@w) cert14 cert18 cert26)
+        (@Schanuel.Presentation.MatrixIso.PermTrace.stepInv (@ι) (@w) cert18 cert14 cert34 cert33
+        (@Schanuel.Presentation.MatrixIso.PermTrace.leaf (@ι) (@w) cert18 cert14 cert33)) ?_)); intros; rfl
+  map_trans _ _ := by rename_i arg4 arg5 arg6 _ _ _ arg10 arg11; refine (
+      let cert14 := (@Schanuel.Pattern.block (@ι) (@w) (@P) (@arg4) (inferInstanceAs (@Schanuel.Alphabet (@arg4))));
+      let cert18 := (@Schanuel.Pattern.block (@ι) (@w) (@P) (@arg6) (inferInstanceAs (@Schanuel.Alphabet (@arg6))));
+      let cert29 := (@Schanuel.Pattern.embedEquiv (@ι) (@w) (@P) (@arg4) (@arg6) (inferInstanceAs (@Schanuel.Alphabet
+        (@arg4))) (inferInstanceAs (@Schanuel.Alphabet (@arg6))) (@_root_.Equiv.trans (@arg4) (@arg5) (@arg6) (@arg10)
+        (@arg11)));
+      let cert38 := (@Schanuel.Pattern.block (@ι) (@w) (@P) (@arg5) (inferInstanceAs (@Schanuel.Alphabet (@arg5))));
+      let cert39 := (@Schanuel.Pattern.embedEquiv (@ι) (@w) (@P) (@arg4) (@arg5) (inferInstanceAs (@Schanuel.Alphabet
+        (@arg4))) (inferInstanceAs (@Schanuel.Alphabet (@arg5))) (@arg10));
+      let cert40 := (@Schanuel.Presentation.MatrixIso.perm (@ι) (@w) cert14 cert38 cert39);
+      let cert41 := (@Schanuel.Pattern.embedEquiv (@ι) (@w) (@P) (@arg5) (@arg6) (inferInstanceAs (@Schanuel.Alphabet
+        (@arg5))) (inferInstanceAs (@Schanuel.Alphabet (@arg6))) (@arg11));
+      let cert42 := (@Schanuel.Presentation.MatrixIso.perm (@ι) (@w) cert38 cert18 cert41);
+      (@Schanuel.Presentation.MatrixIso.PermTrace.finish (@ι) (@w) cert14 cert18 (@Schanuel.Presentation.MatrixIso.perm
+        (@ι) (@w) cert14 cert18 cert29) (@Schanuel.Circuit.GateSystem.seq (@Schanuel.Presentation.ThermalReg (@ι) (@w))
+        (@Schanuel.Presentation.MatrixIso.instGateSystemThermalReg (@ι) (@w)) cert14 cert38 cert18 cert40 cert42) cert29
+        (@fun (xarg1 : (@ι)) => (@_root_.Equiv.trans (@Schanuel.Presentation.Frame.idx (@ι)
+        (@Schanuel.Presentation.Reg.toFrame (@ι) (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert14)) (@xarg1))
+        (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+        (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert38)) (@xarg1)) (@Schanuel.Presentation.Frame.idx (@ι)
+        (@Schanuel.Presentation.Reg.toFrame (@ι) (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert18)) (@xarg1))
+        (@Schanuel.Pattern.embedEquiv (@ι) (@w) (@P) (@arg4) (@arg5) (inferInstanceAs (@Schanuel.Alphabet (@arg4)))
+        (inferInstanceAs (@Schanuel.Alphabet (@arg5))) (@arg10) (@xarg1)) (@Schanuel.Pattern.embedEquiv (@ι) (@w) (@P)
+        (@arg5) (@arg6) (inferInstanceAs (@Schanuel.Alphabet (@arg5))) (inferInstanceAs (@Schanuel.Alphabet (@arg6)))
+        (@arg11) (@xarg1)))) (@Schanuel.Presentation.MatrixIso.PermTrace.leaf (@ι) (@w) cert14 cert18 cert29)
+        (@Schanuel.Presentation.MatrixIso.PermTrace.stepSeq (@ι) (@w) cert14 cert38 cert18 cert40 cert42 cert39 cert41
+        (@Schanuel.Presentation.MatrixIso.PermTrace.leaf (@ι) (@w) cert14 cert38 cert39)
+        (@Schanuel.Presentation.MatrixIso.PermTrace.leaf (@ι) (@w) cert38 cert18 cert41)) ?_)); intros; rfl
+  map_par _ _ := by rename_i arg4 arg5 arg6 arg7 _ _ _ _ arg12 arg13; refine (
+      let cert8 := (@Schanuel.Presentation.ThermalReg (@ι) (@w));
+      let cert10 := (@Schanuel.Presentation.MatrixIso.instGateSystemThermalReg (@ι) (@w));
+      let cert19 := (@Schanuel.Pattern.block (@ι) (@w) (@P) (@arg4) (inferInstanceAs (@Schanuel.Alphabet (@arg4))));
+      let cert23 := (@Schanuel.Pattern.block (@ι) (@w) (@P) (@arg5) (inferInstanceAs (@Schanuel.Alphabet (@arg5))));
+      let cert24 := (@Schanuel.Circuit.GateSystem.pair cert8 cert10 cert19 cert23);
+      let cert28 := (@_root_.Prod (@arg6) (@arg7));
+      let cert34 := (@Schanuel.Alphabet.instProd (@arg6) (@arg7) (inferInstanceAs (@Schanuel.Alphabet (@arg6)))
+        (inferInstanceAs (@Schanuel.Alphabet (@arg7))));
+      let cert35 := (@Schanuel.Pattern.block (@ι) (@w) (@P) cert28 cert34);
+      let cert37 := (@_root_.Prod (@arg4) (@arg5));
+      let cert38 := (@Schanuel.Alphabet.instProd (@arg4) (@arg5) (inferInstanceAs (@Schanuel.Alphabet (@arg4)))
+        (inferInstanceAs (@Schanuel.Alphabet (@arg5))));
+      let cert39 := (@Schanuel.Pattern.block (@ι) (@w) (@P) cert37 cert38);
+      let cert42 := (@Schanuel.Pattern.zipEquiv (@ι) (@w) (@P) (@arg4) (@arg5) (inferInstanceAs (@Schanuel.Alphabet
+        (@arg4))) (inferInstanceAs (@Schanuel.Alphabet (@arg5))));
+      let cert43 := (@Schanuel.Presentation.MatrixIso.perm (@ι) (@w) cert24 cert39 cert42);
+      let cert51 := (@_root_.Equiv.prodCongr (@arg4) (@arg6) (@arg5) (@arg7) (@arg12) (@arg13));
+      let cert52 := (@Schanuel.Pattern.embedEquiv (@ι) (@w) (@P) cert37 cert28 cert38 cert34 cert51);
+      let cert53 := (@Schanuel.Presentation.MatrixIso.perm (@ι) (@w) cert39 cert35 cert52);
+      let cert55 := (@Schanuel.Pattern.block (@ι) (@w) (@P) (@arg6) (inferInstanceAs (@Schanuel.Alphabet (@arg6))));
+      let cert56 := (@Schanuel.Pattern.block (@ι) (@w) (@P) (@arg7) (inferInstanceAs (@Schanuel.Alphabet (@arg7))));
+      let cert57 := (@Schanuel.Circuit.GateSystem.pair cert8 cert10 cert55 cert56);
+      let cert59 := (@Schanuel.Pattern.embedEquiv (@ι) (@w) (@P) (@arg4) (@arg6) (inferInstanceAs (@Schanuel.Alphabet
+        (@arg4))) (inferInstanceAs (@Schanuel.Alphabet (@arg6))) (@arg12));
+      let cert60 := (@Schanuel.Presentation.MatrixIso.perm (@ι) (@w) cert19 cert55 cert59);
+      let cert61 := (@Schanuel.Pattern.embedEquiv (@ι) (@w) (@P) (@arg5) (@arg7) (inferInstanceAs (@Schanuel.Alphabet
+        (@arg5))) (inferInstanceAs (@Schanuel.Alphabet (@arg7))) (@arg13));
+      let cert62 := (@Schanuel.Presentation.MatrixIso.perm (@ι) (@w) cert23 cert56 cert61);
+      let cert63 := (@Schanuel.Circuit.GateSystem.par cert8 cert10 cert19 cert23 cert55 cert56 cert60 cert62);
+      let cert64 := (@Schanuel.Pattern.zipEquiv (@ι) (@w) (@P) (@arg6) (@arg7) (inferInstanceAs (@Schanuel.Alphabet
+        (@arg6))) (inferInstanceAs (@Schanuel.Alphabet (@arg7))));
+      let cert65 := (@Schanuel.Presentation.MatrixIso.perm (@ι) (@w) cert57 cert35 cert64);
+      (@Schanuel.Presentation.MatrixIso.PermTrace.finish (@ι) (@w) cert24 cert35 (@Schanuel.Circuit.GateSystem.seq cert8
+        cert10 cert24 cert39 cert35 cert43 cert53) (@Schanuel.Circuit.GateSystem.seq cert8 cert10 cert24 cert57 cert35
+        cert63 cert65) (@fun (xarg1 : (@ι)) => let cert74 := (@Schanuel.Presentation.Frame.idx (@ι)
+        (@Schanuel.Presentation.Reg.toFrame (@ι) (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert24)) (@xarg1));
+      let cert80 := (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+        (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert35)) (@xarg1));
+      (@_root_.Equiv.trans cert74 (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+        (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert39)) (@xarg1)) cert80 (@Schanuel.Pattern.zipEquiv (@ι)
+        (@w) (@P) (@arg4) (@arg5) (inferInstanceAs (@Schanuel.Alphabet (@arg4))) (inferInstanceAs (@Schanuel.Alphabet
+        (@arg5))) (@xarg1)) (@Schanuel.Pattern.embedEquiv (@ι) (@w) (@P) cert37 cert28 cert38 cert34 cert51 (@xarg1))))
+        (@fun (xarg1 : (@ι)) => let cert74 := (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame
+        (@ι) (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert24)) (@xarg1));
+      let cert80 := (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+        (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert35)) (@xarg1));
+      let cert102 := (@_root_.Equiv.prodCongr (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame
+        (@ι) (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert19)) (@xarg1)) (@Schanuel.Presentation.Frame.idx (@ι)
+        (@Schanuel.Presentation.Reg.toFrame (@ι) (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert55)) (@xarg1))
+        (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+        (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert23)) (@xarg1)) (@Schanuel.Presentation.Frame.idx (@ι)
+        (@Schanuel.Presentation.Reg.toFrame (@ι) (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert56)) (@xarg1))
+        (@Schanuel.Pattern.embedEquiv (@ι) (@w) (@P) (@arg4) (@arg6) (inferInstanceAs (@Schanuel.Alphabet (@arg4)))
+        (inferInstanceAs (@Schanuel.Alphabet (@arg6))) (@arg12) (@xarg1)) (@Schanuel.Pattern.embedEquiv (@ι) (@w) (@P)
+        (@arg5) (@arg7) (inferInstanceAs (@Schanuel.Alphabet (@arg5))) (inferInstanceAs (@Schanuel.Alphabet (@arg7)))
+        (@arg13) (@xarg1)));
+      (@_root_.Equiv.trans cert74 (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+        (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert57)) (@xarg1)) cert80 cert102 (@Schanuel.Pattern.zipEquiv
+        (@ι) (@w) (@P) (@arg6) (@arg7) (inferInstanceAs (@Schanuel.Alphabet (@arg6))) (inferInstanceAs
+        (@Schanuel.Alphabet (@arg7))) (@xarg1)))) (@Schanuel.Presentation.MatrixIso.PermTrace.stepSeq (@ι) (@w) cert24
+        cert39 cert35 cert43 cert53 cert42 cert52 (@Schanuel.Presentation.MatrixIso.PermTrace.leaf (@ι) (@w) cert24
+        cert39 cert42) (@Schanuel.Presentation.MatrixIso.PermTrace.leaf (@ι) (@w) cert39 cert35 cert52))
+        (@Schanuel.Presentation.MatrixIso.PermTrace.stepSeq (@ι) (@w) cert24 cert57 cert35 cert63 cert65 (@fun (xarg1 :
+        (@ι)) => let cert102 := (@_root_.Equiv.prodCongr (@Schanuel.Presentation.Frame.idx (@ι)
+        (@Schanuel.Presentation.Reg.toFrame (@ι) (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert19)) (@xarg1))
+        (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+        (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert55)) (@xarg1)) (@Schanuel.Presentation.Frame.idx (@ι)
+        (@Schanuel.Presentation.Reg.toFrame (@ι) (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert23)) (@xarg1))
+        (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+        (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert56)) (@xarg1)) (@Schanuel.Pattern.embedEquiv (@ι) (@w)
+        (@P) (@arg4) (@arg6) (inferInstanceAs (@Schanuel.Alphabet (@arg4))) (inferInstanceAs (@Schanuel.Alphabet
+        (@arg6))) (@arg12) (@xarg1)) (@Schanuel.Pattern.embedEquiv (@ι) (@w) (@P) (@arg5) (@arg7) (inferInstanceAs
+        (@Schanuel.Alphabet (@arg5))) (inferInstanceAs (@Schanuel.Alphabet (@arg7))) (@arg13) (@xarg1)));
+      cert102) cert64 (@Schanuel.Presentation.MatrixIso.PermTrace.stepPar (@ι) (@w) cert19 cert55 cert23 cert56 cert60
+        cert62 cert59 cert61 (@Schanuel.Presentation.MatrixIso.PermTrace.leaf (@ι) (@w) cert19 cert55 cert59)
+        (@Schanuel.Presentation.MatrixIso.PermTrace.leaf (@ι) (@w) cert23 cert56 cert61))
+        (@Schanuel.Presentation.MatrixIso.PermTrace.leaf (@ι) (@w) cert57 cert35 cert64)) ?_)); intros; rfl
+  map_swap _ _ _ _ := by rename_i arg4 arg5 arg6 arg7; refine (
+      let cert8 := (@Schanuel.Presentation.ThermalReg (@ι) (@w));
+      let cert10 := (@Schanuel.Presentation.MatrixIso.instGateSystemThermalReg (@ι) (@w));
+      let cert19 := (@Schanuel.Pattern.block (@ι) (@w) (@P) (@arg4) (@arg6));
+      let cert23 := (@Schanuel.Pattern.block (@ι) (@w) (@P) (@arg5) (@arg7));
+      let cert24 := (@Schanuel.Circuit.GateSystem.pair cert8 cert10 cert19 cert23);
+      let cert26 := (@_root_.Prod (@arg5) (@arg4));
+      let cert28 := (@Schanuel.Alphabet.instProd (@arg5) (@arg4) (@arg7) (@arg6));
+      let cert29 := (@Schanuel.Pattern.block (@ι) (@w) (@P) cert26 cert28);
+      let cert31 := (@_root_.Prod (@arg4) (@arg5));
+      let cert32 := (@Schanuel.Alphabet.instProd (@arg4) (@arg5) (@arg6) (@arg7));
+      let cert33 := (@Schanuel.Pattern.block (@ι) (@w) (@P) cert31 cert32);
+      let cert36 := (@Schanuel.Pattern.zipEquiv (@ι) (@w) (@P) (@arg4) (@arg5) (@arg6) (@arg7));
+      let cert37 := (@Schanuel.Presentation.MatrixIso.perm (@ι) (@w) cert24 cert33 cert36);
+      let cert40 := (@_root_.Equiv.prodComm (@arg4) (@arg5));
+      let cert41 := (@Schanuel.Pattern.embedEquiv (@ι) (@w) (@P) cert31 cert26 cert32 cert28 cert40);
+      let cert42 := (@Schanuel.Presentation.MatrixIso.perm (@ι) (@w) cert33 cert29 cert41);
+      let cert44 := (@Schanuel.Circuit.GateSystem.pair cert8 cert10 cert23 cert19);
+      let cert46 := (@Schanuel.Circuit.GateSystem.swapG cert8 cert10 cert19 cert23);
+      let cert47 := (@Schanuel.Pattern.zipEquiv (@ι) (@w) (@P) (@arg5) (@arg4) (@arg7) (@arg6));
+      let cert48 := (@Schanuel.Presentation.MatrixIso.perm (@ι) (@w) cert44 cert29 cert47);
+      (@Schanuel.Presentation.MatrixIso.PermTrace.finish (@ι) (@w) cert24 cert29 (@Schanuel.Circuit.GateSystem.seq cert8
+        cert10 cert24 cert33 cert29 cert37 cert42) (@Schanuel.Circuit.GateSystem.seq cert8 cert10 cert24 cert44 cert29
+        cert46 cert48) (@fun (xarg1 : (@ι)) => let cert57 := (@Schanuel.Presentation.Frame.idx (@ι)
+        (@Schanuel.Presentation.Reg.toFrame (@ι) (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert24)) (@xarg1));
+      let cert63 := (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+        (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert29)) (@xarg1));
+      (@_root_.Equiv.trans cert57 (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+        (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert33)) (@xarg1)) cert63 (@Schanuel.Pattern.zipEquiv (@ι)
+        (@w) (@P) (@arg4) (@arg5) (@arg6) (@arg7) (@xarg1)) (@Schanuel.Pattern.embedEquiv (@ι) (@w) (@P) cert31 cert26
+        cert32 cert28 cert40 (@xarg1)))) (@fun (xarg1 : (@ι)) => let cert57 := (@Schanuel.Presentation.Frame.idx (@ι)
+        (@Schanuel.Presentation.Reg.toFrame (@ι) (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert24)) (@xarg1));
+      let cert63 := (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+        (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert29)) (@xarg1));
+      let cert77 := (@_root_.Equiv.prodComm (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame
+        (@ι) (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert19)) (@xarg1)) (@Schanuel.Presentation.Frame.idx (@ι)
+        (@Schanuel.Presentation.Reg.toFrame (@ι) (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert23)) (@xarg1)));
+      (@_root_.Equiv.trans cert57 (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+        (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert44)) (@xarg1)) cert63 cert77 (@Schanuel.Pattern.zipEquiv
+        (@ι) (@w) (@P) (@arg5) (@arg4) (@arg7) (@arg6) (@xarg1)))) (@Schanuel.Presentation.MatrixIso.PermTrace.stepSeq
+        (@ι) (@w) cert24 cert33 cert29 cert37 cert42 cert36 cert41 (@Schanuel.Presentation.MatrixIso.PermTrace.leaf (@ι)
+        (@w) cert24 cert33 cert36) (@Schanuel.Presentation.MatrixIso.PermTrace.leaf (@ι) (@w) cert33 cert29 cert41))
+        (@Schanuel.Presentation.MatrixIso.PermTrace.stepSeq (@ι) (@w) cert24 cert44 cert29 cert46 cert48 (@fun (xarg1 :
+        (@ι)) => let cert77 := (@_root_.Equiv.prodComm (@Schanuel.Presentation.Frame.idx (@ι)
+        (@Schanuel.Presentation.Reg.toFrame (@ι) (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert19)) (@xarg1))
+        (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+        (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert23)) (@xarg1)));
+      cert77) cert47 (@Schanuel.Presentation.MatrixIso.perm_swapG (@ι) (@w) cert19 cert23)
+        (@Schanuel.Presentation.MatrixIso.PermTrace.leaf (@ι) (@w) cert44 cert29 cert47)) ?_)); intros; rfl
+  map_assoc _ _ _ _ _ _ := by rename_i arg4 arg5 arg6 arg7 arg8 arg9; refine (
+      let cert8 := (@Schanuel.Presentation.ThermalReg (@ι) (@w));
+      let cert10 := (@Schanuel.Presentation.MatrixIso.instGateSystemThermalReg (@ι) (@w));
+      let cert19 := (@Schanuel.Pattern.block (@ι) (@w) (@P) (@arg4) (@arg7));
+      let cert23 := (@Schanuel.Pattern.block (@ι) (@w) (@P) (@arg5) (@arg8));
+      let cert24 := (@Schanuel.Circuit.GateSystem.pair cert8 cert10 cert19 cert23);
+      let cert28 := (@Schanuel.Pattern.block (@ι) (@w) (@P) (@arg6) (@arg9));
+      let cert29 := (@Schanuel.Circuit.GateSystem.pair cert8 cert10 cert24 cert28);
+      let cert31 := (@_root_.Prod (@arg5) (@arg6));
+      let cert32 := (@_root_.Prod (@arg4) cert31);
+      let cert34 := (@Schanuel.Alphabet.instProd (@arg5) (@arg6) (@arg8) (@arg9));
+      let cert35 := (@Schanuel.Alphabet.instProd (@arg4) cert31 (@arg7) cert34);
+      let cert36 := (@Schanuel.Pattern.block (@ι) (@w) (@P) cert32 cert35);
+      let cert38 := (@_root_.Prod (@arg4) (@arg5));
+      let cert39 := (@Schanuel.Alphabet.instProd (@arg4) (@arg5) (@arg7) (@arg8));
+      let cert40 := (@Schanuel.Pattern.block (@ι) (@w) (@P) cert38 cert39);
+      let cert41 := (@Schanuel.Circuit.GateSystem.pair cert8 cert10 cert40 cert28);
+      let cert45 := (@Schanuel.Pattern.zipEquiv (@ι) (@w) (@P) (@arg4) (@arg5) (@arg7) (@arg8));
+      let cert46 := (@Schanuel.Presentation.MatrixIso.perm (@ι) (@w) cert24 cert40 cert45);
+      let cert48 := (@Schanuel.Circuit.GateSystem.idG cert8 cert10 cert28);
+      let cert49 := (@Schanuel.Circuit.GateSystem.par cert8 cert10 cert24 cert28 cert40 cert28 cert46 cert48);
+      let cert50 := (@_root_.Prod cert38 (@arg6));
+      let cert51 := (@Schanuel.Alphabet.instProd cert38 (@arg6) cert39 (@arg9));
+      let cert52 := (@Schanuel.Pattern.block (@ι) (@w) (@P) cert50 cert51);
+      let cert53 := (@Schanuel.Pattern.zipEquiv (@ι) (@w) (@P) cert38 (@arg6) cert39 (@arg9));
+      let cert54 := (@Schanuel.Presentation.MatrixIso.perm (@ι) (@w) cert41 cert52 cert53);
+      let cert57 := (@_root_.Equiv.prodAssoc (@arg4) (@arg5) (@arg6));
+      let cert58 := (@Schanuel.Pattern.embedEquiv (@ι) (@w) (@P) cert50 cert32 cert51 cert35 cert57);
+      let cert59 := (@Schanuel.Presentation.MatrixIso.perm (@ι) (@w) cert52 cert36 cert58);
+      let cert60 := (@Schanuel.Circuit.GateSystem.seq cert8 cert10 cert41 cert52 cert36 cert54 cert59);
+      let cert62 := (@Schanuel.Circuit.GateSystem.pair cert8 cert10 cert23 cert28);
+      let cert63 := (@Schanuel.Circuit.GateSystem.pair cert8 cert10 cert19 cert62);
+      let cert65 := (@Schanuel.Circuit.GateSystem.assocG cert8 cert10 cert19 cert23 cert28);
+      let cert66 := (@Schanuel.Pattern.block (@ι) (@w) (@P) cert31 cert34);
+      let cert67 := (@Schanuel.Circuit.GateSystem.pair cert8 cert10 cert19 cert66);
+      let cert68 := (@Schanuel.Circuit.GateSystem.idG cert8 cert10 cert19);
+      let cert69 := (@Schanuel.Pattern.zipEquiv (@ι) (@w) (@P) (@arg5) (@arg6) (@arg8) (@arg9));
+      let cert70 := (@Schanuel.Presentation.MatrixIso.perm (@ι) (@w) cert62 cert66 cert69);
+      let cert71 := (@Schanuel.Circuit.GateSystem.par cert8 cert10 cert19 cert62 cert19 cert66 cert68 cert70);
+      let cert72 := (@Schanuel.Pattern.zipEquiv (@ι) (@w) (@P) (@arg4) cert31 (@arg7) cert34);
+      let cert73 := (@Schanuel.Presentation.MatrixIso.perm (@ι) (@w) cert67 cert36 cert72);
+      let cert74 := (@Schanuel.Circuit.GateSystem.seq cert8 cert10 cert63 cert67 cert36 cert71 cert73);
+      (@Schanuel.Presentation.MatrixIso.PermTrace.finish (@ι) (@w) cert29 cert36 (@Schanuel.Circuit.GateSystem.seq cert8
+        cert10 cert29 cert41 cert36 cert49 cert60) (@Schanuel.Circuit.GateSystem.seq cert8 cert10 cert29 cert63 cert36
+        cert65 cert74) (@fun (xarg1 : (@ι)) => let cert83 := (@Schanuel.Presentation.Frame.idx (@ι)
+        (@Schanuel.Presentation.Reg.toFrame (@ι) (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert29)) (@xarg1));
+      let cert86 := (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+        (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert41)) (@xarg1));
+      let cert89 := (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+        (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert36)) (@xarg1));
+      let cert99 := (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+        (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert28)) (@xarg1));
+      let cert102 := (@_root_.Equiv.refl cert99);
+      let cert103 := (@_root_.Equiv.prodCongr (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame
+        (@ι) (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert24)) (@xarg1)) (@Schanuel.Presentation.Frame.idx (@ι)
+        (@Schanuel.Presentation.Reg.toFrame (@ι) (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert40)) (@xarg1))
+        cert99 cert99 (@Schanuel.Pattern.zipEquiv (@ι) (@w) (@P) (@arg4) (@arg5) (@arg7) (@arg8) (@xarg1)) cert102);
+      let cert109 := (@_root_.Equiv.trans cert86 (@Schanuel.Presentation.Frame.idx (@ι)
+        (@Schanuel.Presentation.Reg.toFrame (@ι) (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert52)) (@xarg1))
+        cert89 (@Schanuel.Pattern.zipEquiv (@ι) (@w) (@P) cert38 (@arg6) cert39 (@arg9) (@xarg1))
+        (@Schanuel.Pattern.embedEquiv (@ι) (@w) (@P) cert50 cert32 cert51 cert35 cert57 (@xarg1)));
+      (@_root_.Equiv.trans cert83 cert86 cert89 cert103 cert109)) (@fun (xarg1 : (@ι)) => let cert83 :=
+        (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+        (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert29)) (@xarg1));
+      let cert114 := (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+        (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert63)) (@xarg1));
+      let cert89 := (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+        (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert36)) (@xarg1));
+      let cert117 := (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+        (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert19)) (@xarg1));
+      let cert99 := (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+        (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert28)) (@xarg1));
+      let cert121 := (@_root_.Equiv.prodAssoc cert117 (@Schanuel.Presentation.Frame.idx (@ι)
+        (@Schanuel.Presentation.Reg.toFrame (@ι) (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert23)) (@xarg1))
+        cert99);
+      let cert131 := (@_root_.Equiv.refl cert117);
+      let cert133 := (@_root_.Equiv.prodCongr cert117 cert117 (@Schanuel.Presentation.Frame.idx (@ι)
+        (@Schanuel.Presentation.Reg.toFrame (@ι) (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert62)) (@xarg1))
+        (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+        (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert66)) (@xarg1)) cert131 (@Schanuel.Pattern.zipEquiv (@ι)
+        (@w) (@P) (@arg5) (@arg6) (@arg8) (@arg9) (@xarg1)));
+      let cert135 := (@_root_.Equiv.trans cert114 (@Schanuel.Presentation.Frame.idx (@ι)
+        (@Schanuel.Presentation.Reg.toFrame (@ι) (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert67)) (@xarg1))
+        cert89 cert133 (@Schanuel.Pattern.zipEquiv (@ι) (@w) (@P) (@arg4) cert31 (@arg7) cert34 (@xarg1)));
+      (@_root_.Equiv.trans cert83 cert114 cert89 cert121 cert135)) (@Schanuel.Presentation.MatrixIso.PermTrace.stepSeq
+        (@ι) (@w) cert29 cert41 cert36 cert49 cert60 (@fun (xarg1 : (@ι)) => let cert99 :=
+        (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+        (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert28)) (@xarg1));
+      let cert102 := (@_root_.Equiv.refl cert99);
+      let cert103 := (@_root_.Equiv.prodCongr (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame
+        (@ι) (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert24)) (@xarg1)) (@Schanuel.Presentation.Frame.idx (@ι)
+        (@Schanuel.Presentation.Reg.toFrame (@ι) (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert40)) (@xarg1))
+        cert99 cert99 (@Schanuel.Pattern.zipEquiv (@ι) (@w) (@P) (@arg4) (@arg5) (@arg7) (@arg8) (@xarg1)) cert102);
+      cert103) (@fun (xarg1 : (@ι)) => let cert86 := (@Schanuel.Presentation.Frame.idx (@ι)
+        (@Schanuel.Presentation.Reg.toFrame (@ι) (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert41)) (@xarg1));
+      let cert89 := (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+        (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert36)) (@xarg1));
+      let cert109 := (@_root_.Equiv.trans cert86 (@Schanuel.Presentation.Frame.idx (@ι)
+        (@Schanuel.Presentation.Reg.toFrame (@ι) (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert52)) (@xarg1))
+        cert89 (@Schanuel.Pattern.zipEquiv (@ι) (@w) (@P) cert38 (@arg6) cert39 (@arg9) (@xarg1))
+        (@Schanuel.Pattern.embedEquiv (@ι) (@w) (@P) cert50 cert32 cert51 cert35 cert57 (@xarg1)));
+      cert109) (@Schanuel.Presentation.MatrixIso.PermTrace.stepPar (@ι) (@w) cert24 cert40 cert28 cert28 cert46 cert48
+        cert45 (@fun (xarg1 : (@ι)) => let cert99 := (@Schanuel.Presentation.Frame.idx (@ι)
+        (@Schanuel.Presentation.Reg.toFrame (@ι) (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert28)) (@xarg1));
+      let cert102 := (@_root_.Equiv.refl cert99);
+      cert102) (@Schanuel.Presentation.MatrixIso.PermTrace.leaf (@ι) (@w) cert24 cert40 cert45)
+        (@Schanuel.Presentation.MatrixIso.perm_idG (@ι) (@w) cert28)) (@Schanuel.Presentation.MatrixIso.PermTrace.stepSeq
+        (@ι) (@w) cert41 cert52 cert36 cert54 cert59 cert53 cert58 (@Schanuel.Presentation.MatrixIso.PermTrace.leaf (@ι)
+        (@w) cert41 cert52 cert53) (@Schanuel.Presentation.MatrixIso.PermTrace.leaf (@ι) (@w) cert52 cert36 cert58)))
+        (@Schanuel.Presentation.MatrixIso.PermTrace.stepSeq (@ι) (@w) cert29 cert63 cert36 cert65 cert74 (@fun (xarg1 :
+        (@ι)) => let cert117 := (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+        (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert19)) (@xarg1));
+      let cert99 := (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+        (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert28)) (@xarg1));
+      let cert121 := (@_root_.Equiv.prodAssoc cert117 (@Schanuel.Presentation.Frame.idx (@ι)
+        (@Schanuel.Presentation.Reg.toFrame (@ι) (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert23)) (@xarg1))
+        cert99);
+      cert121) (@fun (xarg1 : (@ι)) => let cert114 := (@Schanuel.Presentation.Frame.idx (@ι)
+        (@Schanuel.Presentation.Reg.toFrame (@ι) (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert63)) (@xarg1));
+      let cert89 := (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+        (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert36)) (@xarg1));
+      let cert117 := (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+        (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert19)) (@xarg1));
+      let cert131 := (@_root_.Equiv.refl cert117);
+      let cert133 := (@_root_.Equiv.prodCongr cert117 cert117 (@Schanuel.Presentation.Frame.idx (@ι)
+        (@Schanuel.Presentation.Reg.toFrame (@ι) (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert62)) (@xarg1))
+        (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+        (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert66)) (@xarg1)) cert131 (@Schanuel.Pattern.zipEquiv (@ι)
+        (@w) (@P) (@arg5) (@arg6) (@arg8) (@arg9) (@xarg1)));
+      let cert135 := (@_root_.Equiv.trans cert114 (@Schanuel.Presentation.Frame.idx (@ι)
+        (@Schanuel.Presentation.Reg.toFrame (@ι) (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert67)) (@xarg1))
+        cert89 cert133 (@Schanuel.Pattern.zipEquiv (@ι) (@w) (@P) (@arg4) cert31 (@arg7) cert34 (@xarg1)));
+      cert135) (@Schanuel.Presentation.MatrixIso.perm_assocG (@ι) (@w) cert19 cert23 cert28)
+        (@Schanuel.Presentation.MatrixIso.PermTrace.stepSeq (@ι) (@w) cert63 cert67 cert36 cert71 cert73 (@fun (xarg1 :
+        (@ι)) => let cert117 := (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+        (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert19)) (@xarg1));
+      let cert131 := (@_root_.Equiv.refl cert117);
+      let cert133 := (@_root_.Equiv.prodCongr cert117 cert117 (@Schanuel.Presentation.Frame.idx (@ι)
+        (@Schanuel.Presentation.Reg.toFrame (@ι) (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert62)) (@xarg1))
+        (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+        (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert66)) (@xarg1)) cert131 (@Schanuel.Pattern.zipEquiv (@ι)
+        (@w) (@P) (@arg5) (@arg6) (@arg8) (@arg9) (@xarg1)));
+      cert133) cert72 (@Schanuel.Presentation.MatrixIso.PermTrace.stepPar (@ι) (@w) cert19 cert19 cert62 cert66 cert68
+        cert70 (@fun (xarg1 : (@ι)) => let cert117 := (@Schanuel.Presentation.Frame.idx (@ι)
+        (@Schanuel.Presentation.Reg.toFrame (@ι) (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert19)) (@xarg1));
+      let cert131 := (@_root_.Equiv.refl cert117);
+      cert131) cert69 (@Schanuel.Presentation.MatrixIso.perm_idG (@ι) (@w) cert19)
+        (@Schanuel.Presentation.MatrixIso.PermTrace.leaf (@ι) (@w) cert62 cert66 cert69))
+        (@Schanuel.Presentation.MatrixIso.PermTrace.leaf (@ι) (@w) cert67 cert36 cert72))) ?_)); intros; rfl
+  map_left _ _ := by rename_i arg4 arg5; refine (
+      let cert8 := (@Schanuel.Presentation.ThermalReg (@ι) (@w));
+      let cert10 := (@Schanuel.Presentation.MatrixIso.instGateSystemThermalReg (@ι) (@w));
+      let cert12 := (@Schanuel.Circuit.GateSystem.unitR cert8 cert10);
+      let cert21 := (@Schanuel.Pattern.block (@ι) (@w) (@P) (@arg4) (@arg5));
+      let cert22 := (@Schanuel.Circuit.GateSystem.pair cert8 cert10 cert12 cert21);
+      let cert26 := (@Schanuel.Pattern.block (@ι) (@w) (@P) (@_root_.Unit) (@Schanuel.Alphabet.instUnit));
+      let cert27 := (@Schanuel.Circuit.GateSystem.pair cert8 cert10 cert26 cert21);
+      let cert53 := (@fun (xarg1 : (@ι)) => let cert37 := (@Schanuel.Presentation.Frame.idx (@ι)
+        (@Schanuel.Presentation.Reg.toFrame (@ι) (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert12)) (@xarg1));
+      let cert40 := (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+        (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert26)) (@xarg1));
+      let cert46 := (@fun (xarg2 : cert37) => (@fun (xarg3 : (@Schanuel.Pattern.Sites (@ι) (@w) (@P) (@xarg1))) =>
+        (@_root_.Unit.unit)));
+      let cert52 := (@_root_.Equiv.mk cert37 cert40 cert46 (@fun (xarg2 : cert40) => (@_root_.Unit.unit)) (fun _ => rfl)
+        (fun _ => rfl));
+      cert52);
+      let cert54 := (@Schanuel.Presentation.MatrixIso.perm (@ι) (@w) cert12 cert26 cert53);
+      let cert56 := (@Schanuel.Circuit.GateSystem.idG cert8 cert10 cert21);
+      let cert57 := (@Schanuel.Circuit.GateSystem.par cert8 cert10 cert12 cert21 cert26 cert21 cert54 cert56);
+      let cert59 := (@_root_.Prod (@_root_.Unit) (@arg4));
+      let cert61 := (@Schanuel.Alphabet.instProd (@_root_.Unit) (@arg4) (@Schanuel.Alphabet.instUnit) (@arg5));
+      let cert62 := (@Schanuel.Pattern.block (@ι) (@w) (@P) cert59 cert61);
+      let cert64 := (@Schanuel.Pattern.zipEquiv (@ι) (@w) (@P) (@_root_.Unit) (@arg4) (@Schanuel.Alphabet.instUnit)
+        (@arg5));
+      let cert65 := (@Schanuel.Presentation.MatrixIso.perm (@ι) (@w) cert27 cert62 cert64);
+      let cert68 := (@_root_.Equiv.punitProd (@arg4));
+      let cert69 := (@Schanuel.Pattern.embedEquiv (@ι) (@w) (@P) cert59 (@arg4) cert61 (@arg5) cert68);
+      let cert70 := (@Schanuel.Presentation.MatrixIso.perm (@ι) (@w) cert62 cert21 cert69);
+      let cert71 := (@Schanuel.Circuit.GateSystem.seq cert8 cert10 cert27 cert62 cert21 cert65 cert70);
+      (@Schanuel.Presentation.MatrixIso.PermTrace.finish (@ι) (@w) cert22 cert21 (@Schanuel.Circuit.GateSystem.seq cert8
+        cert10 cert22 cert27 cert21 cert57 cert71) (@Schanuel.Circuit.GateSystem.leftG cert8 cert10 cert21) (@fun (xarg1
+        : (@ι)) => let cert81 := (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+        (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert27)) (@xarg1));
+      let cert84 := (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+        (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert21)) (@xarg1));
+      let cert37 := (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+        (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert12)) (@xarg1));
+      let cert40 := (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+        (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert26)) (@xarg1));
+      let cert46 := (@fun (xarg2 : cert37) => (@fun (xarg3 : (@Schanuel.Pattern.Sites (@ι) (@w) (@P) (@xarg1))) =>
+        (@_root_.Unit.unit)));
+      let cert52 := (@_root_.Equiv.mk cert37 cert40 cert46 (@fun (xarg2 : cert40) => (@_root_.Unit.unit)) (fun _ => rfl)
+        (fun _ => rfl));
+      let cert87 := (@_root_.Equiv.refl cert84);
+      let cert88 := (@_root_.Equiv.prodCongr cert37 cert40 cert84 cert84 cert52 cert87);
+      let cert94 := (@_root_.Equiv.trans cert81 (@Schanuel.Presentation.Frame.idx (@ι)
+        (@Schanuel.Presentation.Reg.toFrame (@ι) (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert62)) (@xarg1))
+        cert84 (@Schanuel.Pattern.zipEquiv (@ι) (@w) (@P) (@_root_.Unit) (@arg4) (@Schanuel.Alphabet.instUnit) (@arg5)
+        (@xarg1)) (@Schanuel.Pattern.embedEquiv (@ι) (@w) (@P) cert59 (@arg4) cert61 (@arg5) cert68 (@xarg1)));
+      (@_root_.Equiv.trans (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+        (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert22)) (@xarg1)) cert81 cert84 cert88 cert94)) (@fun (xarg1
+        : (@ι)) => let cert84 := (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+        (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert21)) (@xarg1));
+      (@_root_.Equiv.punitProd cert84)) (@Schanuel.Presentation.MatrixIso.PermTrace.stepSeq (@ι) (@w) cert22 cert27
+        cert21 cert57 cert71 (@fun (xarg1 : (@ι)) => let cert37 := (@Schanuel.Presentation.Frame.idx (@ι)
+        (@Schanuel.Presentation.Reg.toFrame (@ι) (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert12)) (@xarg1));
+      let cert40 := (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+        (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert26)) (@xarg1));
+      let cert84 := (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+        (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert21)) (@xarg1));
+      let cert46 := (@fun (xarg2 : cert37) => (@fun (xarg3 : (@Schanuel.Pattern.Sites (@ι) (@w) (@P) (@xarg1))) =>
+        (@_root_.Unit.unit)));
+      let cert52 := (@_root_.Equiv.mk cert37 cert40 cert46 (@fun (xarg2 : cert40) => (@_root_.Unit.unit)) (fun _ => rfl)
+        (fun _ => rfl));
+      let cert87 := (@_root_.Equiv.refl cert84);
+      let cert88 := (@_root_.Equiv.prodCongr cert37 cert40 cert84 cert84 cert52 cert87);
+      cert88) (@fun (xarg1 : (@ι)) => let cert81 := (@Schanuel.Presentation.Frame.idx (@ι)
+        (@Schanuel.Presentation.Reg.toFrame (@ι) (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert27)) (@xarg1));
+      let cert84 := (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+        (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert21)) (@xarg1));
+      let cert94 := (@_root_.Equiv.trans cert81 (@Schanuel.Presentation.Frame.idx (@ι)
+        (@Schanuel.Presentation.Reg.toFrame (@ι) (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert62)) (@xarg1))
+        cert84 (@Schanuel.Pattern.zipEquiv (@ι) (@w) (@P) (@_root_.Unit) (@arg4) (@Schanuel.Alphabet.instUnit) (@arg5)
+        (@xarg1)) (@Schanuel.Pattern.embedEquiv (@ι) (@w) (@P) cert59 (@arg4) cert61 (@arg5) cert68 (@xarg1)));
+      cert94) (@Schanuel.Presentation.MatrixIso.PermTrace.stepPar (@ι) (@w) cert12 cert26 cert21 cert21 cert54 cert56
+        cert53 (@fun (xarg1 : (@ι)) => let cert84 := (@Schanuel.Presentation.Frame.idx (@ι)
+        (@Schanuel.Presentation.Reg.toFrame (@ι) (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert21)) (@xarg1));
+      let cert87 := (@_root_.Equiv.refl cert84);
+      cert87) (@Schanuel.Presentation.MatrixIso.PermTrace.leaf (@ι) (@w) cert12 cert26 cert53)
+        (@Schanuel.Presentation.MatrixIso.perm_idG (@ι) (@w) cert21)) (@Schanuel.Presentation.MatrixIso.PermTrace.stepSeq
+        (@ι) (@w) cert27 cert62 cert21 cert65 cert70 cert64 cert69 (@Schanuel.Presentation.MatrixIso.PermTrace.leaf (@ι)
+        (@w) cert27 cert62 cert64) (@Schanuel.Presentation.MatrixIso.PermTrace.leaf (@ι) (@w) cert62 cert21 cert69)))
+        (@Schanuel.Presentation.MatrixIso.perm_leftG (@ι) (@w) cert21) ?_)); intros; rfl
+  map_right _ _ := by rename_i arg4 arg5; refine (
+      let cert8 := (@Schanuel.Presentation.ThermalReg (@ι) (@w));
+      let cert10 := (@Schanuel.Presentation.MatrixIso.instGateSystemThermalReg (@ι) (@w));
+      let cert19 := (@Schanuel.Pattern.block (@ι) (@w) (@P) (@arg4) (@arg5));
+      let cert21 := (@Schanuel.Circuit.GateSystem.unitR cert8 cert10);
+      let cert22 := (@Schanuel.Circuit.GateSystem.pair cert8 cert10 cert19 cert21);
+      let cert26 := (@Schanuel.Pattern.block (@ι) (@w) (@P) (@_root_.Unit) (@Schanuel.Alphabet.instUnit));
+      let cert27 := (@Schanuel.Circuit.GateSystem.pair cert8 cert10 cert19 cert26);
+      let cert30 := (@Schanuel.Circuit.GateSystem.idG cert8 cert10 cert19);
+      let cert55 := (@fun (xarg1 : (@ι)) => let cert39 := (@Schanuel.Presentation.Frame.idx (@ι)
+        (@Schanuel.Presentation.Reg.toFrame (@ι) (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert21)) (@xarg1));
+      let cert42 := (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+        (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert26)) (@xarg1));
+      let cert48 := (@fun (xarg2 : cert39) => (@fun (xarg3 : (@Schanuel.Pattern.Sites (@ι) (@w) (@P) (@xarg1))) =>
+        (@_root_.Unit.unit)));
+      let cert54 := (@_root_.Equiv.mk cert39 cert42 cert48 (@fun (xarg2 : cert42) => (@_root_.Unit.unit)) (fun _ => rfl)
+        (fun _ => rfl));
+      cert54);
+      let cert56 := (@Schanuel.Presentation.MatrixIso.perm (@ι) (@w) cert21 cert26 cert55);
+      let cert57 := (@Schanuel.Circuit.GateSystem.par cert8 cert10 cert19 cert21 cert19 cert26 cert30 cert56);
+      let cert59 := (@_root_.Prod (@arg4) (@_root_.Unit));
+      let cert61 := (@Schanuel.Alphabet.instProd (@arg4) (@_root_.Unit) (@arg5) (@Schanuel.Alphabet.instUnit));
+      let cert62 := (@Schanuel.Pattern.block (@ι) (@w) (@P) cert59 cert61);
+      let cert64 := (@Schanuel.Pattern.zipEquiv (@ι) (@w) (@P) (@arg4) (@_root_.Unit) (@arg5)
+        (@Schanuel.Alphabet.instUnit));
+      let cert65 := (@Schanuel.Presentation.MatrixIso.perm (@ι) (@w) cert27 cert62 cert64);
+      let cert68 := (@_root_.Equiv.prodPUnit (@arg4));
+      let cert69 := (@Schanuel.Pattern.embedEquiv (@ι) (@w) (@P) cert59 (@arg4) cert61 (@arg5) cert68);
+      let cert70 := (@Schanuel.Presentation.MatrixIso.perm (@ι) (@w) cert62 cert19 cert69);
+      let cert71 := (@Schanuel.Circuit.GateSystem.seq cert8 cert10 cert27 cert62 cert19 cert65 cert70);
+      (@Schanuel.Presentation.MatrixIso.PermTrace.finish (@ι) (@w) cert22 cert19 (@Schanuel.Circuit.GateSystem.seq cert8
+        cert10 cert22 cert27 cert19 cert57 cert71) (@Schanuel.Circuit.GateSystem.rightG cert8 cert10 cert19) (@fun (xarg1
+        : (@ι)) => let cert81 := (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+        (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert27)) (@xarg1));
+      let cert84 := (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+        (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert19)) (@xarg1));
+      let cert39 := (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+        (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert21)) (@xarg1));
+      let cert42 := (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+        (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert26)) (@xarg1));
+      let cert87 := (@_root_.Equiv.refl cert84);
+      let cert48 := (@fun (xarg2 : cert39) => (@fun (xarg3 : (@Schanuel.Pattern.Sites (@ι) (@w) (@P) (@xarg1))) =>
+        (@_root_.Unit.unit)));
+      let cert54 := (@_root_.Equiv.mk cert39 cert42 cert48 (@fun (xarg2 : cert42) => (@_root_.Unit.unit)) (fun _ => rfl)
+        (fun _ => rfl));
+      let cert88 := (@_root_.Equiv.prodCongr cert84 cert84 cert39 cert42 cert87 cert54);
+      let cert94 := (@_root_.Equiv.trans cert81 (@Schanuel.Presentation.Frame.idx (@ι)
+        (@Schanuel.Presentation.Reg.toFrame (@ι) (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert62)) (@xarg1))
+        cert84 (@Schanuel.Pattern.zipEquiv (@ι) (@w) (@P) (@arg4) (@_root_.Unit) (@arg5) (@Schanuel.Alphabet.instUnit)
+        (@xarg1)) (@Schanuel.Pattern.embedEquiv (@ι) (@w) (@P) cert59 (@arg4) cert61 (@arg5) cert68 (@xarg1)));
+      (@_root_.Equiv.trans (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+        (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert22)) (@xarg1)) cert81 cert84 cert88 cert94)) (@fun (xarg1
+        : (@ι)) => let cert84 := (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+        (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert19)) (@xarg1));
+      (@_root_.Equiv.prodPUnit cert84)) (@Schanuel.Presentation.MatrixIso.PermTrace.stepSeq (@ι) (@w) cert22 cert27
+        cert19 cert57 cert71 (@fun (xarg1 : (@ι)) => let cert84 := (@Schanuel.Presentation.Frame.idx (@ι)
+        (@Schanuel.Presentation.Reg.toFrame (@ι) (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert19)) (@xarg1));
+      let cert39 := (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+        (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert21)) (@xarg1));
+      let cert42 := (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+        (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert26)) (@xarg1));
+      let cert87 := (@_root_.Equiv.refl cert84);
+      let cert48 := (@fun (xarg2 : cert39) => (@fun (xarg3 : (@Schanuel.Pattern.Sites (@ι) (@w) (@P) (@xarg1))) =>
+        (@_root_.Unit.unit)));
+      let cert54 := (@_root_.Equiv.mk cert39 cert42 cert48 (@fun (xarg2 : cert42) => (@_root_.Unit.unit)) (fun _ => rfl)
+        (fun _ => rfl));
+      let cert88 := (@_root_.Equiv.prodCongr cert84 cert84 cert39 cert42 cert87 cert54);
+      cert88) (@fun (xarg1 : (@ι)) => let cert81 := (@Schanuel.Presentation.Frame.idx (@ι)
+        (@Schanuel.Presentation.Reg.toFrame (@ι) (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert27)) (@xarg1));
+      let cert84 := (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+        (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert19)) (@xarg1));
+      let cert94 := (@_root_.Equiv.trans cert81 (@Schanuel.Presentation.Frame.idx (@ι)
+        (@Schanuel.Presentation.Reg.toFrame (@ι) (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert62)) (@xarg1))
+        cert84 (@Schanuel.Pattern.zipEquiv (@ι) (@w) (@P) (@arg4) (@_root_.Unit) (@arg5) (@Schanuel.Alphabet.instUnit)
+        (@xarg1)) (@Schanuel.Pattern.embedEquiv (@ι) (@w) (@P) cert59 (@arg4) cert61 (@arg5) cert68 (@xarg1)));
+      cert94) (@Schanuel.Presentation.MatrixIso.PermTrace.stepPar (@ι) (@w) cert19 cert19 cert21 cert26 cert30 cert56
+        (@fun (xarg1 : (@ι)) => let cert84 := (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame
+        (@ι) (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert19)) (@xarg1));
+      let cert87 := (@_root_.Equiv.refl cert84);
+      cert87) cert55 (@Schanuel.Presentation.MatrixIso.perm_idG (@ι) (@w) cert19)
+        (@Schanuel.Presentation.MatrixIso.PermTrace.leaf (@ι) (@w) cert21 cert26 cert55))
+        (@Schanuel.Presentation.MatrixIso.PermTrace.stepSeq (@ι) (@w) cert27 cert62 cert19 cert65 cert70 cert64 cert69
+        (@Schanuel.Presentation.MatrixIso.PermTrace.leaf (@ι) (@w) cert27 cert62 cert64)
+        (@Schanuel.Presentation.MatrixIso.PermTrace.leaf (@ι) (@w) cert62 cert19 cert69)))
+        (@Schanuel.Presentation.MatrixIso.perm_rightG (@ι) (@w) cert19) ?_)); intros; rfl
+  map_shuttle _ _ _ _ := by rename_i arg4 arg5 arg6 arg7; refine (
+      let cert8 := (@Schanuel.Presentation.ThermalReg (@ι) (@w));
+      let cert10 := (@Schanuel.Presentation.MatrixIso.instGateSystemThermalReg (@ι) (@w));
+      let cert19 := (@Schanuel.Pattern.block (@ι) (@w) (@P) (@arg4) (@arg6));
+      let cert23 := (@Schanuel.Pattern.block (@ι) (@w) (@P) (@arg5) (@arg7));
+      let cert24 := (@Schanuel.Circuit.GateSystem.pair cert8 cert10 cert19 cert23);
+      let cert25 := (@Schanuel.Circuit.GateSystem.pair cert8 cert10 cert24 cert23);
+      let cert27 := (@Schanuel.Circuit.GateSystem.pair (Sort 1) (@Schanuel.Circuit.instGateSystemType) (@arg4) (@arg5));
+      let cert28 := (@Schanuel.Circuit.GateSystem.pair (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert27 (@arg5));
+      let cert30 := (@Schanuel.Alphabet.instProd (@arg4) (@arg5) (@arg6) (@arg7));
+      let cert31 := (@Schanuel.Alphabet.instProd cert27 (@arg5) cert30 (@arg7));
+      let cert32 := (@Schanuel.Pattern.block (@ι) (@w) (@P) cert28 cert31);
+      let cert35 := (@_root_.Prod (@arg4) (@arg5));
+      let cert36 := (@Schanuel.Pattern.block (@ι) (@w) (@P) cert35 cert30);
+      let cert37 := (@Schanuel.Circuit.GateSystem.pair cert8 cert10 cert36 cert23);
+      let cert41 := (@Schanuel.Pattern.zipEquiv (@ι) (@w) (@P) (@arg4) (@arg5) (@arg6) (@arg7));
+      let cert42 := (@Schanuel.Presentation.MatrixIso.perm (@ι) (@w) cert24 cert36 cert41);
+      let cert44 := (@Schanuel.Circuit.GateSystem.idG cert8 cert10 cert23);
+      let cert45 := (@Schanuel.Circuit.GateSystem.par cert8 cert10 cert24 cert23 cert36 cert23 cert42 cert44);
+      let cert46 := (@_root_.Prod cert35 (@arg5));
+      let cert47 := (@Schanuel.Alphabet.instProd cert35 (@arg5) cert30 (@arg7));
+      let cert48 := (@Schanuel.Pattern.block (@ι) (@w) (@P) cert46 cert47);
+      let cert49 := (@Schanuel.Pattern.zipEquiv (@ι) (@w) (@P) cert35 (@arg5) cert30 (@arg7));
+      let cert50 := (@Schanuel.Presentation.MatrixIso.perm (@ι) (@w) cert37 cert48 cert49);
+      let cert53 := (@Schanuel.DyadicLimit.shuttle (Sort 1) (@Schanuel.Circuit.instGateSystemType) (@arg4) (@arg5));
+      let cert54 := (@Schanuel.Pattern.embedEquiv (@ι) (@w) (@P) cert46 cert28 cert47 cert31 cert53);
+      let cert55 := (@Schanuel.Presentation.MatrixIso.perm (@ι) (@w) cert48 cert32 cert54);
+      let cert56 := (@Schanuel.Circuit.GateSystem.seq cert8 cert10 cert37 cert48 cert32 cert50 cert55);
+      let cert58 := (@Schanuel.Circuit.GateSystem.pair cert8 cert10 cert23 cert23);
+      let cert59 := (@Schanuel.Circuit.GateSystem.pair cert8 cert10 cert19 cert58);
+      let cert61 := (@Schanuel.Circuit.GateSystem.assocG cert8 cert10 cert19 cert23 cert23);
+      let cert62 := (@Schanuel.Circuit.GateSystem.idG cert8 cert10 cert19);
+      let cert64 := (@Schanuel.Circuit.GateSystem.swapG cert8 cert10 cert23 cert23);
+      let cert65 := (@Schanuel.Circuit.GateSystem.par cert8 cert10 cert19 cert58 cert19 cert58 cert62 cert64);
+      let cert67 := (@Schanuel.Circuit.GateSystem.invG cert8 cert10 cert25 cert59 cert61);
+      let cert68 := (@Schanuel.Circuit.GateSystem.seq cert8 cert10 cert59 cert59 cert25 cert65 cert67);
+      let cert69 := (@Schanuel.Circuit.GateSystem.seq cert8 cert10 cert25 cert59 cert25 cert61 cert68);
+      let cert70 := (@Schanuel.Circuit.GateSystem.seq cert8 cert10 cert25 cert37 cert48 cert45 cert50);
+      let cert131 := (@fun (xarg1 : (@ι)) => let cert95 := (@Schanuel.Presentation.Frame.idx (@ι)
+        (@Schanuel.Presentation.Reg.toFrame (@ι) (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert23)) (@xarg1));
+      let cert98 := (@_root_.Equiv.refl cert95);
+      let cert99 := (@_root_.Equiv.prodCongr (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame
+        (@ι) (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert24)) (@xarg1)) (@Schanuel.Presentation.Frame.idx (@ι)
+        (@Schanuel.Presentation.Reg.toFrame (@ι) (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert36)) (@xarg1))
+        cert95 cert95 (@Schanuel.Pattern.zipEquiv (@ι) (@w) (@P) (@arg4) (@arg5) (@arg6) (@arg7) (@xarg1)) cert98);
+      cert99);
+      let cert139 := (@Schanuel.Presentation.MatrixIso.PermTrace.stepPar (@ι) (@w) cert24 cert36 cert23 cert23 cert42
+        cert44 cert41 (@fun (xarg1 : (@ι)) => let cert95 := (@Schanuel.Presentation.Frame.idx (@ι)
+        (@Schanuel.Presentation.Reg.toFrame (@ι) (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert23)) (@xarg1));
+      let cert98 := (@_root_.Equiv.refl cert95);
+      cert98) (@Schanuel.Presentation.MatrixIso.PermTrace.leaf (@ι) (@w) cert24 cert36 cert41)
+        (@Schanuel.Presentation.MatrixIso.perm_idG (@ι) (@w) cert23));
+      let cert140 := (@Schanuel.Presentation.MatrixIso.PermTrace.leaf (@ι) (@w) cert37 cert48 cert49);
+      let cert146 := (@fun (xarg1 : (@ι)) => let cert114 := (@Schanuel.Presentation.Frame.idx (@ι)
+        (@Schanuel.Presentation.Reg.toFrame (@ι) (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert19)) (@xarg1));
+      let cert95 := (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+        (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert23)) (@xarg1));
+      let cert115 := (@_root_.Equiv.prodAssoc cert114 cert95 cert95);
+      cert115);
+      let cert149 := (@Schanuel.Presentation.MatrixIso.perm_assocG (@ι) (@w) cert19 cert23 cert23);
+      (@Schanuel.Presentation.MatrixIso.PermTrace.finish (@ι) (@w) cert25 cert32 (@Schanuel.Circuit.GateSystem.seq cert8
+        cert10 cert25 cert37 cert32 cert45 cert56) (@Schanuel.Circuit.GateSystem.seq cert8 cert10 cert25 cert25 cert48
+        cert69 cert70) (@fun (xarg1 : (@ι)) => let cert79 := (@Schanuel.Presentation.Frame.idx (@ι)
+        (@Schanuel.Presentation.Reg.toFrame (@ι) (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert25)) (@xarg1));
+      let cert82 := (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+        (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert37)) (@xarg1));
+      let cert85 := (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+        (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert32)) (@xarg1));
+      let cert95 := (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+        (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert23)) (@xarg1));
+      let cert98 := (@_root_.Equiv.refl cert95);
+      let cert99 := (@_root_.Equiv.prodCongr (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame
+        (@ι) (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert24)) (@xarg1)) (@Schanuel.Presentation.Frame.idx (@ι)
+        (@Schanuel.Presentation.Reg.toFrame (@ι) (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert36)) (@xarg1))
+        cert95 cert95 (@Schanuel.Pattern.zipEquiv (@ι) (@w) (@P) (@arg4) (@arg5) (@arg6) (@arg7) (@xarg1)) cert98);
+      let cert102 := (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+        (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert48)) (@xarg1));
+      let cert103 := (@Schanuel.Pattern.zipEquiv (@ι) (@w) (@P) cert35 (@arg5) cert30 (@arg7) (@xarg1));
+      let cert105 := (@_root_.Equiv.trans cert82 cert102 cert85 cert103 (@Schanuel.Pattern.embedEquiv (@ι) (@w) (@P)
+        cert46 cert28 cert47 cert31 cert53 (@xarg1)));
+      (@_root_.Equiv.trans cert79 cert82 cert85 cert99 cert105)) (@fun (xarg1 : (@ι)) => let cert79 :=
+        (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+        (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert25)) (@xarg1));
+      let cert102 := (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+        (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert48)) (@xarg1));
+      let cert110 := (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+        (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert59)) (@xarg1));
+      let cert114 := (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+        (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert19)) (@xarg1));
+      let cert95 := (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+        (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert23)) (@xarg1));
+      let cert115 := (@_root_.Equiv.prodAssoc cert114 cert95 cert95);
+      let cert118 := (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+        (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert58)) (@xarg1));
+      let cert119 := (@_root_.Equiv.refl cert114);
+      let cert121 := (@_root_.Equiv.prodComm cert95 cert95);
+      let cert122 := (@_root_.Equiv.prodCongr cert114 cert114 cert118 cert118 cert119 cert121);
+      let cert124 := (@_root_.Equiv.symm cert79 cert110 cert115);
+      let cert125 := (@_root_.Equiv.trans cert110 cert110 cert79 cert122 cert124);
+      let cert126 := (@_root_.Equiv.trans cert79 cert110 cert79 cert115 cert125);
+      let cert82 := (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+        (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert37)) (@xarg1));
+      let cert98 := (@_root_.Equiv.refl cert95);
+      let cert99 := (@_root_.Equiv.prodCongr (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame
+        (@ι) (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert24)) (@xarg1)) (@Schanuel.Presentation.Frame.idx (@ι)
+        (@Schanuel.Presentation.Reg.toFrame (@ι) (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert36)) (@xarg1))
+        cert95 cert95 (@Schanuel.Pattern.zipEquiv (@ι) (@w) (@P) (@arg4) (@arg5) (@arg6) (@arg7) (@xarg1)) cert98);
+      let cert103 := (@Schanuel.Pattern.zipEquiv (@ι) (@w) (@P) cert35 (@arg5) cert30 (@arg7) (@xarg1));
+      let cert127 := (@_root_.Equiv.trans cert79 cert82 cert102 cert99 cert103);
+      (@_root_.Equiv.trans cert79 cert79 cert102 cert126 cert127)) (@Schanuel.Presentation.MatrixIso.PermTrace.stepSeq
+        (@ι) (@w) cert25 cert37 cert32 cert45 cert56 cert131 (@fun (xarg1 : (@ι)) => let cert82 :=
+        (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+        (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert37)) (@xarg1));
+      let cert102 := (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+        (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert48)) (@xarg1));
+      let cert85 := (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+        (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert32)) (@xarg1));
+      let cert103 := (@Schanuel.Pattern.zipEquiv (@ι) (@w) (@P) cert35 (@arg5) cert30 (@arg7) (@xarg1));
+      let cert105 := (@_root_.Equiv.trans cert82 cert102 cert85 cert103 (@Schanuel.Pattern.embedEquiv (@ι) (@w) (@P)
+        cert46 cert28 cert47 cert31 cert53 (@xarg1)));
+      cert105) cert139 (@Schanuel.Presentation.MatrixIso.PermTrace.stepSeq (@ι) (@w) cert37 cert48 cert32 cert50 cert55
+        cert49 cert54 cert140 (@Schanuel.Presentation.MatrixIso.PermTrace.leaf (@ι) (@w) cert48 cert32 cert54)))
+        (@Schanuel.Presentation.MatrixIso.PermTrace.stepSeq (@ι) (@w) cert25 cert25 cert48 cert69 cert70 (@fun (xarg1 :
+        (@ι)) => let cert79 := (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+        (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert25)) (@xarg1));
+      let cert110 := (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+        (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert59)) (@xarg1));
+      let cert114 := (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+        (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert19)) (@xarg1));
+      let cert95 := (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+        (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert23)) (@xarg1));
+      let cert115 := (@_root_.Equiv.prodAssoc cert114 cert95 cert95);
+      let cert118 := (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+        (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert58)) (@xarg1));
+      let cert119 := (@_root_.Equiv.refl cert114);
+      let cert121 := (@_root_.Equiv.prodComm cert95 cert95);
+      let cert122 := (@_root_.Equiv.prodCongr cert114 cert114 cert118 cert118 cert119 cert121);
+      let cert124 := (@_root_.Equiv.symm cert79 cert110 cert115);
+      let cert125 := (@_root_.Equiv.trans cert110 cert110 cert79 cert122 cert124);
+      let cert126 := (@_root_.Equiv.trans cert79 cert110 cert79 cert115 cert125);
+      cert126) (@fun (xarg1 : (@ι)) => let cert79 := (@Schanuel.Presentation.Frame.idx (@ι)
+        (@Schanuel.Presentation.Reg.toFrame (@ι) (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert25)) (@xarg1));
+      let cert82 := (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+        (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert37)) (@xarg1));
+      let cert102 := (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+        (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert48)) (@xarg1));
+      let cert95 := (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+        (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert23)) (@xarg1));
+      let cert98 := (@_root_.Equiv.refl cert95);
+      let cert99 := (@_root_.Equiv.prodCongr (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame
+        (@ι) (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert24)) (@xarg1)) (@Schanuel.Presentation.Frame.idx (@ι)
+        (@Schanuel.Presentation.Reg.toFrame (@ι) (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert36)) (@xarg1))
+        cert95 cert95 (@Schanuel.Pattern.zipEquiv (@ι) (@w) (@P) (@arg4) (@arg5) (@arg6) (@arg7) (@xarg1)) cert98);
+      let cert103 := (@Schanuel.Pattern.zipEquiv (@ι) (@w) (@P) cert35 (@arg5) cert30 (@arg7) (@xarg1));
+      let cert127 := (@_root_.Equiv.trans cert79 cert82 cert102 cert99 cert103);
+      cert127) (@Schanuel.Presentation.MatrixIso.PermTrace.stepSeq (@ι) (@w) cert25 cert59 cert25 cert61 cert68 cert146
+        (@fun (xarg1 : (@ι)) => let cert110 := (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame
+        (@ι) (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert59)) (@xarg1));
+      let cert79 := (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+        (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert25)) (@xarg1));
+      let cert114 := (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+        (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert19)) (@xarg1));
+      let cert118 := (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+        (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert58)) (@xarg1));
+      let cert119 := (@_root_.Equiv.refl cert114);
+      let cert95 := (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+        (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert23)) (@xarg1));
+      let cert121 := (@_root_.Equiv.prodComm cert95 cert95);
+      let cert122 := (@_root_.Equiv.prodCongr cert114 cert114 cert118 cert118 cert119 cert121);
+      let cert115 := (@_root_.Equiv.prodAssoc cert114 cert95 cert95);
+      let cert124 := (@_root_.Equiv.symm cert79 cert110 cert115);
+      let cert125 := (@_root_.Equiv.trans cert110 cert110 cert79 cert122 cert124);
+      cert125) cert149 (@Schanuel.Presentation.MatrixIso.PermTrace.stepSeq (@ι) (@w) cert59 cert59 cert25 cert65 cert67
+        (@fun (xarg1 : (@ι)) => let cert114 := (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame
+        (@ι) (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert19)) (@xarg1));
+      let cert118 := (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+        (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert58)) (@xarg1));
+      let cert119 := (@_root_.Equiv.refl cert114);
+      let cert95 := (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+        (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert23)) (@xarg1));
+      let cert121 := (@_root_.Equiv.prodComm cert95 cert95);
+      let cert122 := (@_root_.Equiv.prodCongr cert114 cert114 cert118 cert118 cert119 cert121);
+      cert122) (@fun (xarg1 : (@ι)) => let cert79 := (@Schanuel.Presentation.Frame.idx (@ι)
+        (@Schanuel.Presentation.Reg.toFrame (@ι) (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert25)) (@xarg1));
+      let cert110 := (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+        (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert59)) (@xarg1));
+      let cert114 := (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+        (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert19)) (@xarg1));
+      let cert95 := (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+        (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert23)) (@xarg1));
+      let cert115 := (@_root_.Equiv.prodAssoc cert114 cert95 cert95);
+      let cert124 := (@_root_.Equiv.symm cert79 cert110 cert115);
+      cert124) (@Schanuel.Presentation.MatrixIso.PermTrace.stepPar (@ι) (@w) cert19 cert19 cert58 cert58 cert62 cert64
+        (@fun (xarg1 : (@ι)) => let cert114 := (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame
+        (@ι) (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert19)) (@xarg1));
+      let cert119 := (@_root_.Equiv.refl cert114);
+      cert119) (@fun (xarg1 : (@ι)) => let cert95 := (@Schanuel.Presentation.Frame.idx (@ι)
+        (@Schanuel.Presentation.Reg.toFrame (@ι) (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert23)) (@xarg1));
+      let cert121 := (@_root_.Equiv.prodComm cert95 cert95);
+      cert121) (@Schanuel.Presentation.MatrixIso.perm_idG (@ι) (@w) cert19) (@Schanuel.Presentation.MatrixIso.perm_swapG
+        (@ι) (@w) cert23 cert23)) (@Schanuel.Presentation.MatrixIso.PermTrace.stepInv (@ι) (@w) cert25 cert59 cert61
+        cert146 cert149))) (@Schanuel.Presentation.MatrixIso.PermTrace.stepSeq (@ι) (@w) cert25 cert37 cert48 cert45
+        cert50 cert131 cert49 cert139 cert140)) ?_)); intros; rfl
 
 theorem control (E : ThermalSystem w) {X Y : Type} [Alphabet X] [Alphabet Y]
     (f : X → Equiv.Perm Y) {a b c d : ℝ} (hac : a ≤ c) (hcd : c ≤ d) (hdb : d ≤ b) :
@@ -59,7 +757,44 @@ theorem control (E : ThermalSystem w) {X Y : Type} [Alphabet X] [Alphabet Y]
   let e i := (P.zipEquiv X Y i).trans
     ((P.embedEquiv (byKey f) i).trans (P.zipEquiv X Y i).symm)
   have h : P.zip X Y ⨟ P.embed (byKey f) = MatrixIso.perm e ⨟ P.zip X Y := by
-    door!
+    refine (
+        let cert8 := (@Schanuel.Presentation.ThermalReg (@ι) (@w));
+        let cert10 := (@Schanuel.Presentation.MatrixIso.instGateSystemThermalReg (@ι) (@w));
+        let cert24 := (@Schanuel.Circuit.GateSystem.pair cert8 cert10 (@Schanuel.Pattern.block (@ι) (@w) (@P) (@X)
+          (inferInstanceAs (@Schanuel.Alphabet (@X)))) (@Schanuel.Pattern.block (@ι) (@w) (@P) (@Y) (inferInstanceAs
+          (@Schanuel.Alphabet (@Y)))));
+        let cert26 := (@_root_.Prod (@X) (@Y));
+        let cert28 := (@Schanuel.Alphabet.instProd (@X) (@Y) (inferInstanceAs (@Schanuel.Alphabet (@X))) (inferInstanceAs
+          (@Schanuel.Alphabet (@Y))));
+        let cert29 := (@Schanuel.Pattern.block (@ι) (@w) (@P) cert26 cert28);
+        let cert33 := (@Schanuel.Pattern.zipEquiv (@ι) (@w) (@P) (@X) (@Y) (inferInstanceAs (@Schanuel.Alphabet (@X)))
+          (inferInstanceAs (@Schanuel.Alphabet (@Y))));
+        let cert34 := (@Schanuel.Presentation.MatrixIso.perm (@ι) (@w) cert24 cert29 cert33);
+        let cert41 := (@Schanuel.byKey (@X) (@Y) (@f));
+        let cert42 := (@Schanuel.Pattern.embedEquiv (@ι) (@w) (@P) cert26 cert26 cert28 cert28 cert41);
+        let cert43 := (@Schanuel.Presentation.MatrixIso.perm (@ι) (@w) cert29 cert29 cert42);
+        let cert60 := (@Schanuel.Presentation.MatrixIso.perm (@ι) (@w) cert24 cert24 (@e));
+        let cert78 := (@Schanuel.Presentation.MatrixIso.PermTrace.leaf (@ι) (@w) cert24 cert29 cert33);
+        (@Schanuel.Presentation.MatrixIso.PermTrace.finish (@ι) (@w) cert24 cert29 (@Schanuel.Circuit.GateSystem.seq cert8
+          cert10 cert24 cert29 cert29 cert34 cert43) (@Schanuel.Circuit.GateSystem.seq cert8 cert10 cert24 cert24 cert29
+          cert60 cert34) (@fun (xarg1 : (@ι)) => let cert65 := (@Schanuel.Presentation.Frame.idx (@ι)
+          (@Schanuel.Presentation.Reg.toFrame (@ι) (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert24)) (@xarg1));
+        let cert68 := (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+          (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert29)) (@xarg1));
+        let cert69 := (@Schanuel.Pattern.zipEquiv (@ι) (@w) (@P) (@X) (@Y) (inferInstanceAs (@Schanuel.Alphabet (@X)))
+          (inferInstanceAs (@Schanuel.Alphabet (@Y))) (@xarg1));
+        (@_root_.Equiv.trans cert65 cert68 cert68 cert69 (@Schanuel.Pattern.embedEquiv (@ι) (@w) (@P) cert26 cert26 cert28
+          cert28 cert41 (@xarg1)))) (@fun (xarg1 : (@ι)) => let cert65 := (@Schanuel.Presentation.Frame.idx (@ι)
+          (@Schanuel.Presentation.Reg.toFrame (@ι) (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert24)) (@xarg1));
+        let cert68 := (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+          (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert29)) (@xarg1));
+        let cert69 := (@Schanuel.Pattern.zipEquiv (@ι) (@w) (@P) (@X) (@Y) (inferInstanceAs (@Schanuel.Alphabet (@X)))
+          (inferInstanceAs (@Schanuel.Alphabet (@Y))) (@xarg1));
+        (@_root_.Equiv.trans cert65 cert65 cert68 (@e (@xarg1)) cert69))
+          (@Schanuel.Presentation.MatrixIso.PermTrace.stepSeq (@ι) (@w) cert24 cert29 cert29 cert34 cert43 cert33 cert42
+          cert78 (@Schanuel.Presentation.MatrixIso.PermTrace.leaf (@ι) (@w) cert29 cert29 cert42))
+          (@Schanuel.Presentation.MatrixIso.PermTrace.stepSeq (@ι) (@w) cert24 cert24 cert29 cert60 cert34 (@e) cert33
+          (@Schanuel.Presentation.MatrixIso.PermTrace.leaf (@ι) (@w) cert24 cert24 (@e)) cert78) ?_))
     intros
     rfl
   rw [← run_seq, h, run_seq]
@@ -112,13 +847,86 @@ def door [Alphabet X] (f : P.Shuffles X) : P.block X ⇝ P.block X :=
 
 theorem door_par [Alphabet X] [Alphabet Y] (f : P.Shuffles X) (g : P.Shuffles Y) :
     door (parShuffles f g) = invG (P.zip X Y) ⨟ door f ⨷ door g ⨟ P.zip X Y := by
-  door!
+  refine (
+      let cert21 := (@Schanuel.Pattern.block (@ι) (@w) (@P) (@_root_.Prod (@X) (@Y)) (@Schanuel.Alphabet.instProd (@X)
+        (@Y) (inferInstanceAs (@Schanuel.Alphabet (@X))) (inferInstanceAs (@Schanuel.Alphabet (@Y)))));
+      let cert29 := (@Schanuel.Pattern.parShuffles (@ι) (@w) (@P) (@X) (@Y) (@f) (@g));
+      let cert33 := (@Schanuel.Presentation.ThermalReg (@ι) (@w));
+      let cert35 := (@Schanuel.Presentation.MatrixIso.instGateSystemThermalReg (@ι) (@w));
+      let cert37 := (@Schanuel.Pattern.block (@ι) (@w) (@P) (@X) (inferInstanceAs (@Schanuel.Alphabet (@X))));
+      let cert38 := (@Schanuel.Pattern.block (@ι) (@w) (@P) (@Y) (inferInstanceAs (@Schanuel.Alphabet (@Y))));
+      let cert39 := (@Schanuel.Circuit.GateSystem.pair cert33 cert35 cert37 cert38);
+      let cert42 := (@Schanuel.Pattern.zipEquiv (@ι) (@w) (@P) (@X) (@Y) (inferInstanceAs (@Schanuel.Alphabet (@X)))
+        (inferInstanceAs (@Schanuel.Alphabet (@Y))));
+      let cert43 := (@Schanuel.Presentation.MatrixIso.perm (@ι) (@w) cert39 cert21 cert42);
+      let cert44 := (@Schanuel.Circuit.GateSystem.invG cert33 cert35 cert39 cert21 cert43);
+      let cert46 := (@Schanuel.Presentation.MatrixIso.perm (@ι) (@w) cert37 cert37 (@f));
+      let cert47 := (@Schanuel.Presentation.MatrixIso.perm (@ι) (@w) cert38 cert38 (@g));
+      let cert48 := (@Schanuel.Circuit.GateSystem.par cert33 cert35 cert37 cert38 cert37 cert38 cert46 cert47);
+      let cert49 := (@Schanuel.Circuit.GateSystem.seq cert33 cert35 cert39 cert39 cert21 cert48 cert43);
+      let cert84 := (@Schanuel.Presentation.MatrixIso.PermTrace.leaf (@ι) (@w) cert39 cert21 cert42);
+      (@Schanuel.Presentation.MatrixIso.PermTrace.finish (@ι) (@w) cert21 cert21 (@Schanuel.Presentation.MatrixIso.perm
+        (@ι) (@w) cert21 cert21 cert29) (@Schanuel.Circuit.GateSystem.seq cert33 cert35 cert21 cert39 cert21 cert44
+        cert49) cert29 (@fun (xarg1 : (@ι)) => let cert58 := (@Schanuel.Presentation.Frame.idx (@ι)
+        (@Schanuel.Presentation.Reg.toFrame (@ι) (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert21)) (@xarg1));
+      let cert61 := (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+        (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert39)) (@xarg1));
+      let cert63 := (@Schanuel.Pattern.zipEquiv (@ι) (@w) (@P) (@X) (@Y) (inferInstanceAs (@Schanuel.Alphabet (@X)))
+        (inferInstanceAs (@Schanuel.Alphabet (@Y))) (@xarg1));
+      let cert64 := (@_root_.Equiv.symm cert61 cert58 cert63);
+      let cert68 := (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+        (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert37)) (@xarg1));
+      let cert71 := (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+        (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert38)) (@xarg1));
+      let cert74 := (@_root_.Equiv.prodCongr cert68 cert68 cert71 cert71 (@f (@xarg1)) (@g (@xarg1)));
+      let cert75 := (@_root_.Equiv.trans cert61 cert61 cert58 cert74 cert63);
+      (@_root_.Equiv.trans cert58 cert61 cert58 cert64 cert75)) (@Schanuel.Presentation.MatrixIso.PermTrace.leaf (@ι)
+        (@w) cert21 cert21 cert29) (@Schanuel.Presentation.MatrixIso.PermTrace.stepSeq (@ι) (@w) cert21 cert39 cert21
+        cert44 cert49 (@fun (xarg1 : (@ι)) => let cert61 := (@Schanuel.Presentation.Frame.idx (@ι)
+        (@Schanuel.Presentation.Reg.toFrame (@ι) (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert39)) (@xarg1));
+      let cert58 := (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+        (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert21)) (@xarg1));
+      let cert63 := (@Schanuel.Pattern.zipEquiv (@ι) (@w) (@P) (@X) (@Y) (inferInstanceAs (@Schanuel.Alphabet (@X)))
+        (inferInstanceAs (@Schanuel.Alphabet (@Y))) (@xarg1));
+      let cert64 := (@_root_.Equiv.symm cert61 cert58 cert63);
+      cert64) (@fun (xarg1 : (@ι)) => let cert61 := (@Schanuel.Presentation.Frame.idx (@ι)
+        (@Schanuel.Presentation.Reg.toFrame (@ι) (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert39)) (@xarg1));
+      let cert58 := (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+        (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert21)) (@xarg1));
+      let cert68 := (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+        (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert37)) (@xarg1));
+      let cert71 := (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+        (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert38)) (@xarg1));
+      let cert74 := (@_root_.Equiv.prodCongr cert68 cert68 cert71 cert71 (@f (@xarg1)) (@g (@xarg1)));
+      let cert63 := (@Schanuel.Pattern.zipEquiv (@ι) (@w) (@P) (@X) (@Y) (inferInstanceAs (@Schanuel.Alphabet (@X)))
+        (inferInstanceAs (@Schanuel.Alphabet (@Y))) (@xarg1));
+      let cert75 := (@_root_.Equiv.trans cert61 cert61 cert58 cert74 cert63);
+      cert75) (@Schanuel.Presentation.MatrixIso.PermTrace.stepInv (@ι) (@w) cert39 cert21 cert43 cert42 cert84)
+        (@Schanuel.Presentation.MatrixIso.PermTrace.stepSeq (@ι) (@w) cert39 cert39 cert21 cert48 cert43 (@fun (xarg1 :
+        (@ι)) => let cert68 := (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+        (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert37)) (@xarg1));
+      let cert71 := (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+        (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert38)) (@xarg1));
+      let cert74 := (@_root_.Equiv.prodCongr cert68 cert68 cert71 cert71 (@f (@xarg1)) (@g (@xarg1)));
+      cert74) cert42 (@Schanuel.Presentation.MatrixIso.PermTrace.stepPar (@ι) (@w) cert37 cert37 cert38 cert38 cert46
+        cert47 (@f) (@g) (@Schanuel.Presentation.MatrixIso.PermTrace.leaf (@ι) (@w) cert37 cert37 (@f))
+        (@Schanuel.Presentation.MatrixIso.PermTrace.leaf (@ι) (@w) cert38 cert38 (@g))) cert84)) ?_))
   intros
   rfl
 
 theorem door_refl (P : Pattern w) (X : Type) [Alphabet X] :
     door (P := P) (X := X) (fun _ => Equiv.refl _) = idG := by
-  door!
+  refine (
+      let cert14 := (@Schanuel.Pattern.block (@ι) (@w) (@P) (@X) (inferInstanceAs (@Schanuel.Alphabet (@X))));
+      let cert22 := (@fun (xarg1 : (@ι)) => (@_root_.Equiv.refl (∀ (xarg2 : (@Schanuel.Pattern.Sites (@ι) (@w) (@P)
+        (@xarg1))), (@X))));
+      (@Schanuel.Presentation.MatrixIso.PermTrace.finish (@ι) (@w) cert14 cert14 (@Schanuel.Presentation.MatrixIso.perm
+        (@ι) (@w) cert14 cert14 cert22) (@Schanuel.Circuit.GateSystem.idG (@Schanuel.Presentation.ThermalReg (@ι) (@w))
+        (@Schanuel.Presentation.MatrixIso.instGateSystemThermalReg (@ι) (@w)) cert14) cert22 (@fun (xarg1 : (@ι)) =>
+        (@_root_.Equiv.refl (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+        (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert14)) (@xarg1))))
+        (@Schanuel.Presentation.MatrixIso.PermTrace.leaf (@ι) (@w) cert14 cert14 cert22)
+        (@Schanuel.Presentation.MatrixIso.perm_idG (@ι) (@w) cert14) ?_))
   intros
   rfl
 
@@ -167,7 +975,34 @@ theorem push_run (f : P.Shuffles X) (g : P.Shuffles Y) (e : X ≃ Y)
   let := B.alphabet x
   let : Alphabet Y := Alphabet.of_equiv e
   have he : P.embed e ⨟ door g = door f ⨟ P.embed e := by
-    door!
+    rename_i arg14; refine (
+        let cert13 := (@Schanuel.Pattern.block (@ι) (@w) (@P) (@X) (@arg14));
+        let cert18 := (@Schanuel.Pattern.block (@ι) (@w) (@P) (@Y) (@this));
+        let cert21 := (@Schanuel.Presentation.ThermalReg (@ι) (@w));
+        let cert23 := (@Schanuel.Presentation.MatrixIso.instGateSystemThermalReg (@ι) (@w));
+        let cert29 := (@Schanuel.Pattern.embedEquiv (@ι) (@w) (@P) (@X) (@Y) (@arg14) (@this) (@e));
+        let cert30 := (@Schanuel.Presentation.MatrixIso.perm (@ι) (@w) cert13 cert18 cert29);
+        let cert34 := (@Schanuel.Presentation.MatrixIso.perm (@ι) (@w) cert18 cert18 (@g));
+        let cert38 := (@Schanuel.Presentation.MatrixIso.perm (@ι) (@w) cert13 cert13 (@f));
+        let cert60 := (@Schanuel.Presentation.MatrixIso.PermTrace.leaf (@ι) (@w) cert13 cert18 cert29);
+        (@Schanuel.Presentation.MatrixIso.PermTrace.finish (@ι) (@w) cert13 cert18 (@Schanuel.Circuit.GateSystem.seq cert21
+          cert23 cert13 cert18 cert18 cert30 cert34) (@Schanuel.Circuit.GateSystem.seq cert21 cert23 cert13 cert13 cert18
+          cert38 cert30) (@fun (xarg1 : (@ι)) => let cert47 := (@Schanuel.Presentation.Frame.idx (@ι)
+          (@Schanuel.Presentation.Reg.toFrame (@ι) (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert13)) (@xarg1));
+        let cert50 := (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+          (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert18)) (@xarg1));
+        let cert51 := (@Schanuel.Pattern.embedEquiv (@ι) (@w) (@P) (@X) (@Y) (@arg14) (@this) (@e) (@xarg1));
+        (@_root_.Equiv.trans cert47 cert50 cert50 cert51 (@g (@xarg1)))) (@fun (xarg1 : (@ι)) => let cert47 :=
+          (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+          (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert13)) (@xarg1));
+        let cert50 := (@Schanuel.Presentation.Frame.idx (@ι) (@Schanuel.Presentation.Reg.toFrame (@ι)
+          (@Schanuel.Presentation.ThermalReg.toReg (@ι) (@w) cert18)) (@xarg1));
+        let cert51 := (@Schanuel.Pattern.embedEquiv (@ι) (@w) (@P) (@X) (@Y) (@arg14) (@this) (@e) (@xarg1));
+        (@_root_.Equiv.trans cert47 cert47 cert50 (@f (@xarg1)) cert51))
+          (@Schanuel.Presentation.MatrixIso.PermTrace.stepSeq (@ι) (@w) cert13 cert18 cert18 cert30 cert34 cert29 (@g)
+          cert60 (@Schanuel.Presentation.MatrixIso.PermTrace.leaf (@ι) (@w) cert18 cert18 (@g)))
+          (@Schanuel.Presentation.MatrixIso.PermTrace.stepSeq (@ι) (@w) cert13 cert13 cert18 cert38 cert30 (@f) cert29
+          (@Schanuel.Presentation.MatrixIso.PermTrace.leaf (@ι) (@w) cert13 cert13 (@f)) cert60) ?_))
     exact h
   rw [push_def, push_def, ← L.act_embed, ← L.act_embed, ← act_seq, he, act_seq]
 

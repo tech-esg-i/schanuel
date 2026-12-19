@@ -1391,7 +1391,7 @@ def test(plan):
     sample=b'Module A\nModule B\nModule C\nCounts A 2 0 0\nCounts B 0 4 0\nCounts C 0 0 3\nTotals 6 7\n'
     csv_data,counts=direct_counts(sample,{'A','B'},{'B','C'},('terminal_only','flat_only'))
     need(counts==(2,4,3) and csv_data.startswith(b'module,terminal_only,shared,flat_only'),'Direct comparison')
-    need(len(names)==967 and len(plan)==1964,'Wrong number of modules or axiom reports')
+    need(len(names)==967 and len(plan)==1957,'Wrong number of modules or axiom reports')
     need(set.union(*SHEET_PATHS.values()) <= names,'Missing quotient audit')
     need(TRACKED <= names,'Missing arithmetic or local audit')
     need({n for n,d in plan.items() if d['stage']=='arithmetic'}=={SIMPLEX,'FiniteBounds','SharpCount','TerminalCount'},
@@ -1403,7 +1403,7 @@ def test(plan):
     need(SHARP<=set(plan['SharpCount']['audit']),'Missing sharpening audit')
     direct={'AuxEnd','FlatEnd','Terminal','ArithmeticAssembly','Targets','SingleTest','AnalyticComparison','SharpFamily'}
     need(set(plan['Finish']['deps']) in (direct,direct|{'SharpCount'}),'Invalid final inputs')
-    need(sum(n.startswith('OAI.') for n in plan)==1880,'Unexpected upstream source count')
+    need(sum(n.startswith('OAI.') for n in plan)==1873,'Unexpected upstream source count')
     for phase in STAGES:
         rs=[r for r in plan.values() if r['stage']==phase]
         log(f"{phase}: {len(rs)} modules, {sum(len(r['audit']) for r in rs)} audits")
@@ -1693,7 +1693,7 @@ def main():
     branch_sources=mathdb_check.preflight()
     need(branch_sources == {'Submission'} | {module_name(n) for n in imports_of(plan, 'AuxEnd')},
          'MathDB dependency set differs from the proof plan')
-    log('MathDB layout passed for Submission.lean and 1903 supporting modules')
+    log('MathDB layout passed for Submission.lean and 1896 supporting modules')
     if opts.self_test:
         log('Source integrity, dependency graph and negative tests passed')
         return 0

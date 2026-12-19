@@ -18,7 +18,10 @@ TARGET_HASH = 'dbdd6705b1f6ea3dbc12c02115d2747f117e48f0b8899933dce0c9e9f36ea1ba'
 # A source screen, not an emulation of the service's elaborator or policy.
 PROHIBITED = re.compile(
     r'\b(?:sorry|admit|sorryAx|axiom|opaque|run_cmd|run_tac|run_elab|'
-    r'unsafe|native_decide|implemented_by|initialize|builtin_initialize)\b|#eval\b')
+    r'unsafe|native_decide|implemented_by|initialize|builtin_initialize|'
+    r'partial\s+def|elab|elab_rules|macro|macro_rules|syntax|declare_syntax_cat|'
+    r'meta|register_option|register_builtin_option|builtin_command_elab|'
+    r'command_elab|term_elab|tactic_elab)\b|#eval\b')
 IMPORT = re.compile(r'(?m)^[ \t]*(?:(?:public|private|meta|all)[ \t]+)*import[ \t]+(?:all[ \t]+)?([\w.]+)')
 
 
@@ -34,7 +37,20 @@ def target_bytes():
     return raw
 
 
+def check_screen():
+    """Regression cases for disallowed declarations, comments and strings."""
+    for sample in ('private partial def f := f', 'partial /- gap -/ def loop := loop',
+                   'scoped elab "event" : tactic => pure ()', 'elab_rules : tactic',
+                   'local macro "shortcut" : tactic => term', 'macro_rules',
+                   'syntax "myTac" : tactic', 'public meta section', 'run_cmd action',
+                   'register_option trace.test : Bool := opts', 'axiom x : False'):
+        require(PROHIBITED.search(lean_code(sample)), 'Source screen missed ' + sample)
+    sample = '/- partial def /- macro -/ elab -/\nexample : String := "syntax" -- #eval\n'
+    require(not PROHIBITED.search(lean_code(sample)), 'Source screen matched comments or strings')
+
+
 def preflight():
+    check_screen()
     target_bytes()
     require(not (ROOT / 'FtpEvalBench').exists(), 'Remove any local FtpEvalBench directory')
     require(not (ROOT / 'MathDBUtil.lean').exists(), 'Remove any local MathDBUtil module')
@@ -44,6 +60,7 @@ def preflight():
     require(len(direct) == 1 and direct[0]['name'] == 'mathlib' and
             direct[0]['url'] == 'https://github.com/leanprover-community/mathlib4.git' and
             direct[0]['rev'] == 'd13f23b723b8a846827a245b89c10fc7d3f11612', 'Mathlib dependency')
+    violations = []
     seen, todo = set(), ['Submission']
     while todo:
         n = todo.pop()
@@ -55,9 +72,10 @@ def preflight():
         raw = path.read_text(encoding='utf-8')
         # Strip comments and literals only when a candidate needs inspection.
         if PROHIBITED.search(raw):
-            bad = PROHIBITED.search(lean_code(raw))
-            if bad:
-                raise ValueError('Review ' + bad.group() + ' in ' + n)
+            code = lean_code(raw)
+            for bad in PROHIBITED.finditer(code):
+                line = code.count('\n', 0, bad.start()) + 1
+                violations.append('{}:{}: {}'.format(path.relative_to(ROOT), line, bad.group()))
         imports = IMPORT.findall(raw)
         if n == 'Submission':
             require(imports == [PROBLEM, 'Affine.AuxEnd'] and
@@ -71,7 +89,8 @@ def preflight():
             require(dep == 'ArithmeticAssembly' or dep.startswith(('Affine.', 'OAI.')),
                     'Unexpected import ' + dep + ' in ' + n)
             todo.append(dep)
-    require(len(seen) == 1904 and {BOUND, STATEMENT, 'Affine.AuxEnd'} <= seen,
+    require(not violations, 'Review these Lean source constructs\n' + '\n'.join(violations))
+    require(len(seen) == 1897 and {BOUND, STATEMENT, 'Affine.AuxEnd'} <= seen,
             'Unexpected MathDB project dependency set')
     return seen
 

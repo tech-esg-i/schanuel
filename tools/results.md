@@ -2,6 +2,8 @@
 
 ## Full check
 
+For a fast local check, run `python3 -B tools/mathdb_check.py`. It scans the submission and its imported library files and runs regression cases for the source policy. MathDB performs its own checks separately.
+
 Run `bash verify.sh` at the repository root. The script verifies the SHA-256 manifest before the build and checks the image’s source label before starting Lean. The proof container uses no network. It starts with an empty project cache and uses the Mathlib objects installed in the image. The compiler checks all project modules. The runner then traces dependencies, replays selected modules and exports the evidence. The host verifies the ZIP against the same source tree.
 
 A full pass requires a successful exit and `OVERALL RESULT: PASS (full)`. The verification scripts write build logs, run logs and a time-stamped ZIP to `results/`. Git ignores these files.
@@ -10,7 +12,7 @@ A full pass requires a successful exit and `OVERALL RESULT: PASS (full)`. The ve
 | --- | --- |
 | `mathdb/` | The frozen statement, local comparison, entry point, axiom report and two additional kernel replays. A full pass requires `mathdb_local_check = true`. The remote result remains `NOT_RUN` in this local archive. |
 | `summary.json` | Check `target = full`, `module_run_status = PASS`, `final_theorem_proved = true`, `differential_statement_proved = true`, `additional_checks = PASS`, and both project and dependency trace success flags. A fresh check requires `modules_from_cache = 0`. |
-| `module_status.csv`, `modules.json` | Every one of the 1,964 modules must pass. The JSON records commands, object hashes and any cache reuse. |
+| `module_status.csv`, `modules.json` | Every one of the 1,957 modules must pass. The JSON records commands, object hashes and any cache reuse. |
 | `axiom_audit.csv`, `audits.json` | Each of the 967 requested Lean reports must use only `propext`, `Classical.choice` and `Quot.sound`. Missing reports and unapproved axioms fail the check. |
 | `plan.json`, `import_status.csv` | Source imports and their transitive closures. An imported module can contain many declarations that a particular proof never uses. |
 | `project_trace.txt`, `route_comparison.csv` | Dependencies in the types and proof terms reachable from 27 roots. Counts include generated project declarations and exclude library internals. |

@@ -1,5 +1,7 @@
 module
 
+-- MathDB adaptation. The vertical degree calculations use ordinary tactics.
+
 public import OAI.NumberTheory.Transcendence.Geo.Topos.Godement
 public import OAI.NumberTheory.Transcendence.Geo.Topos.ExactTool
 public import OAI.NumberTheory.Transcendence.Geo.Cx.QisoLE
@@ -191,7 +193,7 @@ lemma test_onCochains (U : Sh S) (t : ExactTest) (i)
       (Cx.Hom.congr_f (f.unpack_onCochains U))
       (Cx.Hom.congr_f (g.unpack_onCochains U))).mpr <|
     (f.cosimp.sec U).tower.test_tot (g.cosimp.sec U).tower t i fun n =>
-      f.test_step_onSection g U t _ (fun p x => h p x _ (by vomega)) n
+      f.test_step_onSection g U t _ (fun p x => h p x _ (by ((try dsimp only [OAI.NumberTheory.Transcendence.Cx.Tower.vdeg] at *); omega))) n
 
 lemma test_god (t : ExactTest) (i)
     (h : ∀ p j, j ≤ i → t.Holds ((f.app p).f j) ((g.app p).f j)) (p) :
@@ -217,9 +219,9 @@ lemma injective_onCochains_H (U : Sh S) (i)
   (f.test_H_onCochains_iff (.id B) U .inj i).mpr <|
     (f.cosimp.sec U).tower.injective_tot_H i
       (fun n => f.test_H_step_onSection (.id B) U .surj _
-        (fun p x => hs p x _ (by vomega)) n)
+        (fun p x => hs p x _ (by ((try dsimp only [OAI.NumberTheory.Transcendence.Cx.Tower.vdeg] at *); omega))) n)
       (fun n => f.test_H_step_onSection (.id B) U .inj _
-        (fun p x => hi p x _ (by vomega)) n)
+        (fun p x => hi p x _ (by ((try dsimp only [OAI.NumberTheory.Transcendence.Cx.Tower.vdeg] at *); omega))) n)
 
 lemma injective_god_H (i)
     (hs : ∀ p j, j < i → Function.Surjective ((f.app p).H j))
@@ -301,7 +303,7 @@ lemma cochains_H_zero (U : Sh S) (i)
     Subsingleton ((A.cochains U).H i) :=
   ((Hom.id A).test_H_onCochains_iff (.id A) U .trivial i).mpr <|
     (A.cosimp.sec U).tower.exact_of_columns i fun n =>
-      (Hom.id A).test_H_step_onSection (.id A) U .trivial _ (fun p x => h p x _ (by vomega)) n
+      (Hom.id A).test_H_step_onSection (.id A) U .trivial _ (fun p x => h p x _ (by ((try dsimp only [OAI.NumberTheory.Transcendence.Cx.Tower.vdeg] at *); omega))) n
 
 lemma god_H_zero (i)
     (h : ∀ p j, j ≤ i → Subsingleton ((A.stalk p).H j)) (p) :

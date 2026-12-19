@@ -3,6 +3,7 @@ module
 public import OAI.NumberTheory.Transcendence.Schanuel.StateSpace.Shear
 public import OAI.NumberTheory.Transcendence.Schanuel.StateSpace.Grading
 
+-- MathDB adaptation. Explicit proofs below replace the upstream tactic calls.
 /-!
 # Grading and triangular gates (§D)
 -/
@@ -178,7 +179,82 @@ lemma accept (hd : GoodChart d) (H : Triangular e d f g h)
   · intro r t p; exact Prod.ext rfl (slide_add hd r t p.2)
   · intro t p; simp [b, slide_stable]
   · apply ((slide_upper hd hy.upper).pad x).via
-    · route_state
+    · exact (
+        let cert7 := (@Schanuel.Circuit.GateSystem.pair (Sort 1) (@Schanuel.Circuit.instGateSystemType) (@X) (@Y));
+        let cert8 := (@Schanuel.Circuit.GateSystem.pair (Sort 1) (@Schanuel.Circuit.instGateSystemType) (@L) cert7);
+        let cert9 := (@Schanuel.Circuit.GateSystem.pair (Sort 1) (@Schanuel.Circuit.instGateSystemType) (@L) (@Y));
+        let cert10 := (@Schanuel.Circuit.GateSystem.pair (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert9 (@X));
+        let cert14 := (@Schanuel.StateSpace.S (@A));
+        let cert16 := (@Schanuel.StateSpace.wires (@A));
+        let cert20 := (@Schanuel.Circuit.GateSystem.idG (Sort 1) (@Schanuel.Circuit.instGateSystemType) (@L));
+        let cert21 := (@Schanuel.Circuit.GateSystem.idG (Sort 1) (@Schanuel.Circuit.instGateSystemType) (@X));
+        let cert22 := (@Schanuel.Circuit.GateSystem.idG (Sort 1) (@Schanuel.Circuit.instGateSystemType) (@Y));
+        let cert23 := (@Schanuel.Circuit.GateSystem.par (Sort 1) (@Schanuel.Circuit.instGateSystemType) (@X) (@Y) (@X) (@Y)
+          cert21 cert22);
+        let cert24 := (@Schanuel.Circuit.GateSystem.par (Sort 1) (@Schanuel.Circuit.instGateSystemType) (@L) cert7 (@L)
+          cert7 cert20 cert23);
+        let cert27 := (@Schanuel.Circuit.GateSystem.pair (Sort 1) (@Schanuel.Circuit.instGateSystemType) (@Y) (@X));
+        let cert28 := (@Schanuel.Circuit.GateSystem.pair (Sort 1) (@Schanuel.Circuit.instGateSystemType) (@L) cert27);
+        let cert30 := (@Schanuel.Circuit.GateSystem.swapG (Sort 1) (@Schanuel.Circuit.instGateSystemType) (@X) (@Y));
+        let cert31 := (@Schanuel.Circuit.GateSystem.par (Sort 1) (@Schanuel.Circuit.instGateSystemType) (@L) cert7 (@L)
+          cert27 cert20 cert30);
+        let cert33 := (@Schanuel.Circuit.GateSystem.assocG (Sort 1) (@Schanuel.Circuit.instGateSystemType) (@L) (@Y) (@X));
+        let cert34 := (@Schanuel.Circuit.GateSystem.invG (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert10 cert28
+          cert33);
+        let cert35 := (@Schanuel.Circuit.GateSystem.seq (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert8 cert28 cert10
+          cert31 cert34);
+        let cert36 := (@Schanuel.Circuit.GateSystem.par (Sort 1) (@Schanuel.Circuit.instGateSystemType) (@L) (@Y) (@L) (@Y)
+          cert20 cert22);
+        let cert37 := (@Schanuel.Circuit.GateSystem.par (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert9 (@X) cert9
+          (@X) cert36 cert21);
+        let cert38 := (@Schanuel.Circuit.GateSystem.seq (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert8 cert10 cert10
+          cert35 cert37);
+        let cert39 := (@Schanuel.Circuit.GateSystem.seq (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert8 cert8 cert10
+          (@Schanuel.Circuit.GateSystem.invG (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert8 cert8 cert24) cert38);
+        let cert43 := (@Schanuel.Circuit.Wires.toWiring (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert14 cert16);
+        let cert49 := (@Schanuel.StateSpace.anchor (@A) (@L) (@this) (@u));
+        let cert54 := (@Schanuel.Circuit.Wiring.pack (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert14 cert43 (@X)
+          (@Y) (@x) (@y));
+        let cert55 := (@Schanuel.Circuit.Wiring.pack (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert14 cert43 (@L)
+          cert7 cert49 cert54);
+        let cert56 := (@Schanuel.Circuit.Wiring.pack (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert14 cert43 (@L)
+          (@Y) cert49 (@y));
+        let cert57 := (@Schanuel.Circuit.Wiring.pack (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert14 cert43 cert9
+          (@X) cert56 (@x));
+        let cert60 := (@_root_.Prod (@X) (@Y));
+        let cert61 := (@Schanuel.Circuit.GateSystem.pair (Sort 1) (@Schanuel.Circuit.instGateSystemType) (@L) cert60);
+        let cert62 := (@Schanuel.Circuit.Wiring.pack (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert14 cert43 (@L)
+          cert60 cert49 cert54);
+        let cert67 := (@Schanuel.Circuit.Wires.run_id (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert14 cert16 (@L)
+          cert49);
+        let cert68 := (@Schanuel.Circuit.Wires.run_id (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert14 cert16 (@X)
+          (@x));
+        let cert69 := (@Schanuel.Circuit.Wires.run_id (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert14 cert16 (@Y)
+          (@y));
+        let cert79 := (@Schanuel.Circuit.Wiring.pack (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert14 cert43 (@Y)
+          (@X) (@y) (@x));
+        let cert80 := (@Schanuel.Circuit.Wiring.pack (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert14 cert43 (@L)
+          cert27 cert49 cert79);
+        (@Schanuel.Circuit.Checks.finished_state (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert8 cert10 cert10 cert14
+          cert16 (@Schanuel.Circuit.GateSystem.seq (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert8 cert8 cert10
+          cert24 cert39) cert37 cert35 cert55 cert57 (@Schanuel.Circuit.Wiring.run (Sort 1)
+          (@Schanuel.Circuit.instGateSystemType) cert14 cert43 cert61 cert10 cert39 cert62) cert57
+          (@Schanuel.Circuit.Checks.ev_compile (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert8 cert61 cert10 cert14
+          cert16 cert24 cert55 cert62 cert39 (@Schanuel.Circuit.Checks.ev_par (Sort 1)
+          (@Schanuel.Circuit.instGateSystemType) (@L) cert7 (@L) cert60 cert14 cert16 cert20 cert23 cert49 cert54 cert49
+          cert54 cert67 (@Schanuel.Circuit.Checks.ev_par (Sort 1) (@Schanuel.Circuit.instGateSystemType) (@X) (@Y) (@X)
+          (@Y) cert14 cert16 cert21 cert22 (@x) (@y) (@x) (@y) cert68 cert69))) (@Schanuel.Circuit.Checks.ev_par (Sort 1)
+          (@Schanuel.Circuit.instGateSystemType) cert9 (@X) cert9 (@X) cert14 cert16 cert36 cert21 cert56 (@x) cert56 (@x)
+          (@Schanuel.Circuit.Checks.ev_par (Sort 1) (@Schanuel.Circuit.instGateSystemType) (@L) (@Y) (@L) (@Y) cert14
+          cert16 cert20 cert22 cert49 (@y) cert49 (@y) cert67 cert69) cert68) (@Schanuel.Circuit.self_seq_inv_cancel (Sort
+          1) (@Schanuel.Circuit.instGateSystemType) cert8 cert8 cert10 (@Schanuel.Circuit.instCoherentType) cert24 cert38)
+          (@Schanuel.Circuit.Checks.ev_seq (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert8 cert28 cert10 cert14
+          cert16 cert31 cert34 cert55 cert80 cert57 (@Schanuel.Circuit.Checks.ev_par (Sort 1)
+          (@Schanuel.Circuit.instGateSystemType) (@L) cert7 (@L) cert27 cert14 cert16 cert20 cert30 cert49 cert54 cert49
+          cert79 cert67 (@Schanuel.Circuit.Wires.run_swap (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert14 cert16
+          (@X) (@Y) (@x) (@y))) (@Schanuel.Circuit.Checks.ev_inv (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert10
+          cert28 cert14 cert16 cert33 cert57 cert80 (@Schanuel.Circuit.Wires.run_assoc (Sort 1)
+          (@Schanuel.Circuit.instGateSystemType) cert14 cert16 (@L) (@Y) (@X) cert49 (@y) (@x))))))
     · intro; rfl
   · rintro ⟨q,r⟩ ⟨t,s⟩
     have k' : f (e.symm (q,t)) = d.symm (g q, h t + a q) := by
@@ -358,7 +434,65 @@ lemma ok_upper_gradeQuotient_mix {A : StateSpace} {X Y : Type} [AddCommGroup Y] 
   have hb : Free (a ⊠ x ⊠ y) (byKey b) := by
     apply ((free (hy g)).pad x).via
     · change run _ (A.anchor T u ⊠ x ⊠ y) = _
-      route_state
+      exact (
+          let cert7 := (@Schanuel.Circuit.GateSystem.pair (Sort 1) (@Schanuel.Circuit.instGateSystemType) (@X) (@Y));
+          let cert8 := (@Schanuel.Circuit.GateSystem.pair (Sort 1) (@Schanuel.Circuit.instGateSystemType) (@T) cert7);
+          let cert9 := (@Schanuel.Circuit.GateSystem.pair (Sort 1) (@Schanuel.Circuit.instGateSystemType) (@T) (@Y));
+          let cert10 := (@Schanuel.Circuit.GateSystem.pair (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert9 (@X));
+          let cert14 := (@Schanuel.StateSpace.S (@A));
+          let cert16 := (@Schanuel.StateSpace.wires (@A));
+          let cert18 := (@Schanuel.Circuit.GateSystem.pair (Sort 1) (@Schanuel.Circuit.instGateSystemType) (@Y) (@X));
+          let cert19 := (@Schanuel.Circuit.GateSystem.pair (Sort 1) (@Schanuel.Circuit.instGateSystemType) (@T) cert18);
+          let cert22 := (@Schanuel.Circuit.GateSystem.idG (Sort 1) (@Schanuel.Circuit.instGateSystemType) (@T));
+          let cert24 := (@Schanuel.Circuit.GateSystem.swapG (Sort 1) (@Schanuel.Circuit.instGateSystemType) (@X) (@Y));
+          let cert25 := (@Schanuel.Circuit.GateSystem.par (Sort 1) (@Schanuel.Circuit.instGateSystemType) (@T) cert7 (@T)
+            cert18 cert22 cert24);
+          let cert28 := (@Schanuel.Circuit.GateSystem.assocG (Sort 1) (@Schanuel.Circuit.instGateSystemType) (@T) (@Y) (@X));
+          let cert29 := (@Schanuel.Circuit.GateSystem.invG (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert10 cert19
+            cert28);
+          let cert30 := (@Schanuel.Circuit.GateSystem.seq (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert8 cert19 cert10
+            cert25 cert29);
+          let cert31 := (@Schanuel.Circuit.GateSystem.idG (Sort 1) (@Schanuel.Circuit.instGateSystemType) (@Y));
+          let cert32 := (@Schanuel.Circuit.GateSystem.par (Sort 1) (@Schanuel.Circuit.instGateSystemType) (@T) (@Y) (@T) (@Y)
+            cert22 cert31);
+          let cert33 := (@Schanuel.Circuit.GateSystem.idG (Sort 1) (@Schanuel.Circuit.instGateSystemType) (@X));
+          let cert34 := (@Schanuel.Circuit.GateSystem.par (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert9 (@X) cert9
+            (@X) cert32 cert33);
+          let cert35 := (@Schanuel.Circuit.GateSystem.seq (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert8 cert10 cert10
+            cert30 cert34);
+          let cert38 := (@Schanuel.Circuit.Wires.toWiring (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert14 cert16);
+          let cert45 := (@Schanuel.StateSpace.anchor (@A) (@T) (inferInstanceAs (@Schanuel.Alphabet (@T))) (@u));
+          let cert50 := (@Schanuel.Circuit.Wiring.pack (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert14 cert38 (@X)
+            (@Y) (@x) (@y));
+          let cert51 := (@Schanuel.Circuit.Wiring.pack (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert14 cert38 (@T)
+            cert7 cert45 cert50);
+          let cert52 := (@Schanuel.Circuit.Wiring.pack (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert14 cert38 (@T)
+            (@Y) cert45 (@y));
+          let cert53 := (@Schanuel.Circuit.Wiring.pack (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert14 cert38 cert9
+            (@X) cert52 (@x));
+          let cert55 := (@Schanuel.Circuit.Wiring.run (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert14 cert38 cert8
+            cert10 cert35 cert51);
+          let cert61 := (@Schanuel.Circuit.Wires.run_id (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert14 cert16 (@T)
+            cert45);
+          let cert71 := (@Schanuel.Circuit.Wiring.pack (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert14 cert38 (@Y)
+            (@X) (@y) (@x));
+          let cert72 := (@Schanuel.Circuit.Wiring.pack (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert14 cert38 (@T)
+            cert18 cert45 cert71);
+          (@Schanuel.Circuit.Checks.finished_state (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert8 cert10 cert10 cert14
+            cert16 cert35 cert34 cert30 cert51 cert53 cert55 cert53 (@_root_.Eq.refl (@Schanuel.StateSpace.S (@A) cert10)
+            cert55) (@Schanuel.Circuit.Checks.ev_par (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert9 (@X) cert9 (@X)
+            cert14 cert16 cert32 cert33 cert52 (@x) cert52 (@x) (@Schanuel.Circuit.Checks.ev_par (Sort 1)
+            (@Schanuel.Circuit.instGateSystemType) (@T) (@Y) (@T) (@Y) cert14 cert16 cert22 cert31 cert45 (@y) cert45 (@y)
+            cert61 (@Schanuel.Circuit.Wires.run_id (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert14 cert16 (@Y) (@y)))
+            (@Schanuel.Circuit.Wires.run_id (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert14 cert16 (@X) (@x)))
+            (@_root_.Eq.refl (@_root_.Equiv cert8 cert10) cert35) (@Schanuel.Circuit.Checks.ev_seq (Sort 1)
+            (@Schanuel.Circuit.instGateSystemType) cert8 cert19 cert10 cert14 cert16 cert25 cert29 cert51 cert72 cert53
+            (@Schanuel.Circuit.Checks.ev_par (Sort 1) (@Schanuel.Circuit.instGateSystemType) (@T) cert7 (@T) cert18 cert14
+            cert16 cert22 cert24 cert45 cert50 cert45 cert71 cert61 (@Schanuel.Circuit.Wires.run_swap (Sort 1)
+            (@Schanuel.Circuit.instGateSystemType) cert14 cert16 (@X) (@Y) (@x) (@y))) (@Schanuel.Circuit.Checks.ev_inv (Sort
+            1) (@Schanuel.Circuit.instGateSystemType) cert10 cert19 cert14 cert16 cert28 cert53 cert72
+            (@Schanuel.Circuit.Wires.run_assoc (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert14 cert16 (@T) (@Y) (@X)
+            cert45 (@y) (@x))))))
     · intro; rfl
   let c := zipChart (allQ T) (mixQuot f)
   have h : ∀ q k, c (byKey b (c.symm (q,k))) = (shear g q, Equiv.refl _ k) := by
@@ -403,13 +537,136 @@ lemma ok_Caps_lowOut {A : StateSpace} {X : Type} [AddCommGroup X] {l u l' u' : �
     apply upperQ_from GoodChart.diff h ((min_le_left ..).trans hx.ordered) (fun p => (p,0))
     · intro; simp
     · apply ((free (hx.upper id)).pad y).via
-      · route_state
+      · exact (
+          let cert5 := (@Schanuel.Circuit.GateSystem.pair (Sort 1) (@Schanuel.Circuit.instGateSystemType) (@X) (@X));
+          let cert6 := (@Schanuel.Circuit.GateSystem.pair (Sort 1) (@Schanuel.Circuit.instGateSystemType) (@X) cert5);
+          let cert7 := (@Schanuel.Circuit.GateSystem.pair (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert5 (@X));
+          let cert11 := (@Schanuel.StateSpace.S (@A));
+          let cert13 := (@Schanuel.StateSpace.wires (@A));
+          let cert17 := (@Schanuel.Circuit.GateSystem.idG (Sort 1) (@Schanuel.Circuit.instGateSystemType) (@X));
+          let cert18 := (@Schanuel.Circuit.GateSystem.par (Sort 1) (@Schanuel.Circuit.instGateSystemType) (@X) (@X) (@X) (@X)
+            cert17 cert17);
+          let cert19 := (@Schanuel.Circuit.GateSystem.par (Sort 1) (@Schanuel.Circuit.instGateSystemType) (@X) cert5 (@X)
+            cert5 cert17 cert18);
+          let cert23 := (@Schanuel.Circuit.GateSystem.assocG (Sort 1) (@Schanuel.Circuit.instGateSystemType) (@X) (@X) (@X));
+          let cert24 := (@Schanuel.Circuit.GateSystem.invG (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert7 cert6
+            cert23);
+          let cert25 := (@Schanuel.Circuit.GateSystem.par (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert5 (@X) cert5
+            (@X) cert18 cert17);
+          let cert26 := (@Schanuel.Circuit.GateSystem.seq (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert6 cert7 cert7
+            cert24 cert25);
+          let cert27 := (@Schanuel.Circuit.GateSystem.seq (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert6 cert6 cert7
+            (@Schanuel.Circuit.GateSystem.invG (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert6 cert6 cert19) cert26);
+          let cert31 := (@Schanuel.Circuit.Wires.toWiring (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert11 cert13);
+          let cert37 := (@Schanuel.StateSpace.anchor (@A) (@X) (@this) (@u));
+          let cert41 := (@Schanuel.Circuit.Wiring.pack (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert11 cert31 (@X)
+            (@X) (@x) (@y));
+          let cert42 := (@Schanuel.Circuit.Wiring.pack (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert11 cert31 (@X)
+            cert5 cert37 cert41);
+          let cert43 := (@Schanuel.Circuit.Wiring.pack (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert11 cert31 (@X)
+            (@X) cert37 (@x));
+          let cert44 := (@Schanuel.Circuit.Wiring.pack (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert11 cert31 cert5
+            (@X) cert43 (@y));
+          let cert47 := (@_root_.Prod (@X) (@X));
+          let cert48 := (@Schanuel.Circuit.GateSystem.pair (Sort 1) (@Schanuel.Circuit.instGateSystemType) (@X) cert47);
+          let cert49 := (@Schanuel.Circuit.Wiring.pack (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert11 cert31 (@X)
+            cert47 cert37 cert41);
+          let cert54 := (@Schanuel.Circuit.Wires.run_id (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert11 cert13 (@X)
+            cert37);
+          let cert55 := (@Schanuel.Circuit.Wires.run_id (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert11 cert13 (@X)
+            (@x));
+          let cert56 := (@Schanuel.Circuit.Wires.run_id (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert11 cert13 (@X)
+            (@y));
+          (@Schanuel.Circuit.Checks.finished_state (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert6 cert7 cert7 cert11
+            cert13 (@Schanuel.Circuit.GateSystem.seq (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert6 cert6 cert7 cert19
+            cert27) cert25 cert24 cert42 cert44 (@Schanuel.Circuit.Wiring.run (Sort 1) (@Schanuel.Circuit.instGateSystemType)
+            cert11 cert31 cert48 cert7 cert27 cert49) cert44 (@Schanuel.Circuit.Checks.ev_compile (Sort 1)
+            (@Schanuel.Circuit.instGateSystemType) cert6 cert48 cert7 cert11 cert13 cert19 cert42 cert49 cert27
+            (@Schanuel.Circuit.Checks.ev_par (Sort 1) (@Schanuel.Circuit.instGateSystemType) (@X) cert5 (@X) cert47 cert11
+            cert13 cert17 cert18 cert37 cert41 cert37 cert41 cert54 (@Schanuel.Circuit.Checks.ev_par (Sort 1)
+            (@Schanuel.Circuit.instGateSystemType) (@X) (@X) (@X) (@X) cert11 cert13 cert17 cert17 (@x) (@y) (@x) (@y) cert55
+            cert56))) (@Schanuel.Circuit.Checks.ev_par (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert5 (@X) cert5 (@X)
+            cert11 cert13 cert18 cert17 cert43 (@y) cert43 (@y) (@Schanuel.Circuit.Checks.ev_par (Sort 1)
+            (@Schanuel.Circuit.instGateSystemType) (@X) (@X) (@X) (@X) cert11 cert13 cert17 cert17 cert37 (@x) cert37 (@x)
+            cert54 cert55) cert56) (@Schanuel.Circuit.self_seq_inv_cancel (Sort 1) (@Schanuel.Circuit.instGateSystemType)
+            cert6 cert6 cert7 (@Schanuel.Circuit.instCoherentType) cert19 cert26) (@Schanuel.Circuit.Checks.ev_inv (Sort 1)
+            (@Schanuel.Circuit.instGateSystemType) cert7 cert6 cert11 cert13 cert23 cert44 cert42
+            (@Schanuel.Circuit.Wires.run_assoc (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert11 cert13 (@X) (@X) (@X)
+            cert37 (@x) (@y)))))
       · intro; simp
   · rw [h2]
     apply upperQ_from GoodChart.diff h ((min_le_right ..).trans hy.ordered) (fun p => (0,-p))
     · intro; simp
     · apply ((free (hy.upper (fun p : X => -p))).pad x).via
-      · route_state
+      · exact (
+          let cert5 := (@Schanuel.Circuit.GateSystem.pair (Sort 1) (@Schanuel.Circuit.instGateSystemType) (@X) (@X));
+          let cert6 := (@Schanuel.Circuit.GateSystem.pair (Sort 1) (@Schanuel.Circuit.instGateSystemType) (@X) cert5);
+          let cert7 := (@Schanuel.Circuit.GateSystem.pair (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert5 (@X));
+          let cert11 := (@Schanuel.StateSpace.S (@A));
+          let cert13 := (@Schanuel.StateSpace.wires (@A));
+          let cert17 := (@Schanuel.Circuit.GateSystem.idG (Sort 1) (@Schanuel.Circuit.instGateSystemType) (@X));
+          let cert18 := (@Schanuel.Circuit.GateSystem.par (Sort 1) (@Schanuel.Circuit.instGateSystemType) (@X) (@X) (@X) (@X)
+            cert17 cert17);
+          let cert19 := (@Schanuel.Circuit.GateSystem.par (Sort 1) (@Schanuel.Circuit.instGateSystemType) (@X) cert5 (@X)
+            cert5 cert17 cert18);
+          let cert23 := (@Schanuel.Circuit.GateSystem.swapG (Sort 1) (@Schanuel.Circuit.instGateSystemType) (@X) (@X));
+          let cert24 := (@Schanuel.Circuit.GateSystem.par (Sort 1) (@Schanuel.Circuit.instGateSystemType) (@X) cert5 (@X)
+            cert5 cert17 cert23);
+          let cert26 := (@Schanuel.Circuit.GateSystem.assocG (Sort 1) (@Schanuel.Circuit.instGateSystemType) (@X) (@X) (@X));
+          let cert27 := (@Schanuel.Circuit.GateSystem.invG (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert7 cert6
+            cert26);
+          let cert28 := (@Schanuel.Circuit.GateSystem.seq (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert6 cert6 cert7
+            cert24 cert27);
+          let cert29 := (@Schanuel.Circuit.GateSystem.par (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert5 (@X) cert5
+            (@X) cert18 cert17);
+          let cert30 := (@Schanuel.Circuit.GateSystem.seq (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert6 cert7 cert7
+            cert28 cert29);
+          let cert31 := (@Schanuel.Circuit.GateSystem.seq (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert6 cert6 cert7
+            (@Schanuel.Circuit.GateSystem.invG (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert6 cert6 cert19) cert30);
+          let cert35 := (@Schanuel.Circuit.Wires.toWiring (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert11 cert13);
+          let cert41 := (@Schanuel.StateSpace.anchor (@A) (@X) (@this) (@u'));
+          let cert45 := (@Schanuel.Circuit.Wiring.pack (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert11 cert35 (@X)
+            (@X) (@x) (@y));
+          let cert46 := (@Schanuel.Circuit.Wiring.pack (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert11 cert35 (@X)
+            cert5 cert41 cert45);
+          let cert47 := (@Schanuel.Circuit.Wiring.pack (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert11 cert35 (@X)
+            (@X) cert41 (@y));
+          let cert48 := (@Schanuel.Circuit.Wiring.pack (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert11 cert35 cert5
+            (@X) cert47 (@x));
+          let cert51 := (@_root_.Prod (@X) (@X));
+          let cert52 := (@Schanuel.Circuit.GateSystem.pair (Sort 1) (@Schanuel.Circuit.instGateSystemType) (@X) cert51);
+          let cert53 := (@Schanuel.Circuit.Wiring.pack (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert11 cert35 (@X)
+            cert51 cert41 cert45);
+          let cert58 := (@Schanuel.Circuit.Wires.run_id (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert11 cert13 (@X)
+            cert41);
+          let cert59 := (@Schanuel.Circuit.Wires.run_id (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert11 cert13 (@X)
+            (@x));
+          let cert60 := (@Schanuel.Circuit.Wires.run_id (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert11 cert13 (@X)
+            (@y));
+          let cert70 := (@Schanuel.Circuit.Wiring.pack (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert11 cert35 (@X)
+            (@X) (@y) (@x));
+          let cert71 := (@Schanuel.Circuit.Wiring.pack (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert11 cert35 (@X)
+            cert5 cert41 cert70);
+          (@Schanuel.Circuit.Checks.finished_state (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert6 cert7 cert7 cert11
+            cert13 (@Schanuel.Circuit.GateSystem.seq (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert6 cert6 cert7 cert19
+            cert31) cert29 cert28 cert46 cert48 (@Schanuel.Circuit.Wiring.run (Sort 1) (@Schanuel.Circuit.instGateSystemType)
+            cert11 cert35 cert52 cert7 cert31 cert53) cert48 (@Schanuel.Circuit.Checks.ev_compile (Sort 1)
+            (@Schanuel.Circuit.instGateSystemType) cert6 cert52 cert7 cert11 cert13 cert19 cert46 cert53 cert31
+            (@Schanuel.Circuit.Checks.ev_par (Sort 1) (@Schanuel.Circuit.instGateSystemType) (@X) cert5 (@X) cert51 cert11
+            cert13 cert17 cert18 cert41 cert45 cert41 cert45 cert58 (@Schanuel.Circuit.Checks.ev_par (Sort 1)
+            (@Schanuel.Circuit.instGateSystemType) (@X) (@X) (@X) (@X) cert11 cert13 cert17 cert17 (@x) (@y) (@x) (@y) cert59
+            cert60))) (@Schanuel.Circuit.Checks.ev_par (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert5 (@X) cert5 (@X)
+            cert11 cert13 cert18 cert17 cert47 (@x) cert47 (@x) (@Schanuel.Circuit.Checks.ev_par (Sort 1)
+            (@Schanuel.Circuit.instGateSystemType) (@X) (@X) (@X) (@X) cert11 cert13 cert17 cert17 cert41 (@y) cert41 (@y)
+            cert58 cert60) cert59) (@Schanuel.Circuit.self_seq_inv_cancel (Sort 1) (@Schanuel.Circuit.instGateSystemType)
+            cert6 cert6 cert7 (@Schanuel.Circuit.instCoherentType) cert19 cert30) (@Schanuel.Circuit.Checks.ev_seq (Sort 1)
+            (@Schanuel.Circuit.instGateSystemType) cert6 cert6 cert7 cert11 cert13 cert24 cert27 cert46 cert71 cert48
+            (@Schanuel.Circuit.Checks.ev_par (Sort 1) (@Schanuel.Circuit.instGateSystemType) (@X) cert5 (@X) cert5 cert11
+            cert13 cert17 cert23 cert41 cert45 cert41 cert70 cert58 (@Schanuel.Circuit.Wires.run_swap (Sort 1)
+            (@Schanuel.Circuit.instGateSystemType) cert11 cert13 (@X) (@X) (@x) (@y))) (@Schanuel.Circuit.Checks.ev_inv (Sort
+            1) (@Schanuel.Circuit.instGateSystemType) cert7 cert6 cert11 cert13 cert26 cert48 cert71
+            (@Schanuel.Circuit.Wires.run_assoc (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert11 cert13 (@X) (@X) (@X)
+            cert41 (@y) (@x))))))
       · intro; simp
 
 lemma ok_Caps_highOut {A : StateSpace} {X : Type} [AddCommGroup X] {l u l' u' : ℝ} {x y : A X}
@@ -423,13 +680,173 @@ lemma ok_Caps_highOut {A : StateSpace} {X : Type} [AddCommGroup X] {l u l' u' : 
     apply lowerK_from (diffChart X) h.lower (min_le_left ..) Prod.fst id
     · intros; exact add_comm _ _
     · apply ((from_lower hx.lower id).pad y).via
-      · route_state
+      · exact (
+          let cert5 := (@Schanuel.Circuit.GateSystem.pair (Sort 1) (@Schanuel.Circuit.instGateSystemType) (@X) (@X));
+          let cert6 := (@Schanuel.Circuit.GateSystem.pair (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert5 (@X));
+          let cert10 := (@Schanuel.StateSpace.S (@A));
+          let cert12 := (@Schanuel.StateSpace.wires (@A));
+          let cert16 := (@Schanuel.Circuit.GateSystem.idG (Sort 1) (@Schanuel.Circuit.instGateSystemType) (@X));
+          let cert17 := (@Schanuel.Circuit.GateSystem.par (Sort 1) (@Schanuel.Circuit.instGateSystemType) (@X) (@X) (@X) (@X)
+            cert16 cert16);
+          let cert18 := (@Schanuel.Circuit.GateSystem.par (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert5 (@X) cert5
+            (@X) cert17 cert16);
+          let cert21 := (@Schanuel.Circuit.GateSystem.pair (Sort 1) (@Schanuel.Circuit.instGateSystemType) (@X) cert5);
+          let cert23 := (@Schanuel.Circuit.GateSystem.assocG (Sort 1) (@Schanuel.Circuit.instGateSystemType) (@X) (@X) (@X));
+          let cert25 := (@Schanuel.Circuit.GateSystem.swapG (Sort 1) (@Schanuel.Circuit.instGateSystemType) (@X) (@X));
+          let cert26 := (@Schanuel.Circuit.GateSystem.par (Sort 1) (@Schanuel.Circuit.instGateSystemType) (@X) cert5 (@X)
+            cert5 cert16 cert25);
+          let cert27 := (@Schanuel.Circuit.GateSystem.seq (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert6 cert21 cert21
+            cert23 cert26);
+          let cert28 := (@Schanuel.Circuit.GateSystem.invG (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert6 cert21
+            cert23);
+          let cert29 := (@Schanuel.Circuit.GateSystem.seq (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert6 cert21 cert6
+            cert27 cert28);
+          let cert30 := (@Schanuel.Circuit.GateSystem.seq (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert6 cert6 cert6
+            cert29 cert18);
+          let cert31 := (@Schanuel.Circuit.GateSystem.seq (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert6 cert6 cert6
+            (@Schanuel.Circuit.GateSystem.invG (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert6 cert6 cert18) cert30);
+          let cert35 := (@Schanuel.Circuit.Wires.toWiring (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert10 cert12);
+          let cert39 := (@Schanuel.Circuit.Wiring.pack (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert10 cert35 (@X)
+            (@X) (@x) (@y));
+          let cert45 := (@Schanuel.StateSpace.anchor (@A) (@X) (@this) (@l));
+          let cert46 := (@Schanuel.Circuit.Wiring.pack (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert10 cert35 cert5
+            (@X) cert39 cert45);
+          let cert47 := (@Schanuel.Circuit.Wiring.pack (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert10 cert35 (@X)
+            (@X) (@x) cert45);
+          let cert48 := (@Schanuel.Circuit.Wiring.pack (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert10 cert35 cert5
+            (@X) cert47 (@y));
+          let cert51 := (@_root_.Prod (@X) (@X));
+          let cert52 := (@Schanuel.Circuit.GateSystem.pair (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert51 (@X));
+          let cert53 := (@Schanuel.Circuit.Wiring.pack (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert10 cert35 cert51
+            (@X) cert39 cert45);
+          let cert58 := (@Schanuel.Circuit.Wires.run_id (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert10 cert12 (@X)
+            (@x));
+          let cert59 := (@Schanuel.Circuit.Wires.run_id (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert10 cert12 (@X)
+            (@y));
+          let cert61 := (@Schanuel.Circuit.Wires.run_id (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert10 cert12 (@X)
+            cert45);
+          let cert70 := (@Schanuel.Circuit.Wiring.pack (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert10 cert35 (@X)
+            (@X) cert45 (@y));
+          let cert71 := (@Schanuel.Circuit.Wiring.pack (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert10 cert35 (@X)
+            cert5 (@x) cert70);
+          let cert72 := (@Schanuel.Circuit.Wiring.pack (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert10 cert35 (@X)
+            (@X) (@y) cert45);
+          (@Schanuel.Circuit.Checks.finished_state (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert6 cert6 cert6 cert10
+            cert12 (@Schanuel.Circuit.GateSystem.seq (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert6 cert6 cert6 cert18
+            cert31) cert18 cert29 cert46 cert48 (@Schanuel.Circuit.Wiring.run (Sort 1) (@Schanuel.Circuit.instGateSystemType)
+            cert10 cert35 cert52 cert6 cert31 cert53) cert48 (@Schanuel.Circuit.Checks.ev_compile (Sort 1)
+            (@Schanuel.Circuit.instGateSystemType) cert6 cert52 cert6 cert10 cert12 cert18 cert46 cert53 cert31
+            (@Schanuel.Circuit.Checks.ev_par (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert5 (@X) cert51 (@X) cert10
+            cert12 cert17 cert16 cert39 cert45 cert39 cert45 (@Schanuel.Circuit.Checks.ev_par (Sort 1)
+            (@Schanuel.Circuit.instGateSystemType) (@X) (@X) (@X) (@X) cert10 cert12 cert16 cert16 (@x) (@y) (@x) (@y) cert58
+            cert59) cert61)) (@Schanuel.Circuit.Checks.ev_par (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert5 (@X)
+            cert5 (@X) cert10 cert12 cert17 cert16 cert47 (@y) cert47 (@y) (@Schanuel.Circuit.Checks.ev_par (Sort 1)
+            (@Schanuel.Circuit.instGateSystemType) (@X) (@X) (@X) (@X) cert10 cert12 cert16 cert16 (@x) cert45 (@x) cert45
+            cert58 cert61) cert59) (@Schanuel.Circuit.self_seq_inv_cancel (Sort 1) (@Schanuel.Circuit.instGateSystemType)
+            cert6 cert6 cert6 (@Schanuel.Circuit.instCoherentType) cert18 cert30) (@Schanuel.Circuit.Checks.ev_seq (Sort 1)
+            (@Schanuel.Circuit.instGateSystemType) cert6 cert21 cert6 cert10 cert12 cert27 cert28 cert46 cert71 cert48
+            (@Schanuel.Circuit.Checks.ev_seq (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert6 cert21 cert21 cert10
+            cert12 cert23 cert26 cert46 (@Schanuel.Circuit.Wiring.pack (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert10
+            cert35 (@X) cert5 (@x) cert72) cert71 (@Schanuel.Circuit.Wires.run_assoc (Sort 1)
+            (@Schanuel.Circuit.instGateSystemType) cert10 cert12 (@X) (@X) (@X) (@x) (@y) cert45)
+            (@Schanuel.Circuit.Checks.ev_par (Sort 1) (@Schanuel.Circuit.instGateSystemType) (@X) cert5 (@X) cert5 cert10
+            cert12 cert16 cert25 (@x) cert72 (@x) cert70 cert58 (@Schanuel.Circuit.Wires.run_swap (Sort 1)
+            (@Schanuel.Circuit.instGateSystemType) cert10 cert12 (@X) (@X) (@y) cert45))) (@Schanuel.Circuit.Checks.ev_inv
+            (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert6 cert21 cert10 cert12 cert23 cert48 cert71
+            (@Schanuel.Circuit.Wires.run_assoc (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert10 cert12 (@X) (@X) (@X)
+            (@x) cert45 (@y))))))
       · intro; rfl
   · rw [h2]
     apply lowerK_from (diffChart X) h.lower (min_le_right ..) Prod.snd (fun _ => 0)
     · intros; simp
     · apply ((from_lower hy.lower id).pad x).via
-      · route_state
+      · exact (
+          let cert5 := (@Schanuel.Circuit.GateSystem.pair (Sort 1) (@Schanuel.Circuit.instGateSystemType) (@X) (@X));
+          let cert6 := (@Schanuel.Circuit.GateSystem.pair (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert5 (@X));
+          let cert10 := (@Schanuel.StateSpace.S (@A));
+          let cert12 := (@Schanuel.StateSpace.wires (@A));
+          let cert16 := (@Schanuel.Circuit.GateSystem.idG (Sort 1) (@Schanuel.Circuit.instGateSystemType) (@X));
+          let cert17 := (@Schanuel.Circuit.GateSystem.par (Sort 1) (@Schanuel.Circuit.instGateSystemType) (@X) (@X) (@X) (@X)
+            cert16 cert16);
+          let cert18 := (@Schanuel.Circuit.GateSystem.par (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert5 (@X) cert5
+            (@X) cert17 cert16);
+          let cert21 := (@Schanuel.Circuit.GateSystem.pair (Sort 1) (@Schanuel.Circuit.instGateSystemType) (@X) cert5);
+          let cert23 := (@Schanuel.Circuit.GateSystem.swapG (Sort 1) (@Schanuel.Circuit.instGateSystemType) (@X) (@X));
+          let cert24 := (@Schanuel.Circuit.GateSystem.par (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert5 (@X) cert5
+            (@X) cert23 cert16);
+          let cert26 := (@Schanuel.Circuit.GateSystem.assocG (Sort 1) (@Schanuel.Circuit.instGateSystemType) (@X) (@X) (@X));
+          let cert27 := (@Schanuel.Circuit.GateSystem.seq (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert6 cert6 cert21
+            cert24 cert26);
+          let cert28 := (@Schanuel.Circuit.GateSystem.par (Sort 1) (@Schanuel.Circuit.instGateSystemType) (@X) cert5 (@X)
+            cert5 cert16 cert23);
+          let cert29 := (@Schanuel.Circuit.GateSystem.seq (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert6 cert21 cert21
+            cert27 cert28);
+          let cert30 := (@Schanuel.Circuit.GateSystem.invG (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert6 cert21
+            cert26);
+          let cert31 := (@Schanuel.Circuit.GateSystem.seq (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert6 cert21 cert6
+            cert29 cert30);
+          let cert32 := (@Schanuel.Circuit.GateSystem.seq (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert6 cert6 cert6
+            cert31 cert18);
+          let cert33 := (@Schanuel.Circuit.GateSystem.seq (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert6 cert6 cert6
+            (@Schanuel.Circuit.GateSystem.invG (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert6 cert6 cert18) cert32);
+          let cert37 := (@Schanuel.Circuit.Wires.toWiring (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert10 cert12);
+          let cert41 := (@Schanuel.Circuit.Wiring.pack (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert10 cert37 (@X)
+            (@X) (@x) (@y));
+          let cert47 := (@Schanuel.StateSpace.anchor (@A) (@X) (@this) (@l'));
+          let cert48 := (@Schanuel.Circuit.Wiring.pack (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert10 cert37 cert5
+            (@X) cert41 cert47);
+          let cert49 := (@Schanuel.Circuit.Wiring.pack (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert10 cert37 (@X)
+            (@X) (@y) cert47);
+          let cert50 := (@Schanuel.Circuit.Wiring.pack (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert10 cert37 cert5
+            (@X) cert49 (@x));
+          let cert53 := (@_root_.Prod (@X) (@X));
+          let cert54 := (@Schanuel.Circuit.GateSystem.pair (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert53 (@X));
+          let cert55 := (@Schanuel.Circuit.Wiring.pack (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert10 cert37 cert53
+            (@X) cert41 cert47);
+          let cert60 := (@Schanuel.Circuit.Wires.run_id (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert10 cert12 (@X)
+            (@x));
+          let cert61 := (@Schanuel.Circuit.Wires.run_id (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert10 cert12 (@X)
+            (@y));
+          let cert63 := (@Schanuel.Circuit.Wires.run_id (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert10 cert12 (@X)
+            cert47);
+          let cert72 := (@Schanuel.Circuit.Wiring.pack (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert10 cert37 (@X)
+            (@X) cert47 (@x));
+          let cert73 := (@Schanuel.Circuit.Wiring.pack (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert10 cert37 (@X)
+            cert5 (@y) cert72);
+          let cert74 := (@Schanuel.Circuit.Wiring.pack (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert10 cert37 (@X)
+            (@X) (@x) cert47);
+          let cert75 := (@Schanuel.Circuit.Wiring.pack (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert10 cert37 (@X)
+            cert5 (@y) cert74);
+          let cert76 := (@Schanuel.Circuit.Wiring.pack (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert10 cert37 (@X)
+            (@X) (@y) (@x));
+          (@Schanuel.Circuit.Checks.finished_state (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert6 cert6 cert6 cert10
+            cert12 (@Schanuel.Circuit.GateSystem.seq (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert6 cert6 cert6 cert18
+            cert33) cert18 cert31 cert48 cert50 (@Schanuel.Circuit.Wiring.run (Sort 1) (@Schanuel.Circuit.instGateSystemType)
+            cert10 cert37 cert54 cert6 cert33 cert55) cert50 (@Schanuel.Circuit.Checks.ev_compile (Sort 1)
+            (@Schanuel.Circuit.instGateSystemType) cert6 cert54 cert6 cert10 cert12 cert18 cert48 cert55 cert33
+            (@Schanuel.Circuit.Checks.ev_par (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert5 (@X) cert53 (@X) cert10
+            cert12 cert17 cert16 cert41 cert47 cert41 cert47 (@Schanuel.Circuit.Checks.ev_par (Sort 1)
+            (@Schanuel.Circuit.instGateSystemType) (@X) (@X) (@X) (@X) cert10 cert12 cert16 cert16 (@x) (@y) (@x) (@y) cert60
+            cert61) cert63)) (@Schanuel.Circuit.Checks.ev_par (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert5 (@X)
+            cert5 (@X) cert10 cert12 cert17 cert16 cert49 (@x) cert49 (@x) (@Schanuel.Circuit.Checks.ev_par (Sort 1)
+            (@Schanuel.Circuit.instGateSystemType) (@X) (@X) (@X) (@X) cert10 cert12 cert16 cert16 (@y) cert47 (@y) cert47
+            cert61 cert63) cert60) (@Schanuel.Circuit.self_seq_inv_cancel (Sort 1) (@Schanuel.Circuit.instGateSystemType)
+            cert6 cert6 cert6 (@Schanuel.Circuit.instCoherentType) cert18 cert32) (@Schanuel.Circuit.Checks.ev_seq (Sort 1)
+            (@Schanuel.Circuit.instGateSystemType) cert6 cert21 cert6 cert10 cert12 cert29 cert30 cert48 cert73 cert50
+            (@Schanuel.Circuit.Checks.ev_seq (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert6 cert21 cert21 cert10
+            cert12 cert27 cert28 cert48 cert75 cert73 (@Schanuel.Circuit.Checks.ev_seq (Sort 1)
+            (@Schanuel.Circuit.instGateSystemType) cert6 cert6 cert21 cert10 cert12 cert24 cert26 cert48
+            (@Schanuel.Circuit.Wiring.pack (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert10 cert37 cert5 (@X) cert76
+            cert47) cert75 (@Schanuel.Circuit.Checks.ev_par (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert5 (@X) cert5
+            (@X) cert10 cert12 cert23 cert16 cert41 cert47 cert76 cert47 (@Schanuel.Circuit.Wires.run_swap (Sort 1)
+            (@Schanuel.Circuit.instGateSystemType) cert10 cert12 (@X) (@X) (@x) (@y)) cert63)
+            (@Schanuel.Circuit.Wires.run_assoc (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert10 cert12 (@X) (@X) (@X)
+            (@y) (@x) cert47)) (@Schanuel.Circuit.Checks.ev_par (Sort 1) (@Schanuel.Circuit.instGateSystemType) (@X) cert5
+            (@X) cert5 cert10 cert12 cert16 cert23 (@y) cert74 (@y) cert72 cert61 (@Schanuel.Circuit.Wires.run_swap (Sort 1)
+            (@Schanuel.Circuit.instGateSystemType) cert10 cert12 (@X) (@X) (@x) cert47))) (@Schanuel.Circuit.Checks.ev_inv
+            (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert6 cert21 cert10 cert12 cert26 cert50 cert73
+            (@Schanuel.Circuit.Wires.run_assoc (Sort 1) (@Schanuel.Circuit.instGateSystemType) cert10 cert12 (@X) (@X) (@X)
+            (@y) cert47 (@x))))))
       · intro; rfl
 
 end OAI.NumberTheory.Transcendence.Schanuel.StateSpace.Proof

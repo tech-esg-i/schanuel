@@ -1,5 +1,7 @@
 module
 
+-- MathDB adaptation. The mathematical lemmas are retained without the upstream proof automation.
+
 public import OAI.NumberTheory.Transcendence.Schanuel.Presentation.MatrixIso
 
 /-!
@@ -7,8 +9,8 @@ public import OAI.NumberTheory.Transcendence.Schanuel.Presentation.MatrixIso
 
 For a circuit consisting of `MatrixIso.perm` gates, composite action is also
 a permutation gate. We can reduce gate equality on such circuits to
-elementwise agreement on labels (`door!`). For state equality,
-`Circuit.Tactic` offers `state_circuit` turning into gate equality.
+elementwise agreement on labels. The proofs below justify each
+composition in the explicit permutation certificates.
 -/
 
 @[expose] public section
@@ -76,56 +78,5 @@ lemma finish {g h : A ⇝ B} {e f} (p : g = perm e) (q : h = perm f)
 end PermTrace
 
 end MatrixIso
-
-public meta section
-open Lean Meta Elab Tactic
-
-namespace MatrixIso.PermTrace
-
-partial def cert (g : Expr) : MetaM Expr := do
-  let g := g.headBeta.cleanupAnnotations
-  let atom (name : Name) (r : Expr) (args : Array Expr) : MetaM Expr := do
-    let r ← whnf r
-    unless r.isAppOfArity ``ThermalReg 2 do throwError "expected the ThermalReg world"
-    let #[ι, w] := r.getAppArgs
-      | throwError "expected the ThermalReg world"
-    pure (mkAppN (mkConst name) (#[ι,w] ++ args))
-  match g.getAppFn.constName?, g.getAppArgs with
-  | some ``perm, #[i, w, a, b, e] =>
-    pure (mkAppN (mkConst ``leaf) #[i,w,a,b,e])
-  | some ``GateSystem.idG, #[r,_,a] => atom ``perm_idG r #[a]
-  | some ``GateSystem.leftG, #[r,_,a] => atom ``perm_leftG r #[a]
-  | some ``GateSystem.rightG, #[r,_,a] => atom ``perm_rightG r #[a]
-  | some ``GateSystem.assocG, #[r,_,a,b,c] => atom ``perm_assocG r #[a,b,c]
-
-  | some ``GateSystem.swapG, #[r,_,a,b] => atom ``perm_swapG r #[a,b]
-  | some ``GateSystem.seq, #[_,_,_,_,_,f,h] =>
-    mkAppM ``stepSeq #[← cert f, ← cert h]
-  | some ``GateSystem.par, #[_,_,_,_,_,_,f,h] =>
-    mkAppM ``stepPar #[← cert f, ← cert h]
-  | some ``GateSystem.invG, #[_,_,_,_,f] =>
-    mkAppM ``stepInv #[← cert f]
-  | _, _ =>
-    if let some h ← unfoldDefinition? g then
-      withIncRecDepth <| cert h
-    else throwError "not a permutation circuit: {g}"
-
-def solve (goal : MVarId) : MetaM (List MVarId) := goal.withContext do
-  let some (_, g, h) := (← instantiateMVars (← goal.getType)).eq?
-    | throwError "expected a gate equality"
-  let p ← mkAppM ``finish #[← cert g, ← cert h]
-  check p
-  let [m] ← goal.apply p
-    | throwError "unexpected goals"
-  return [m]
-
-end MatrixIso.PermTrace
-
-/-- Reduce an equality of gates in the thermal register system, built out of
-permutation gates and structural gates using `Circuit` syntax, to pointwise
-equality of the composite permutations. Tries unfolding defined gates. -/
-scoped elab &"door!" : tactic => liftMetaTactic MatrixIso.PermTrace.solve
-
-end -- meta
 
 end OAI.NumberTheory.Transcendence.Schanuel.Presentation

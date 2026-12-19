@@ -8,8 +8,8 @@ The SHA-256 of the [upstream archive](https://codeload.github.com/openai/math/ta
 
 | Location | Files | Relation to OpenAI |
 | --- | ---: | --- |
-| `OAI/` | 1,829 | Byte-identical to the corresponding files in the pinned Lean tree |
-| `OAI/` | 48 | Adapted or excerpted at the same relative path |
+| `OAI/` | 1,777 | Byte-identical to the corresponding files in the pinned Lean tree |
+| `OAI/` | 93 | Adapted or excerpted at the same relative path |
 | `OAI/` | 3 | Additional modules in the Schanuel namespace for counting and comparison |
 | `ArithmeticAssembly.lean` | 1 | Adapted excerpt from [Schanuel/Proof.lean](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/Schanuel/Proof.lean) |
 | [Affine](../Affine/) | 83 | Local deduction and comparison modules, including adaptations of OpenAI arguments |
@@ -17,6 +17,12 @@ The SHA-256 of the [upstream archive](https://codeload.github.com/openai/math/ta
 The [source inventory](sources.csv) identifies the adapted, excerpted and added files relative to the repository root. An empty original hash indicates an added file. The [repository manifest](../SHA256SUMS) gives the hashes of the actual files used here.
 
 The MathDB adaptation moves the library and assembly to the repository root. In [BoundCore](../OAI/NumberTheory/Transcendence/Tensor/Diagonal/BoundCore.lean), the monomial witness uses an irreducible definition with the original type and body. The local imports now use the module prefix `Affine.`.
+
+## Explicit Lean proofs for MathDB
+
+The custom proof search in the upstream sources was run offline. The resulting proofs are written directly in the Lean files where they are used. The checked terms apply the original arithmetic, tensor bound, filter and circuit lemmas. Closed natural number expressions in the arithmetic certificates are evaluated in advance. Lean still checks the resulting indices by definitional equality. Local names beginning with `cert` share repeated expressions. The elementary degree and intertwining macros are expanded as ordinary tactic steps.
+
+Seven modules dedicated to automation are omitted. These are Arith.Scl, Arith.Scl.AppKey, Arith.Scl.Simplex, Schanuel.Circuit.Path, Schanuel.Circuit.Syntax, Schanuel.Circuit.Tactic and Tensor.Diagonal.Bound under the OAI.NumberTheory.Transcendence prefix. Mixed modules retain their mathematical lemmas. The proof of the target uses the same auxiliary route. Only the imported Lean sources and the official problem statement are needed by the external checker.
 
 ## Mathematical dependencies
 

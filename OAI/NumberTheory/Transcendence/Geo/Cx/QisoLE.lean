@@ -1,5 +1,7 @@
 module
 
+-- MathDB adaptation. The vertical degree calculations use ordinary tactics.
+
 public import OAI.NumberTheory.Transcendence.Geo.Cx.TowerExact
 
 /-!
@@ -103,7 +105,7 @@ lemma injective_tot_H (i)
     (hi : ∀ p, Function.Injective ((f.app p).H (vdeg i p))) :
     Function.Injective (f.tot.H i) :=
   inj_of_exact_zero ((Cx.fiber.les _).mid i)
-    (f.tot_fiber_H_zero i fun p => (Cx.fiber.H_zero_iff (by vomega) _).mpr ⟨hs p, hi p⟩)
+    (f.tot_fiber_H_zero i fun p => (Cx.fiber.H_zero_iff (by ((try dsimp only [OAI.NumberTheory.Transcendence.Cx.Tower.vdeg] at *); omega)) _).mpr ⟨hs p, hi p⟩)
 
 lemma lift_tot_H {i} (y : U.tot.H i)
     (h0 : ∃ x, (f.app 0).H i x = U.π.H i y)
@@ -122,14 +124,14 @@ lemma surjective_tot_H (i)
     Function.Surjective (f.tot.H i) := by
   intro y
   have hh := hs 0
-  rw [show vdeg i 0 = i by vomega] at hh
+  rw [show vdeg i 0 = i by ((try dsimp only [OAI.NumberTheory.Transcendence.Cx.Tower.vdeg] at *); omega)] at hh
   exact f.lift_tot_H y (hh _) fun p =>
-    (Cx.fiber.H_zero_iff (by vomega) _).mpr ⟨hs _, hi p⟩
+    (Cx.fiber.H_zero_iff (by ((try dsimp only [OAI.NumberTheory.Transcendence.Cx.Tower.vdeg] at *); omega)) _).mpr ⟨hs _, hi p⟩
 
 lemma qisoLE_tot {b} (h : ∀ p, (f.app p).QisoLE b) : f.tot.QisoLE b :=
   fun i _ =>
-    ⟨f.injective_tot_H i (fun p => (h p _ (by vomega)).2) (fun p => (h p _ (by vomega)).1),
-     f.surjective_tot_H i (fun p => (h p _ (by vomega)).2) (fun _ => (h _ _ (by vomega)).1)⟩
+    ⟨f.injective_tot_H i (fun p => (h p _ (by ((try dsimp only [OAI.NumberTheory.Transcendence.Cx.Tower.vdeg] at *); omega))).2) (fun p => (h p _ (by ((try dsimp only [OAI.NumberTheory.Transcendence.Cx.Tower.vdeg] at *); omega))).1),
+     f.surjective_tot_H i (fun p => (h p _ (by ((try dsimp only [OAI.NumberTheory.Transcendence.Cx.Tower.vdeg] at *); omega))).2) (fun _ => (h _ _ (by ((try dsimp only [OAI.NumberTheory.Transcendence.Cx.Tower.vdeg] at *); omega))).1)⟩
 
 end Tower.Hom
 end OAI.NumberTheory.Transcendence.Cx
