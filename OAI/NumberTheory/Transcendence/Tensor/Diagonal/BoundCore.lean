@@ -32,9 +32,11 @@ noncomputable section
 
 variable (s : Scale)
 
+/- MathDB adaptation of OpenAI code. The original monomial witness now uses
+   a definition with the irreducible attribute. Its term and type are unchanged. -/
 /-- The monomial denoted by a grade. Irreducible, to prevent attempts
 to evaluate enormous powers during definitional equality checks. -/
-opaque evalBundle : {f : G → ℕ // ∀ g, f g = g.c * s.T^g.t * s.B g.b * s.N^g.n} :=
+@[irreducible] def evalBundle : {f : G → ℕ // ∀ g, f g = g.c * s.T^g.t * s.B g.b * s.N^g.n} :=
   ⟨_, fun _ => rfl⟩
 
 def v (g : G) : ℕ := (evalBundle s).val g

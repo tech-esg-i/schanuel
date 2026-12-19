@@ -1,6 +1,6 @@
 module
 
-public import Forms
+public import Affine.Forms
 public import Mathlib.FieldTheory.Differential.Basic
 public import Mathlib.RingTheory.Derivation.MapCoeffs
 public import Mathlib.RingTheory.Norm.Transitivity

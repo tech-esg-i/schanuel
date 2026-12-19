@@ -1,5 +1,5 @@
 module
-public import SheetPolynomial
+public import Affine.SheetPolynomial
 
 /-! Rational functions on shrinking charts. The equality of zero
 patterns comes from clearing denominators and applying the single gap

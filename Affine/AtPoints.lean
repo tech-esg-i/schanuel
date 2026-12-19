@@ -1,6 +1,6 @@
 module
-public import ReceiverFlag
-public import MeanOrder
+public import Affine.ReceiverFlag
+public import Affine.MeanOrder
 
 /-! The numerical mean and its specialization. A single sequence works
 for all fixed d, D, n and all conjugates, once the test matrices are fixed. -/

@@ -1,5 +1,5 @@
 module
-public import DualFlag
+public import Affine.DualFlag
 public import OAI.NumberTheory.Transcendence.Shared.PolyAction.Span
 
 /-! Polynomial restrictions on a plane in displacement coordinates.

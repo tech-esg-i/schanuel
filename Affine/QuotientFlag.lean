@@ -1,5 +1,5 @@
 module
-public import Cutoff
+public import Affine.Cutoff
 
 /-! Intersect the degree-D moment jets with the plane first, then truncate.
 The dual space of this image is the induced polynomial filtration. -/

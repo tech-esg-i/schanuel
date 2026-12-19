@@ -1,6 +1,6 @@
 module
-public import BranchEquality
-public import Matched
+public import Affine.BranchEquality
+public import Affine.Matched
 
 @[expose] public noncomputable section
 namespace Schanuel.Sheet

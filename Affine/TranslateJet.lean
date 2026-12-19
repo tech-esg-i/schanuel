@@ -1,5 +1,5 @@
 module
-public import LocalCoordinates
+public import Affine.LocalCoordinates
 public import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 
 @[expose] public noncomputable section

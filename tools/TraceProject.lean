@@ -2,19 +2,23 @@ import Lean.Environment
 import Lean.Util.FoldConsts
 import Lean.Util.Path
 
-/-! Read compiled project objects starting at Finish. Follow recorded imports
+/-! Read compiled project objects starting at Affine.Finish. Follow recorded imports
 and follow references in types and proof bodies within the loaded project.
 Imported library internals outside the project are excluded.
 The runner verifies that the project objects match the build plan. Kernel
 replay is a separate check. No proof imports this utility. -/
 open Lean
 
+-- Preserve the short module labels used in the evidence tables.
+private def reportName (n : Name) : String :=
+  if n.toString.startsWith "Affine." then (n.toString.drop 7).toString else n.toString
+
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 4096
 
 def main (args : List String) : IO Unit := do
   initSearchPath (← findSysroot)
-  let m := (args.headD "Finish").toName
+  let m := (args.headD "Affine.Finish").toName
   let roots := [`Schanuel.Affine.schanuel, `Schanuel.Affine.differential,
     `Schanuel.Affine.receiving_mean, `Schanuel.Affine.proposition71, `Schanuel.Affine.via_quotient, `Schanuel.Affine.connected71, `Schanuel.Affine.packet71, `Schanuel.Affine.coordinate71, `Schanuel.Affine.fine71,
     `Schanuel.Affine.matched71, `Schanuel.Affine.analytic71, `Schanuel.Affine.via_finite, `Schanuel.Affine.via_analytic, `Schanuel.Affine.period_lower, `Schanuel.Affine.analytic_statement, `Schanuel.Affine.via_single,
@@ -32,7 +36,7 @@ def main (args : List String) : IO Unit := do
     mods := mods.tail!
     if loaded.contains cur then continue
     loaded := loaded.insert cur
-    IO.println s!"Module {cur}"
+    IO.println s!"Module {reportName cur}"
     let mFile ← findOLean cur
     let mut fnames := #[mFile]
     let sFile := OLeanLevel.server.adjustFileName mFile
@@ -44,7 +48,7 @@ def main (args : List String) : IO Unit := do
     let parts ← readModuleDataParts fnames
     let some (mod, _) := parts.back? | throw <| IO.userError "empty module"
     for imp in mod.imports do
-      if (`OAI).isPrefixOf imp.module ||
+      if (`OAI).isPrefixOf imp.module || (`Affine).isPrefixOf imp.module ||
           !(imp.module.toString.contains ".") && imp.module != `Init && imp.module != `Mathlib && imp.module != `Lean then
         mods := imp.module :: mods
     for name in mod.constNames, ci in mod.constants do
@@ -71,91 +75,98 @@ def main (args : List String) : IO Unit := do
           seen := seen.insert dep (dep :: path)
           if decls.contains dep then
             todo := todo.push dep
-    let mut keys := ["Schanuel.LocalReduction.counterexample", "Schanuel.LocalReduction.plane",
-      "Schanuel.ConstantPlane.integral","Schanuel.ConstantPlane.orders",
-      "Schanuel.AmbientResidues.projected","Schanuel.FunctionFieldResidue.projected_residues",
-      "Schanuel.Logarithms.log_independence","OAI.NumberTheory.Transcendence.Exponential.LogAI.assembled",
-      "Schanuel.Estimates.arithmetic", "Schanuel.Measurement.of_budget"]
-    if m == `Finish then
-      keys := "OAI.NumberTheory.Transcendence.Schanuel.Calibration.Plan.padding_pos" :: keys
-      keys := "OAI.NumberTheory.Transcendence.Schanuel.Calibration.Plan.threshold_eq" :: keys
-      keys := "OAI.NumberTheory.Transcendence.Schanuel.Calibration.Plan.threshold_grows" :: keys
-      keys := "OAI.NumberTheory.Transcendence.Schanuel.Calibration.Plan.threshold_sq" :: keys
-      keys := "OAI.NumberTheory.Transcendence.Schanuel.GridData.reserve" :: keys
-      keys := "OAI.NumberTheory.Transcendence.Schanuel.JetBound.Simplex.dilate" :: keys
-      keys := "OAI.NumberTheory.Transcendence.Schanuel.JetBound.Simplex.split" :: keys
-      keys := "OAI.NumberTheory.Transcendence.Schanuel.Pairing.Width.blocks_le" :: keys
-      keys := "OAI.NumberTheory.Transcendence.Schanuel.Pairing.Width.gain" :: keys
-      keys := "OAI.NumberTheory.Transcendence.Schanuel.PathTransport.cheap_height_sq" :: keys
-      keys := "OAI.NumberTheory.Transcendence.Schanuel.ScalarTest.edge_bandTest" :: keys
-      keys := "OAI.NumberTheory.Transcendence.Schanuel.ScalarTest.edge_length" :: keys
-      keys := "OAI.NumberTheory.Transcendence.Schanuel.ScalarTest.seed_edge" :: keys
-      keys := "OAI.NumberTheory.Transcendence.Schanuel.Specialization.choose_width" :: keys
-      keys := "Schanuel.FiniteBounds.endpoint" :: keys
-      keys := "Schanuel.FiniteBounds.exceeds" :: keys
-      keys := "Schanuel.FiniteBounds.reserves" :: keys
-      keys := "Schanuel.LaurentDerivation.coeff_euler" :: keys
-      keys := "Schanuel.LaurentDerivation.derivative_leibniz" :: keys
-      keys := "Schanuel.LaurentDerivation.support_euler" :: keys
-      keys := "OAI.NumberTheory.Transcendence.Schanuel.Calibration.Draw.SelectedPlaces.matched" :: keys
-      keys := "OAI.NumberTheory.Transcendence.Schanuel.Calibration.Draw.Test.add" :: keys
-      keys := "OAI.NumberTheory.Transcendence.Schanuel.Calibration.Draw.SelectedPlaces.focus" :: keys
-      keys := "OAI.NumberTheory.Transcendence.Schanuel.Calibration.CalibrationExists.of_estimates" :: keys
-      keys := "OAI.NumberTheory.Transcendence.Schanuel.Calibration.Draw.Test.feasible" :: keys
-      keys := "OAI.NumberTheory.Transcendence.Schanuel.Calibration.Plan.Budget.weak" :: keys
-      keys := "OAI.NumberTheory.Transcendence.Schanuel.Calibration.Plan.mass_h" :: keys
-      keys := "OAI.NumberTheory.Transcendence.Schanuel.Flags.Generation.of_estimates" :: keys
-      keys := "OAI.NumberTheory.Transcendence.Schanuel.Flags.assemble" :: keys
-      keys := "OAI.NumberTheory.Transcendence.Schanuel.Flags.levels" :: keys
-      keys := "OAI.NumberTheory.Transcendence.Schanuel.JetBound.Certificate.length_lt" :: keys
-      keys := "OAI.NumberTheory.Transcendence.Schanuel.JetBound.Focus.center_linear" :: keys
-      keys := "OAI.NumberTheory.Transcendence.Schanuel.JetBound.Focus.center_near" :: keys
-      keys := "OAI.NumberTheory.Transcendence.Schanuel.JetBound.Focus.pull_graded" :: keys
-      keys := "OAI.NumberTheory.Transcendence.Schanuel.JetBound.Simplex.width_step" :: keys
-      keys := "OAI.NumberTheory.Transcendence.Schanuel.JetBound.Simplex.sum_width" :: keys
-      keys := "OAI.NumberTheory.Transcendence.Schanuel.JetBound.Simplex.interval" :: keys
-      keys := "OAI.NumberTheory.Transcendence.Schanuel.JetBound.Simplex.enough" :: keys
-      keys := "OAI.NumberTheory.Transcendence.Schanuel.JetBound.Simplex.full_count" :: keys
-      keys := "OAI.NumberTheory.Transcendence.Schanuel.JetBound.Simplex.product_le" :: keys
-      keys := "OAI.NumberTheory.Transcendence.Schanuel.JetBound.separate" :: keys
-      keys := "OAI.NumberTheory.Transcendence.Schanuel.JetBound.slice_count" :: keys
-      keys := "OAI.NumberTheory.Transcendence.Schanuel.JetBound.columns" :: keys
-      keys := "Schanuel.FiniteBounds.certificate" :: keys
-      keys := "Schanuel.FiniteBounds.choose_slope" :: keys
-      keys := "OAI.NumberTheory.Transcendence.Schanuel.JetBound.Simplex.aggregate" :: keys
-      keys := "OAI.NumberTheory.Transcendence.Schanuel.JetBound.adapt" :: keys
-      keys := "OAI.NumberTheory.Transcendence.Schanuel.JetBound.certificateOfExcess" :: keys
-      keys := "OAI.NumberTheory.Transcendence.Schanuel.JetBound.count" :: keys
-      keys := "OAI.NumberTheory.Transcendence.Schanuel.JetBound.degree_mass" :: keys
-      keys := "OAI.NumberTheory.Transcendence.Schanuel.JetBound.frame_back" :: keys
-      keys := "OAI.NumberTheory.Transcendence.Schanuel.JetBound.frame_forward" :: keys
-      keys := "OAI.NumberTheory.Transcendence.Schanuel.JetBound.jet_lower" :: keys
-      keys := "OAI.NumberTheory.Transcendence.Schanuel.JetBound.jet_width" :: keys
-      keys := "OAI.NumberTheory.Transcendence.Schanuel.JetBound.layer_cake" :: keys
-      keys := "OAI.NumberTheory.Transcendence.Schanuel.JetBound.missed_ge" :: keys
-      keys := "OAI.NumberTheory.Transcendence.Schanuel.JetBound.near_affine" :: keys
-      keys := "OAI.NumberTheory.Transcendence.Schanuel.JetBound.over_budget" :: keys
-      keys := "OAI.NumberTheory.Transcendence.Schanuel.JetBound.pay_rate" :: keys
-      keys := "OAI.NumberTheory.Transcendence.Schanuel.JetBound.price_graded" :: keys
-      keys := "OAI.NumberTheory.Transcendence.Schanuel.JetBound.real_mass" :: keys
-      keys := "OAI.NumberTheory.Transcendence.Schanuel.JetBound.shiftCount" :: keys
-      keys := "OAI.NumberTheory.Transcendence.Schanuel.JetBound.simultaneous" :: keys
-      keys := "OAI.NumberTheory.Transcendence.Schanuel.JetBound.step_codim" :: keys
-      keys := "OAI.NumberTheory.Transcendence.Schanuel.JetBound.total_ge" :: keys
-      keys := "OAI.NumberTheory.Transcendence.Schanuel.MomentPacking.PackingBound.of_estimates" :: keys
-      keys := "OAI.NumberTheory.Transcendence.Schanuel.MomentPacking.section_iAct" :: keys
-      keys := "OAI.NumberTheory.Transcendence.Schanuel.MomentPacking.length_of_section" :: keys
-      keys := "OAI.NumberTheory.Transcendence.Schanuel.MomentPacking.sample_inverse" :: keys
-      keys := "OAI.NumberTheory.Transcendence.Schanuel.Osculation.FiniteTests.exists_diagram" :: keys
-      keys := "OAI.NumberTheory.Transcendence.Schanuel.Specialization.AtRate.holds" :: keys
-      keys := "OAI.NumberTheory.Transcendence.Schanuel.Specialization.FixedBudget.uniform" :: keys
-      keys := "OAI.NumberTheory.Transcendence.Schanuel.Specialization.exclude_of_budget" :: keys
-      keys := "OAI.NumberTheory.Transcendence.Schanuel.Specialization.fixed_budget" :: keys
-      keys := "OAI.NumberTheory.Transcendence.Schanuel.Specialization.from_schedule" :: keys
-      keys := "OAI.NumberTheory.Transcendence.Schanuel.Specialization.measurement_at_rate" :: keys
-      keys := "OAI.NumberTheory.Transcendence.Schanuel.Specialization.plane_budget" :: keys
-      keys := "Schanuel.Affine.arithmetic_budget" :: keys
-      keys := "Schanuel.Affine.fixed_budget" :: keys
+    -- Always check the full main list, independent of the entry module name.
+    -- The other roots select their own lists below.
+    let mut keys := [
+      "Schanuel.Affine.fixed_budget",
+      "Schanuel.Affine.arithmetic_budget",
+      "OAI.NumberTheory.Transcendence.Schanuel.Specialization.plane_budget",
+      "OAI.NumberTheory.Transcendence.Schanuel.Specialization.measurement_at_rate",
+      "OAI.NumberTheory.Transcendence.Schanuel.Specialization.from_schedule",
+      "OAI.NumberTheory.Transcendence.Schanuel.Specialization.fixed_budget",
+      "OAI.NumberTheory.Transcendence.Schanuel.Specialization.exclude_of_budget",
+      "OAI.NumberTheory.Transcendence.Schanuel.Specialization.FixedBudget.uniform",
+      "OAI.NumberTheory.Transcendence.Schanuel.Specialization.AtRate.holds",
+      "OAI.NumberTheory.Transcendence.Schanuel.Osculation.FiniteTests.exists_diagram",
+      "OAI.NumberTheory.Transcendence.Schanuel.MomentPacking.sample_inverse",
+      "OAI.NumberTheory.Transcendence.Schanuel.MomentPacking.length_of_section",
+      "OAI.NumberTheory.Transcendence.Schanuel.MomentPacking.section_iAct",
+      "OAI.NumberTheory.Transcendence.Schanuel.MomentPacking.PackingBound.of_estimates",
+      "OAI.NumberTheory.Transcendence.Schanuel.JetBound.total_ge",
+      "OAI.NumberTheory.Transcendence.Schanuel.JetBound.step_codim",
+      "OAI.NumberTheory.Transcendence.Schanuel.JetBound.simultaneous",
+      "OAI.NumberTheory.Transcendence.Schanuel.JetBound.shiftCount",
+      "OAI.NumberTheory.Transcendence.Schanuel.JetBound.real_mass",
+      "OAI.NumberTheory.Transcendence.Schanuel.JetBound.price_graded",
+      "OAI.NumberTheory.Transcendence.Schanuel.JetBound.pay_rate",
+      "OAI.NumberTheory.Transcendence.Schanuel.JetBound.over_budget",
+      "OAI.NumberTheory.Transcendence.Schanuel.JetBound.near_affine",
+      "OAI.NumberTheory.Transcendence.Schanuel.JetBound.missed_ge",
+      "OAI.NumberTheory.Transcendence.Schanuel.JetBound.layer_cake",
+      "OAI.NumberTheory.Transcendence.Schanuel.JetBound.jet_width",
+      "OAI.NumberTheory.Transcendence.Schanuel.JetBound.jet_lower",
+      "OAI.NumberTheory.Transcendence.Schanuel.JetBound.frame_forward",
+      "OAI.NumberTheory.Transcendence.Schanuel.JetBound.frame_back",
+      "OAI.NumberTheory.Transcendence.Schanuel.JetBound.degree_mass",
+      "OAI.NumberTheory.Transcendence.Schanuel.JetBound.count",
+      "OAI.NumberTheory.Transcendence.Schanuel.JetBound.certificateOfExcess",
+      "OAI.NumberTheory.Transcendence.Schanuel.JetBound.adapt",
+      "OAI.NumberTheory.Transcendence.Schanuel.JetBound.Simplex.aggregate",
+      "Schanuel.FiniteBounds.choose_slope",
+      "Schanuel.FiniteBounds.certificate",
+      "OAI.NumberTheory.Transcendence.Schanuel.JetBound.columns",
+      "OAI.NumberTheory.Transcendence.Schanuel.JetBound.slice_count",
+      "OAI.NumberTheory.Transcendence.Schanuel.JetBound.separate",
+      "OAI.NumberTheory.Transcendence.Schanuel.JetBound.Simplex.product_le",
+      "OAI.NumberTheory.Transcendence.Schanuel.JetBound.Simplex.full_count",
+      "OAI.NumberTheory.Transcendence.Schanuel.JetBound.Simplex.enough",
+      "OAI.NumberTheory.Transcendence.Schanuel.JetBound.Simplex.interval",
+      "OAI.NumberTheory.Transcendence.Schanuel.JetBound.Simplex.sum_width",
+      "OAI.NumberTheory.Transcendence.Schanuel.JetBound.Simplex.width_step",
+      "OAI.NumberTheory.Transcendence.Schanuel.JetBound.Focus.pull_graded",
+      "OAI.NumberTheory.Transcendence.Schanuel.JetBound.Focus.center_near",
+      "OAI.NumberTheory.Transcendence.Schanuel.JetBound.Focus.center_linear",
+      "OAI.NumberTheory.Transcendence.Schanuel.JetBound.Certificate.length_lt",
+      "OAI.NumberTheory.Transcendence.Schanuel.Flags.levels",
+      "OAI.NumberTheory.Transcendence.Schanuel.Flags.assemble",
+      "OAI.NumberTheory.Transcendence.Schanuel.Flags.Generation.of_estimates",
+      "OAI.NumberTheory.Transcendence.Schanuel.Calibration.Plan.mass_h",
+      "OAI.NumberTheory.Transcendence.Schanuel.Calibration.Plan.Budget.weak",
+      "OAI.NumberTheory.Transcendence.Schanuel.Calibration.Draw.Test.feasible",
+      "OAI.NumberTheory.Transcendence.Schanuel.Calibration.CalibrationExists.of_estimates",
+      "OAI.NumberTheory.Transcendence.Schanuel.Calibration.Draw.SelectedPlaces.focus",
+      "OAI.NumberTheory.Transcendence.Schanuel.Calibration.Draw.Test.add",
+      "OAI.NumberTheory.Transcendence.Schanuel.Calibration.Draw.SelectedPlaces.matched",
+      "Schanuel.LaurentDerivation.support_euler",
+      "Schanuel.LaurentDerivation.derivative_leibniz",
+      "Schanuel.LaurentDerivation.coeff_euler",
+      "Schanuel.FiniteBounds.reserves",
+      "Schanuel.FiniteBounds.exceeds",
+      "Schanuel.FiniteBounds.endpoint",
+      "OAI.NumberTheory.Transcendence.Schanuel.Specialization.choose_width",
+      "OAI.NumberTheory.Transcendence.Schanuel.ScalarTest.seed_edge",
+      "OAI.NumberTheory.Transcendence.Schanuel.ScalarTest.edge_length",
+      "OAI.NumberTheory.Transcendence.Schanuel.ScalarTest.edge_bandTest",
+      "OAI.NumberTheory.Transcendence.Schanuel.PathTransport.cheap_height_sq",
+      "OAI.NumberTheory.Transcendence.Schanuel.Pairing.Width.gain",
+      "OAI.NumberTheory.Transcendence.Schanuel.Pairing.Width.blocks_le",
+      "OAI.NumberTheory.Transcendence.Schanuel.JetBound.Simplex.split",
+      "OAI.NumberTheory.Transcendence.Schanuel.JetBound.Simplex.dilate",
+      "OAI.NumberTheory.Transcendence.Schanuel.GridData.reserve",
+      "OAI.NumberTheory.Transcendence.Schanuel.Calibration.Plan.threshold_sq",
+      "OAI.NumberTheory.Transcendence.Schanuel.Calibration.Plan.threshold_grows",
+      "OAI.NumberTheory.Transcendence.Schanuel.Calibration.Plan.threshold_eq",
+      "OAI.NumberTheory.Transcendence.Schanuel.Calibration.Plan.padding_pos",
+      "Schanuel.LocalReduction.counterexample",
+      "Schanuel.LocalReduction.plane",
+      "Schanuel.ConstantPlane.integral",
+      "Schanuel.ConstantPlane.orders",
+      "Schanuel.AmbientResidues.projected",
+      "Schanuel.FunctionFieldResidue.projected_residues",
+      "Schanuel.Logarithms.log_independence",
+      "OAI.NumberTheory.Transcendence.Exponential.LogAI.assembled",
+      "Schanuel.Estimates.arithmetic",
+      "Schanuel.Measurement.of_budget"]
     if seen.contains "Schanuel.FiniteBounds.nine_groups".toName then throw <| IO.userError "auxiliary example on main path"
     if seen.contains "OAI.NumberTheory.Transcendence.Schanuel.JetBound.Simplex.grouped".toName then throw <| IO.userError "auxiliary example on main path"
     if seen.contains "OAI.NumberTheory.Transcendence.Schanuel.JetBound.column_count".toName then throw <| IO.userError "auxiliary example on main path"

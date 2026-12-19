@@ -1,6 +1,6 @@
 module
 
-public import Orders
+public import Affine.Orders
 
 @[expose] public section
 

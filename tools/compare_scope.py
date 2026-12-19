@@ -20,6 +20,7 @@ def reachable(root,locate):
         data=locate(name).read_bytes()
         seen[name]=data
         for dep in IMPORTS.findall(data.decode('utf-8')):
+            if dep.startswith('Affine.'): dep=dep[7:]
             if dep.startswith('OAI.') or ('.' not in dep and dep not in ('Lean','Init','Mathlib')):
                 work.append(dep)
     return seen
@@ -37,7 +38,7 @@ def main():
     args=p.parse_args()
     def lean(n):return n.replace('.','/')+'.lean'
     def local(n):
-        root='upstream' if n.startswith('OAI.') or n=='ArithmeticAssembly' else 'Affine'
+        root='' if n.startswith('OAI.') or n=='ArithmeticAssembly' else 'Affine'
         return args.project/root/lean(n)
     here=reachable('Finish',local)
     print('Counts are (files, physical lines). Mathlib and checking tools are excluded.')

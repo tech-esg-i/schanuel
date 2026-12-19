@@ -7,6 +7,10 @@ project declarations, including their types and proof terms. A name used by
 both roots counts once in the shared column. This is a size diagnostic only. -/
 open Lean
 
+-- Preserve the short module labels used in the evidence tables.
+private def reportName (n : Name) : String :=
+  if n.toString.startsWith "Affine." then (n.toString.drop 7).toString else n.toString
+
 private def reachableProject (decls : Std.HashMap Name ConstantInfo) (root : Name) :
     IO (Std.HashSet Name) := do
   let mut seen : Std.HashSet Name := {}
@@ -29,14 +33,14 @@ def main (args : List String) : IO Unit := do
   initSearchPath (← findSysroot)
   let mut decls : Std.HashMap Name ConstantInfo := {}
   let mut owners : Std.HashMap Name Name := {}
-  let mut mods := if compareAux then [`Terminal, `AuxEnd] else if compareFlat then [`Terminal, `FlatEnd] else [`SingleTest, `Terminal]
+  let mut mods := if compareAux then [`Affine.Terminal, `Affine.AuxEnd] else if compareFlat then [`Affine.Terminal, `Affine.FlatEnd] else [`Affine.SingleTest, `Affine.Terminal]
   let mut loaded : Std.HashSet Name := {}
   while !mods.isEmpty do
     let cur := mods.head!
     mods := mods.tail!
     if loaded.contains cur then continue
     loaded := loaded.insert cur
-    IO.println s!"Module {cur}"
+    IO.println s!"Module {reportName cur}"
     let mFile ← findOLean cur
     let mut fnames := #[mFile]
     let sFile := OLeanLevel.server.adjustFileName mFile
@@ -48,7 +52,7 @@ def main (args : List String) : IO Unit := do
     let parts ← readModuleDataParts fnames
     let some (mod, _) := parts.back? | throw <| IO.userError "empty module"
     for imp in mod.imports do
-      if (`OAI).isPrefixOf imp.module ||
+      if (`OAI).isPrefixOf imp.module || (`Affine).isPrefixOf imp.module ||
           !(imp.module.toString.contains ".") && imp.module != `Init && imp.module != `Mathlib && imp.module != `Lean then
         mods := imp.module :: mods
     for name in mod.constNames, ci in mod.constants do
@@ -77,5 +81,5 @@ def main (args : List String) : IO Unit := do
     counts := counts.insert m (left, shared, right + 1)
   for m in loaded do
     let (left, shared, right) := counts.getD m (0, 0, 0)
-    IO.println s!"Counts {m} {left} {shared} {right}"
+    IO.println s!"Counts {reportName m} {left} {shared} {right}"
   IO.println s!"Totals {leftSet.size} {rightSet.size}"

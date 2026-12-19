@@ -1,6 +1,6 @@
 module
-public import OnBase
-public import PolynomialOrder
+public import Affine.OnBase
+public import Affine.PolynomialOrder
 
 @[expose] public noncomputable section
 namespace Schanuel.Sheet

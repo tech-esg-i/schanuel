@@ -1,5 +1,5 @@
 module
-public import Proposition71
+public import Affine.Proposition71
 public import Mathlib.Topology.Order.IntermediateValue
 public import Mathlib.Topology.Instances.Matrix
 

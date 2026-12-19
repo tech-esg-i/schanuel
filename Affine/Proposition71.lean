@@ -1,5 +1,5 @@
 module
-public import MinorControl
+public import Affine.MinorControl
 
 /-! Passage from common arithmetic realizations to arbitrary points.
 The existence of those realizations on the original analytic sheets is

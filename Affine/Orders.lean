@@ -1,7 +1,7 @@
 module
 
-public import Plane
-public import Seed
+public import Affine.Plane
+public import Affine.Seed
 public import OAI.NumberTheory.Transcendence.Schanuel.Counterexample
 
 @[expose] public section

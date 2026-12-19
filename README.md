@@ -12,6 +12,16 @@ $$
 
 The differential form of the result asserts the linear independence over $\mathbb C$ of the forms $d z_i - e^{-z_i}d(e^{z_i})$ in $\Omega_{\mathbb C/\mathbb Q}$. Here $d$ is the universal derivation.
 
+## MathDB submission
+
+[Submission.lean](Submission.lean) imports MathDB’s statement and [Affine.AuxEnd](Affine/AuxEnd.lean). Its theorem `Submission.solution : Problem.Target` applies `Schanuel.AuxEnd.statement` to the tuple and its linear independence proof. This route uses 1,903 project library modules. The larger verification below also checks the alternative routes and comparisons.
+
+This branch adapts [the archived release](https://github.com/tech-esg-i/schanuel/tree/v1.0.0). It uses repository-relative imports, pins Mathlib as the sole direct dependency and retains OpenAI’s [attribution and license](upstream/ORIGIN.md). The Lean and Mathlib versions match the release. See the [paper](https://doi.org/10.5281/zenodo.25392367) and [archived software](https://doi.org/10.5281/zenodo.25389567) for the published artifacts.
+
+Run `python3 -B tools/mathdb_check.py` for a quick source and import check. Run `bash verify.sh` for the Lean checks. The service supplies `FtpEvalBench.NSchanuel_schanuel_conjecture` during official verification. The repository contains no Lean module defining that name or the official problem. For offline testing, the verifier reads the [frozen source](https://github.com/mathdb-lean/problems/blob/924bd70ab97fcf6f1eda41dac7ee1be7e0bc8bda/problems/formal-conjectures/316100/NSchanuel_schanuel_conjecture.lean) from a hash-checked text fixture. In a temporary directory it replaces only the utility import with the project’s statement import. It compiles the unchanged entry point, checks target equality by reflexivity, audits the solution’s axioms and replays the solution and the adapted monomial definition.
+
+Only MathDB can report an official verification result. An ordinary Lake build targets the auxiliary library route. MathDB supplies its own statement and ignores the local build scripts.
+
 ## Run the full verification
 
 Use Linux on x86-64 with Bash, Docker, Python 3 and GNU coreutils. Run this command from the repository root.

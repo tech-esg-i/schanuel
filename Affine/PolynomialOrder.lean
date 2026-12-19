@@ -1,5 +1,5 @@
 module
-public import AnalyticJets
+public import Affine.AnalyticJets
 
 @[expose] public noncomputable section
 namespace Schanuel.Base

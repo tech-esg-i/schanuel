@@ -1,6 +1,6 @@
 module
-public import FiniteContact
-public import OrbitPlane
+public import Affine.FiniteContact
+public import Affine.OrbitPlane
 
 @[expose] public noncomputable section
 namespace Schanuel.Sheet

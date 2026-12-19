@@ -1,6 +1,6 @@
 module
 
-public import Ambient
+public import Affine.Ambient
 
 @[expose] public section
 

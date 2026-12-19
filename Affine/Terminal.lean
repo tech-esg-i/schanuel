@@ -1,10 +1,10 @@
 /- The comparison of length with a moment evaluation is adapted from
 OpenAI's Specialization.Contradiction. See upstream/ORIGIN.md. -/
 module
-public import DirectLocal
-public import TerminalPrice
+public import Affine.DirectLocal
+public import Affine.TerminalPrice
 public import ArithmeticAssembly
-public import Estimates
+public import Affine.Estimates
 public import OAI.NumberTheory.Transcendence.Schanuel.Specialization.Contradiction
 public import OAI.NumberTheory.Transcendence.Schanuel.Holonomy.Rigidity
 public import OAI.NumberTheory.Transcendence.Schanuel.Flags.Generation

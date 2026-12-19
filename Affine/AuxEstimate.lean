@@ -1,5 +1,5 @@
 module
-public import FlatMargin
+public import Affine.FlatMargin
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Positivity

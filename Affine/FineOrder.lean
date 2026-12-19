@@ -1,5 +1,5 @@
 module
-public import AnalyticPlane
+public import Affine.AnalyticPlane
 
 @[expose] public noncomputable section
 namespace Schanuel.Sheet

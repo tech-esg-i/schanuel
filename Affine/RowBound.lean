@@ -1,5 +1,5 @@
 module
-public import GradedCut
+public import Affine.GradedCut
 /-! Keep just the zeroth active moment, retaining the full log frame. This
 gives a lower comparison that still works after cutting the plane down. -/
 @[expose] public noncomputable section

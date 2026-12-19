@@ -1,5 +1,5 @@
 module
-public import PacketTests
+public import Affine.PacketTests
 
 /-! The same bound on the original sequence of packets. Any unbounded
 set of failures would itself give packet data after reindexing. The

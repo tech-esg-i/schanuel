@@ -1,7 +1,7 @@
 /- Modified from OpenAI, openai/math. A selected diagram with a simultaneous readout. See upstream/ORIGIN.md. -/
 module
 
-public import TerminalCount
+public import Affine.TerminalCount
 public import OAI.NumberTheory.Transcendence.Schanuel.Specialization.Boundary
 public import OAI.NumberTheory.Transcendence.Schanuel.Specialization.Measurements
 public import OAI.NumberTheory.Transcendence.Schanuel.GridData.Basic

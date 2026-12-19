@@ -1,5 +1,5 @@
 module
-public import ConnectedRanks
+public import Affine.ConnectedRanks
 public import OAI.NumberTheory.Transcendence.Schanuel.Approximation.Construction
 /-! Fixed coefficient expressions in the original coordinates. The
 choice is made once, before taking any sequence or refinement. -/

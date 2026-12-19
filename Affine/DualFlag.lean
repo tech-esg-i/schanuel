@@ -1,5 +1,5 @@
 module
-public import QuotientFlag
+public import Affine.QuotientFlag
 public import Mathlib.LinearAlgebra.Dual.Lemmas
 /-! Polynomial functionals on moment columns. Restrict a vanishing
 functional to the plane and retain just those restrictions of degree ≤ d.

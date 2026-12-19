@@ -1,7 +1,7 @@
 /- Modified from OpenAI, openai/math. See upstream/ORIGIN.md. -/
 module
 
-public import FiniteBounds
+public import Affine.FiniteBounds
 public import OAI.NumberTheory.Transcendence.Schanuel.JetBound.Center
 public import OAI.NumberTheory.Transcendence.Schanuel.JetBound.TwoStep
 import OAI.NumberTheory.Transcendence.Schanuel.Flags.Pivot

@@ -1,7 +1,7 @@
 module
-public import SharpCount
+public import Affine.SharpCount
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-public import AtPoints
+public import Affine.AtPoints
 
 /-! # One higher-degree test detects every low-order equation
 

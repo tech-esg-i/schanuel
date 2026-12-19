@@ -2,7 +2,7 @@
 # Build the compiler image and check the complete source manifest.
 set -euo pipefail
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
-image=${SCHANUEL_IMAGE:-schanuel-lean:local}
+image=${SCHANUEL_IMAGE:-schanuel-lean:mathdb}
 read -r -a docker_cmd <<< "${SCHANUEL_DOCKER:-sudo docker}"
 mkdir -p results
 log="results/build-$(date -u +%Y%m%dT%H%M%SZ)-$$.log"

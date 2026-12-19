@@ -1,5 +1,5 @@
 module
-public import RowBound
+public import Affine.RowBound
 public import OAI.NumberTheory.Transcendence.Schanuel.JetBound.Length
 public import OAI.NumberTheory.Transcendence.Schanuel.MomentPacking.Packing
 public import OAI.NumberTheory.Transcendence.Schanuel.Growth.Adjunction

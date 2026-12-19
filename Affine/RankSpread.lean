@@ -1,5 +1,5 @@
 module
-public import DualFlag
+public import Affine.DualFlag
 
 /-! Exact specialization of the rank of a projected kernel. A single
 pair of finite matrices witnesses a lower bound. All their equations

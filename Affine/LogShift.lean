@@ -1,5 +1,5 @@
 module
-public import ReadJet
+public import Affine.ReadJet
 
 @[expose] public noncomputable section
 namespace Schanuel.Base

@@ -1,5 +1,5 @@
 module
-public import FineOrder
+public import Affine.FineOrder
 
 @[expose] public noncomputable section
 namespace Schanuel.Sheet

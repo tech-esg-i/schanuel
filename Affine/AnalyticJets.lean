@@ -1,5 +1,5 @@
 module
-public import LogShift
+public import Affine.LogShift
 
 @[expose] public noncomputable section
 namespace Schanuel.Base

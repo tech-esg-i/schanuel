@@ -1,5 +1,5 @@
 module
-public import KernelTransport
+public import Affine.KernelTransport
 
 @[expose] public noncomputable section
 namespace Schanuel.Base

@@ -1,5 +1,5 @@
 module
-public import AtPoints
+public import Affine.AtPoints
 public import OAI.NumberTheory.Transcendence.Shared.Rank
 /-! Only two directions of rank control are needed. Moving from a chosen
 point to a new point may lower the full rank or raise the high-degree

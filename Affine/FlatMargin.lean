@@ -6,7 +6,7 @@ The count, the profile comparison and the construction of the certificate
 use the single terminal kernel and the full simplex estimate.
 -/
 module
-public import TerminalPrice
+public import Affine.TerminalPrice
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Positivity

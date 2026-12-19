@@ -1,6 +1,6 @@
 module
-public import JetIdeal
-public import LiteralFlag
+public import Affine.JetIdeal
+public import Affine.LiteralFlag
 import Mathlib.Tactic.Abel
 
 /-! # Restricting an ambient germ and projecting a jet flag

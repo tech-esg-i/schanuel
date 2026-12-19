@@ -1,5 +1,5 @@
 module
-public import JetWords
+public import Affine.JetWords
 
 @[expose] public noncomputable section
 namespace Schanuel.Base

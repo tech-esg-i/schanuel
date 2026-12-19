@@ -1,5 +1,5 @@
 module
-public import SheetMinors
+public import Affine.SheetMinors
 
 /-! Every point of the analytic sheets in a single constructed family.
 The index map, scales, charts and pivots are chosen before the degrees.

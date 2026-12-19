@@ -1,5 +1,5 @@
 module
-public import PlaneRestriction
+public import Affine.PlaneRestriction
 public import Mathlib.LinearAlgebra.Quotient.Basic
 
 /-! The quotient flag is defined inside the ambient quotient by the

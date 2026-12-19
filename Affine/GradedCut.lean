@@ -1,5 +1,5 @@
 module
-public import QuotientFlag
+public import Affine.QuotientFlag
 /-! Two different sections of the same integral projection. The log frame
 section respects the dormant filtration as well as weights. -/
 @[expose] public noncomputable section

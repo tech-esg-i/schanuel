@@ -1,13 +1,13 @@
 module
 
-public import Targets
+public import Affine.Targets
 public import ArithmeticAssembly
-public import SingleTest
-public import Terminal
-public import FlatEnd
-public import AuxEnd
-public import AnalyticComparison
-public import SharpFamily
+public import Affine.SingleTest
+public import Affine.Terminal
+public import Affine.FlatEnd
+public import Affine.AuxEnd
+public import Affine.AnalyticComparison
+public import Affine.SharpFamily
 
 public section
 namespace Schanuel.Affine

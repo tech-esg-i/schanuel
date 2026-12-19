@@ -1,6 +1,6 @@
 module
 
-public import Logarithms
+public import Affine.Logarithms
 public import OAI.NumberTheory.Transcendence.Schanuel.Approximation.Construction
 public import OAI.NumberTheory.Transcendence.Schanuel.Places.Mass
 public import OAI.NumberTheory.Transcendence.Schanuel.PolynomialGap.Index

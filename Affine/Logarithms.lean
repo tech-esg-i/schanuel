@@ -1,6 +1,6 @@
 module
 
-public import Agreement
+public import Affine.Agreement
 public import OAI.NumberTheory.Transcendence.Proofs.ExponentialAndLogarithmIndependence
 
 @[expose] public section

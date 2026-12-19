@@ -1,6 +1,6 @@
 module
-public import OrbitPlane
-public import PlaneRestriction
+public import Affine.OrbitPlane
+public import Affine.PlaneRestriction
 
 /-! The unscaled orbit matrix cuts out precisely the displacement equations
 from torsion monomials. We work on the given sheet and keep its marking.

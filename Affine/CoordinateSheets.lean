@@ -1,5 +1,5 @@
 module
-public import PacketMean
+public import Affine.PacketMean
 /-! Replace the comparison of all test entries with agreement on the
 original coordinates. A fixed expression over the rationals with safe
 denominators at the base point stays continuous on sufficiently late

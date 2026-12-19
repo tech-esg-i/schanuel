@@ -8,6 +8,7 @@ A full pass requires a successful exit and `OVERALL RESULT: PASS (full)`. The ve
 
 | Evidence | How to read it |
 | --- | --- |
+| `mathdb/` | The frozen statement, local comparison, entry point, axiom report and two additional kernel replays. A full pass requires `mathdb_local_check = true`. The remote result remains `NOT_RUN` in this local archive. |
 | `summary.json` | Check `target = full`, `module_run_status = PASS`, `final_theorem_proved = true`, `differential_statement_proved = true`, `additional_checks = PASS`, and both project and dependency trace success flags. A fresh check requires `modules_from_cache = 0`. |
 | `module_status.csv`, `modules.json` | Every one of the 1,964 modules must pass. The JSON records commands, object hashes and any cache reuse. |
 | `axiom_audit.csv`, `audits.json` | Each of the 967 requested Lean reports must use only `propext`, `Classical.choice` and `Quot.sound`. Missing reports and unapproved axioms fail the check. |

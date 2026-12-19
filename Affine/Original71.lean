@@ -1,6 +1,6 @@
 module
-public import ExactTransfer
-public import PreserveTuple
+public import Affine.ExactTransfer
+public import Affine.PreserveTuple
 
 /-! Proposition 7.1 for any prescribed polynomial-gap family. The proof
 uses its given moving coordinate, with all degrees chosen after the

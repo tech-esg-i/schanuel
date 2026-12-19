@@ -2,7 +2,7 @@
 # Verify the tree in a network-isolated container, then check its evidence on the host.
 set -euo pipefail
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
-image=${SCHANUEL_IMAGE:-schanuel-lean:local}
+image=${SCHANUEL_IMAGE:-schanuel-lean:mathdb}
 read -r -a docker_cmd <<< "${SCHANUEL_DOCKER:-sudo docker}"
 out=${1:-results}
 mkdir -p "$out"

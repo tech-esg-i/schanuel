@@ -3,7 +3,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Mul
 public import Mathlib.Analysis.Calculus.Deriv.Add
 public import Mathlib.Analysis.Calculus.Deriv.Pow
 public import Mathlib.Order.Filter.Germ.Basic
-public import GermLift
+public import Affine.GermLift
 public import Mathlib.Algebra.Module.LinearMap.Rat
 
 @[expose] public noncomputable section

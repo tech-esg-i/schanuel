@@ -1,6 +1,6 @@
 module
-public import ConnectedRanks
-public import LiteralFlag
+public import Affine.ConnectedRanks
+public import Affine.LiteralFlag
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 

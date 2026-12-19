@@ -1,6 +1,6 @@
 module
 
-public import Transfer
+public import Affine.Transfer
 public import OAI.NumberTheory.Transcendence.Exponential.Headline
 
 @[expose] public section

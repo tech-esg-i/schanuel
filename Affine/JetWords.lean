@@ -1,5 +1,5 @@
 module
-public import TranslateJet
+public import Affine.TranslateJet
 public import OAI.NumberTheory.Transcendence.Schanuel.JetBound.TwoStep
 
 @[expose] public noncomputable section

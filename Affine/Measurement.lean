@@ -1,6 +1,6 @@
 module
 
-public import Estimates
+public import Affine.Estimates
 public import OAI.NumberTheory.Transcendence.Schanuel.Specialization.Contradiction
 public import OAI.NumberTheory.Transcendence.Schanuel.Holonomy.Rigidity
 public import OAI.NumberTheory.Transcendence.Schanuel.Flags.Generation

@@ -1,5 +1,5 @@
 module
-public import FineSheets
+public import Affine.FineSheets
 
 @[expose] public noncomputable section
 namespace Schanuel.Sheet

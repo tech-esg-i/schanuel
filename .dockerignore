@@ -10,6 +10,12 @@
 !README.md
 !SHA256SUMS
 !lean-toolchain
+!OAI/
+!OAI/**
+!Submission.lean
+!ArithmeticAssembly.lean
+!lake-manifest.json
+!lakefile.toml
 !Affine/
 !Affine/**
 !tools/

@@ -1,5 +1,5 @@
 module
-public import LogPlane
+public import Affine.LogPlane
 
 /-! Any unbounded set of exceptions on the prescribed sheets produces
 a sequence of exceptions with the same pivots, with the original plane

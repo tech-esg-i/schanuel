@@ -1,5 +1,5 @@
 module
-public import CoordinateSheets
+public import Affine.CoordinateSheets
 
 /-! A fixed polynomial with coefficients in the ring of polynomially
 bounded integer sequences specializes to admissible integral polynomials

@@ -1,5 +1,5 @@
 module
-public import FiniteBounds
+public import Affine.FiniteBounds
 import Mathlib.Data.Nat.Choose.Bounds
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring

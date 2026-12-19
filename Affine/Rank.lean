@@ -1,6 +1,6 @@
 module
 
-public import Trace
+public import Affine.Trace
 
 @[expose] public section
 

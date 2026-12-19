@@ -5,7 +5,7 @@ public import OAI.NumberTheory.Transcendence.Schanuel.Places.Packet
 public import OAI.NumberTheory.Transcendence.Schanuel.ArithmeticPlane.Approximation
 public import OAI.NumberTheory.Transcendence.Schanuel.Approximation.Packets
 import OAI.NumberTheory.Transcendence.Schanuel.Approximation.Coherence
-import Transfer
+import Affine.Transfer
 import OAI.NumberTheory.Transcendence.Shared.FieldDerivation
 
 /-! # Construction of arithmetic approximation data

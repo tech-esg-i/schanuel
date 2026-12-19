@@ -1,5 +1,5 @@
 module
-public import SheetRing
+public import Affine.SheetRing
 /-! Apply the scalar gap to the determinants. The integral moment matrix
 is evaluated over the same coefficient ring as the fixed jet tests. -/
 @[expose] public noncomputable section

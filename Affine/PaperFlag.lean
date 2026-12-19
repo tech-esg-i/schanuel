@@ -1,6 +1,6 @@
 module
-public import AnalyticComparison
-public import LiteralFlag
+public import Affine.AnalyticComparison
+public import Affine.LiteralFlag
 
 /-! The measured objects can be defined before introducing a packet.
 The denominator is the dimension of A_d / I_d. The numerator is computed

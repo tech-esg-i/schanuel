@@ -1,6 +1,6 @@
 module
-public import CutObstruction
-public import FineSheets
+public import Affine.CutObstruction
+public import Affine.FineSheets
 
 @[expose] public noncomputable section
 namespace Schanuel.Sheet

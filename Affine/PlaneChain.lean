@@ -1,5 +1,5 @@
 module
-public import DualFlag
+public import Affine.DualFlag
 
 /-! The actual affine restriction has a left inverse on moment columns.
 Hence its dual realizes the prescribed chain. The first quotient

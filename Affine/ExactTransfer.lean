@@ -1,6 +1,6 @@
 module
-public import IntrinsicMean
-public import RawTransfer
+public import Affine.IntrinsicMean
+public import Affine.RawTransfer
 
 /-! A fixed value of η₀ can enter through the companion estimate.
 The proof below does not need to know how that value was obtained. -/

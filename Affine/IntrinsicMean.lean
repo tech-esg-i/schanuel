@@ -1,6 +1,6 @@
 module
-public import UniversalPackets
-public import PaperFlag
+public import Affine.UniversalPackets
+public import Affine.PaperFlag
 
 /-! Eliminate the pivot set from the statement. Use all torsion
 monomials on the sheet, with the branch marked by the starting tuple.

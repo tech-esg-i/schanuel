@@ -1,8 +1,8 @@
 /- Adapted from the profile comparison of OpenAI's JetBound.DegreeSum.
    The single-order price uses no sum of codimensions or monomial degrees. -/
 module
-public import TerminalFrame
-public import TerminalCount
+public import Affine.TerminalFrame
+public import Affine.TerminalCount
 public import OAI.NumberTheory.Transcendence.Schanuel.JetBound.DegreeSum
 public import OAI.NumberTheory.Transcendence.Schanuel.JetBound.Length
 

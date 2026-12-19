@@ -1,6 +1,6 @@
 module
-public import RankSpread
-public import PlaneChain
+public import Affine.RankSpread
+public import Affine.PlaneChain
 public import OAI.NumberTheory.Transcendence.Schanuel.MomentPacking.Transport
 
 /-! Specialize fixed tests in the normalized jet coordinates. Evaluate

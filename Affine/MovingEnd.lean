@@ -1,5 +1,5 @@
 module
-public import Logarithms
+public import Affine.Logarithms
 
 /-! Reduction before using the arithmetic inequality. A drop in rank
 at any size gives a moving witness of at most that size. -/

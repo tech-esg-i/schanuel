@@ -1,6 +1,6 @@
 module
 
-public import LocalReduction
+public import Affine.LocalReduction
 public import OAI.NumberTheory.Transcendence.Schanuel.Statement
 
 @[expose] public section

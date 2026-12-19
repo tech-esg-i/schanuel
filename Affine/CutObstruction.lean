@@ -1,6 +1,6 @@
 module
-public import MeanOrder
-public import DualFlag
+public import Affine.MeanOrder
+public import Affine.DualFlag
 
 @[expose] public noncomputable section
 namespace Schanuel.Sheet

@@ -1,5 +1,5 @@
 module
-public import Logarithms
+public import Affine.Logarithms
 
 /-! Work in the ambient complex differential space. The zero-plane case
 of the same integer-direction lemma used in the overfield argument

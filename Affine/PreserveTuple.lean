@@ -1,5 +1,5 @@
 module
-public import LocalReduction
+public import Affine.LocalReduction
 
 /-! Lift the given minimal failure into its own generated field.
 Both coordinate maps and the specified moving index survive the lift. -/

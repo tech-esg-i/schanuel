@@ -1,7 +1,7 @@
 module
 
-public import Consequences
-public import Measurement
+public import Affine.Consequences
+public import Affine.Measurement
 
 public section
 namespace Schanuel.FromSystems

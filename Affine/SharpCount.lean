@@ -1,6 +1,6 @@
 module
 
-public import FiniteBounds
+public import Affine.FiniteBounds
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Positivity

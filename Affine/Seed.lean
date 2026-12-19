@@ -1,6 +1,6 @@
 module
 
-public import Rank
+public import Affine.Rank
 
 @[expose] public section
 

@@ -1,6 +1,6 @@
 module
-public import Original71
-public import GermRestriction
+public import Affine.Original71
+public import Affine.GermRestriction
 
 /-! The remaining analytic identification in the sharper argument is
 explicit: two pairs of test degrees at one point must be read in a

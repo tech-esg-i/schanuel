@@ -1,5 +1,5 @@
 module
-public import CutLength
+public import Affine.CutLength
 
 /-! Packet transport across a change of degree. One packet family is used
 for the whole flag. Its index set consists only of the smaller monomials. -/

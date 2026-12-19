@@ -1,6 +1,6 @@
 module
-public import Measurement
-public import CutPacking
+public import Affine.Measurement
+public import Affine.CutPacking
 
 /-! Uniform budget for the induced degree-d filtration of degree-D jets.
 The measured diagram can depend on the three indices. The rate cannot. -/

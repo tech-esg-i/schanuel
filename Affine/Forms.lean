@@ -1,6 +1,6 @@
 module
 
-public import Core
+public import Affine.Core
 public import Mathlib.RingTheory.Derivation.Lie
 
 @[expose] public section

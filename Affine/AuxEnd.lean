@@ -1,8 +1,8 @@
 /- Adapted from the packet and diagram construction of OpenAI's Schanuel
    development. See upstream/ORIGIN.md. -/
 module
-public import FlatEnd
-public import AuxEstimate
+public import Affine.FlatEnd
+public import Affine.AuxEstimate
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 

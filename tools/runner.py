@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
 """Staged verifier for Schanuel’s conjecture. Only the full target can close the theorem."""
+def module_name(n):
+    # Short local names in the evidence tables correspond to Affine.* on disk.
+    return n if n.startswith('OAI.') or n == 'ArithmeticAssembly' else 'Affine.' + n
+
 import argparse, concurrent.futures as futures, csv, hashlib, io, json, os
 from pathlib import Path
 REVIEWED={
@@ -1239,6 +1243,7 @@ SHARP={'Schanuel.Sheet.Sharp.'+n for n in (
 
 import re, shutil, subprocess, sys, tempfile, time, traceback, zipfile
 from source import lean_code
+import mathdb_check
 
 ROOT=Path(__file__).resolve().parent.parent
 PIN='0a7d702ba75db81ba09de7600adeefcd637588c1'
@@ -1277,9 +1282,10 @@ def verify_sources():
 
 def graph(manifest):
     found={}
-    for folder in ['upstream','Affine']:
-        for p in sorted((ROOT/folder).rglob('*.lean')):
-            n='.'.join(p.relative_to(ROOT/folder).with_suffix('').parts)
+    for folder in ['OAI','Affine','Assembly']:
+        files = [ROOT/'ArithmeticAssembly.lean'] if folder == 'Assembly' else sorted((ROOT/folder).rglob('*.lean'))
+        for p in files:
+            n='.'.join(p.relative_to(ROOT/'Affine' if folder == 'Affine' else ROOT).with_suffix('').parts)
             rel=p.relative_to(ROOT).as_posix()
             need(n not in found and n not in BANNED_MODULES and rel in manifest,rel)
             s=p.read_text()
@@ -1290,7 +1296,11 @@ def graph(manifest):
                 need(not re.search(r'\b(?:Conjecture|NoCounterexample|ArithmeticPlane\.NoApproxData)\.holds\b',code),rel)
                 audit=re.findall(r'(?m)^#print axioms (\S+)\s*$',code)
                 if folder=='Affine': need(audit,'No audits '+rel)
-            imported=list(dict.fromkeys(IMPS.findall(s)))
+            raw_imports=IMPS.findall(s)
+            for m in raw_imports:
+                need(m.startswith(('OAI.', 'Affine.', 'Lean.', 'Mathlib.')) or m in ('Lean', 'ArithmeticAssembly'),
+                     'Invalid root import '+m+' in '+rel)
+            imported=list(dict.fromkeys(m[7:] if m.startswith('Affine.') else m for m in raw_imports))
             found[n]=dict(name=n,path=rel,source=manifest[rel],imports=imported,audit=audit)
     names=[a for item in found.values() for a in item['audit']]
     need(len(names)==len(set(names)) and CLOSED<=set(found['Finish']['audit']),'Audit plan mismatch')
@@ -1322,6 +1332,17 @@ def parse(n,text,expected):
     return [dict(module=n,declaration=k,status=('MISSING' if k not in names else
         'REJECTED' if set(names[k])-OK else 'PASS'),axioms=names.get(k,[])) for k in expected]
 
+def check_main_trace_plan(project, route):
+    """Reject missing, repeated or conditional main targets before compiling the proof."""
+    for name, text, binder in [('TraceProject', project, 'let mut keys := ['),
+                               ('TraceRoute', route, 'let keys := [')]:
+        body = text.partition(binder)[2]
+        literal, close, rest = body.partition(']')
+        keys = re.findall(r'"([^"]+)"', literal)
+        need(close and len(keys) == len(GOALS) and set(keys) == GOALS
+             and rest.lstrip().startswith('if seen.contains '),
+             name+' must request all '+str(len(GOALS))+' main targets unconditionally')
+
 def test(plan):
     sample="'a' depends on axioms: [propext,\n Classical.choice, Quot.sound]\n'b' does not depend on any axioms\n'c' depends on axioms: [sorryAx]\n"
     need([r['status'] for r in parse('X',sample,['a','b','c','d'])]==['PASS','PASS','REJECTED','MISSING'],'Axiom self-test')
@@ -1329,16 +1350,17 @@ def test(plan):
     need(FORBIDDEN.search(lean_code('theorem bad : False := by sorry')),'Placeholder parser')
     need(REVIEWED <= set(plan),'Missing reviewed module')
     names={x for d in plan.values() for x in d['audit']}
-    anchors={n for n in IMPS.findall((ROOT/'tools/TraceRoute.lean').read_text()) if not n.startswith('Lean.')}
+    anchors={n[7:] if n.startswith('Affine.') else n for n in IMPS.findall((ROOT/'tools/TraceRoute.lean').read_text()) if not n.startswith('Lean.')}
     need(len(anchors)==46 and anchors <= set(plan) and 'Finish' in anchors,'Unexpected route import')
     need(len(GOALS)==89 and len(REVIEWED)==49,'Unexpected trace configuration')
     declared={line.split('  ',1)[1] for line in (ROOT/'SHA256SUMS').read_text().splitlines()}
-    lean_files={p for p in declared if p.startswith(('Affine/','upstream/')) and p.endswith('.lean')}
+    lean_files={p for p in declared if (p.startswith(('Affine/','OAI/')) or p=='ArithmeticAssembly.lean') and p.endswith('.lean')}
     need(lean_files=={d['path'] for d in plan.values()},'Plan differs from source manifest')
     mathlib={m for d in plan.values() for m in d['imports'] if m.startswith('Mathlib.')}
     missing=mathlib-set((ROOT/'tools/mathlib-modules.txt').read_text().split())
     need(not missing,'Missing Mathlib downloads '+str(sorted(missing)))
     trace=(ROOT/'tools/TraceProject.lean').read_text()
+    check_main_trace_plan(trace, (ROOT/'tools/TraceRoute.lean').read_text())
     roots=re.findall(r'`([\w.]+)',trace.split('let roots := [',1)[1].split(']',1)[0])
     need(set(roots)==set(ROOTS)|set(SHEET_PATHS) and len(roots)==len(set(roots)),
          'Wrong project trace roots')
@@ -1428,7 +1450,7 @@ def compile_one(opts,e,item,tries=0):
     n=item['name']
     folder=item['path'].split('/')[0]
     library=opts.cache/'lib'
-    obj=library/(n.replace('.','/')+'.olean')
+    obj=library/(module_name(n).replace('.','/')+'.olean')
     obj.parent.mkdir(parents=True,exist_ok=True)
     rec=opts.cache/'records'/(n+'.json')
     lp=rec.with_suffix('.log')
@@ -1445,10 +1467,10 @@ def compile_one(opts,e,item,tries=0):
         except (ValueError,KeyError,OSError): pass
     rec.unlink(missing_ok=True)
     cmd=['lean','-j'+str(opts.threads if not tries else 1)]
-    if folder=='upstream': cmd.append('-DautoImplicit=false')
+    if folder!='Affine': cmd.append('-DautoImplicit=false')
     if tries: cmd.append('-DElab.async=false')
     if opts.memory: cmd.append(f'-M{opts.memory}')
-    cmd+=['--root='+folder,'-o',str(obj),item['path']]
+    cmd+=['--root=.','-o',str(obj),item['path']]
     start=time.monotonic()
     try:
         p=subprocess.run(cmd,cwd=ROOT,env=e,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,
@@ -1668,6 +1690,10 @@ def main():
     opts.tools=opts.tools.resolve()
     plan=graph(verify_sources())
     test(plan)
+    branch_sources=mathdb_check.preflight()
+    need(branch_sources == {'Submission'} | {module_name(n) for n in imports_of(plan, 'AuxEnd')},
+         'MathDB dependency set differs from the proof plan')
+    log('MathDB layout passed for Submission.lean and 1903 supporting modules')
     if opts.self_test:
         log('Source integrity, dependency graph and negative tests passed')
         return 0
@@ -1697,9 +1723,9 @@ def main():
         if opts.recheck and stats['module_run_status']=='PASS':
             checked=[]
             for n in reversed(selected):
-                proc=subprocess.run(['leanchecker','-v',n],env=e,cwd=ROOT,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+                proc=subprocess.run(['leanchecker','-v',module_name(n)],env=e,cwd=ROOT,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
                 data['replay/'+n+'.log']=proc.stdout
-                if proc.returncode!=0 or ('replaying '+n+'\n').encode() not in proc.stdout:
+                if proc.returncode!=0 or ('replaying '+module_name(n)+'\n').encode() not in proc.stdout:
                     log('Replay failure '+n)
                     stats.update(module_run_status='FAIL',finite_arithmetic_checked=False,sharp_count_checked=False,terminal_count_checked=False)
                     break
@@ -1767,9 +1793,9 @@ def main():
         okay=True
         for n in reversed(selected):
             if n.startswith('OAI.') and n not in REVIEWED:continue
-            proc=subprocess.run(['leanchecker','-v',n],env=e,cwd=ROOT,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+            proc=subprocess.run(['leanchecker','-v',module_name(n)],env=e,cwd=ROOT,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
             data['replay/'+n+'.log']=proc.stdout
-            if proc.returncode!=0 or ('replaying '+n+'\n').encode() not in proc.stdout:
+            if proc.returncode!=0 or ('replaying '+module_name(n)+'\n').encode() not in proc.stdout:
                 log('Replay failure '+n)
                 okay=False
                 break
@@ -1794,6 +1820,19 @@ def main():
                          aux_exclusions_checked=False,aux_estimate_checked=False,
                          schanuel_formalization_complete=False)
             log('Additional checks failed. See the replay and trace logs.')
+        data['summary.json']=asjson(stats)
+    if opts.target=='full':
+        stats.update(mathdb_local_check=False, mathdb_official_check='NOT_RUN')
+        if stats['final_theorem_proved']:
+            log('Checking Submission.lean locally against the frozen MathDB statement body')
+            try:
+                stats['mathdb_local_axioms']=mathdb_check.local_check(e,data,parse)
+                stats['mathdb_local_check']=True
+                log('LOCAL MATHDB TARGET: PASS. Official MathDB verification is separate.')
+            except (OSError, ValueError, subprocess.SubprocessError) as exc:
+                data['mathdb/error.txt']=(str(exc)+'\n').encode()
+                stats.update(module_run_status='FAIL', additional_checks='FAIL')
+                log('Local MathDB target check failed. '+str(exc))
         data['summary.json']=asjson(stats)
     if opts.target=='full' and opts.keep_going:
         compare_statements(selected,rows,e,data)

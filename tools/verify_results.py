@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """Check the ZIP, bind the logs to their source and independently parse Lean's axiom output.
 This verifies the evidence format. Rebuild to recheck the mathematics."""
+def module_name(n):
+    # Short local names in the evidence tables correspond to Affine.* on disk.
+    return n if n.startswith('OAI.') or n == 'ArithmeticAssembly' else 'Affine.' + n
+
 import argparse, csv, hashlib, io, json, re, zipfile
 from pathlib import Path
 REVIEWED={
@@ -1287,6 +1291,8 @@ def explain_failure(z,summary,plan,rows,records):
             lines.append(f"  {a['status']}  {a['declaration']}"+detail)
         if len(bad)>12:
             lines.append(f"  {len(bad)-12} other reports in axiom_audit.csv")
+    if 'mathdb/error.txt' in z.namelist():
+        lines.append('Local MathDB target check failed. '+z.read('mathdb/error.txt').decode('utf-8','replace')[:2200])
     if not failed:
         if summary.get('project_trace_passed') is False:
             lines.append('Project trace failed. See project_trace.txt.')
@@ -1308,6 +1314,27 @@ def check_comparison(raw,lines,roots,module_count):
         expect(0<m<=module_count and n>=m,'Invalid project counts')
         report=f"From {row['root']} inspected {n} project declarations in {m} modules. Selected paths found."
         expect(lines.count(report)==1,'Comparison disagrees with trace for '+row['root'])
+
+def verify_mathdb_local(z,s,src):
+    expect(s.get('mathdb_local_check') is True and s.get('mathdb_official_check')=='NOT_RUN',
+           'Wrong local MathDB check status')
+    target=z.read('mathdb/target.lean.txt')
+    expect(sha(target)==src['tools/mathdb-target.lean.txt']==
+           'dbdd6705b1f6ea3dbc12c02115d2747f117e48f0b8899933dce0c9e9f36ea1ba','MathDB target snapshot')
+    expect(z.read('mathdb/local-target.lean.txt')==target.replace(b'import MathDBUtil\n',
+           b'import OAI.NumberTheory.Transcendence.Schanuel.Statement\n'), 'Local statement body changed')
+    expect(sha(z.read('mathdb/Submission.lean'))==src['Submission.lean'],'Submission source changed')
+    for label in ['target','submission','audit']:
+        raw=z.read('mathdb/'+label+'.log')
+        expect(not re.search(rb'(?m)^.*?:\d+:\d+: error(?:\(|:)',raw),'Lean failure in '+label)
+    audit=z.read('mathdb/audit.log').decode('utf-8','replace')
+    hits=re.findall(r"^'Submission\.solution'\s+(?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)",audit,re.M)
+    expect(len(hits)==1,'Missing or repeated Submission.solution audit')
+    used=[a.strip() for a in hits[0].split(',') if a.strip()]
+    expect(used==s['mathdb_local_axioms'] and set(used)<=set(s['axiom_policy']),'Submission.solution axiom mismatch')
+    for n in ['Submission','OAI.NumberTheory.Transcendence.Tensor.Diagonal.BoundCore']:
+        expect(('replaying '+n+'\n').encode() in z.read('mathdb/replay-'+n+'.log'),'MathDB replay '+n)
+
 
 def verify(file,source=None,target=None,require_replay=False,require_fresh=False):
     with zipfile.ZipFile(file) as z:
@@ -1391,7 +1418,7 @@ def verify(file,source=None,target=None,require_replay=False,require_fresh=False
             if s['replay_requested']:
                 expect(len(s['arithmetic_replays'])==len(rows) and set(s['arithmetic_replays'])==set(rows),'Finite replay list')
                 for n in rows:
-                    expect(('replaying '+n+'\n').encode() in z.read('replay/'+n+'.log'),'Finite replay '+n)
+                    expect(('replaying '+module_name(n)+'\n').encode() in z.read('replay/'+n+'.log'),'Finite replay '+n)
         closed=s['target']=='full'
         expect(closed==s['schanuel_formalization_complete']==s['differential_statement_proved']==s['final_theorem_proved']
             and s['independent_manuscript_complete'] is False,'Inconsistent status')
@@ -1410,9 +1437,10 @@ def verify(file,source=None,target=None,require_replay=False,require_fresh=False
             expect(all(s[k] is False for k in ['receiving_mean_checked','conditional_transfer_checked',
                 'packet_sequence_checked','fine_sheet_bound_checked']), 'Short target overclaims sheet coverage')
         if closed:
+            verify_mathdb_local(z,s,src)
             expect(REVIEWED <= set(rows) and TRACKED <= set(seen),'Arithmetic evidence missing')
             expect('Schanuel.Affine.arithmetic_budget' in seen,'No unconditional budget audit')
-            expected_sources={n for n in src if n.startswith(('Affine/','upstream/')) and n.endswith('.lean')}
+            expected_sources={n for n in src if (n.startswith(('Affine/','OAI/')) or n=='ArithmeticAssembly.lean') and n.endswith('.lean')}
             expect(len(plan)==len(expected_sources) and {d['path'] for d in plan.values()}==expected_sources,
                    'Full source manifest coverage')
             expect(len(plan)==1964 and len(records)==967 and
@@ -1468,7 +1496,7 @@ def verify(file,source=None,target=None,require_replay=False,require_fresh=False
             expected={n for n in plan if not n.startswith('OAI.') or n in REVIEWED}
             expect(set(s['replayed_modules'])==expected,'Replay module set')
             for n in expected:
-                expect(('replaying '+n+'\n').encode() in z.read('replay/'+n+'.log'),'Replay '+n)
+                expect(('replaying '+module_name(n)+'\n').encode() in z.read('replay/'+n+'.log'),'Replay '+n)
             trace=z.read('dependency_trace.txt')
             expect(sha(z.read('TraceRoute.lean'))==src['tools/TraceRoute.lean'],'Trace utility')
             for name in GOALS:
@@ -1480,6 +1508,7 @@ def verify(file,source=None,target=None,require_replay=False,require_fresh=False
         print('Verified {} modules and {} axiom reports for {}'.format(len(rows),len(records),s['target']))
         print('INTEGRATED THEOREM: '+('PROVED' if closed else 'NOT ESTABLISHED BY THIS RUN'))
         if closed:
+            print('LOCAL MATHDB TARGET: PASS (official MathDB verification is separate)')
             print('AUXILIARY STATEMENT AND DIFFERENTIAL: CHECKED WITH EXCLUSIONS')
             print('FLAT STATEMENT AND DIFFERENTIAL: CHECKED WITH EXCLUSIONS')
             print('TERMINAL STATEMENT AND DIFFERENTIAL: CHECKED WITH EXCLUSIONS')

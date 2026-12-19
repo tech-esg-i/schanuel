@@ -1,6 +1,6 @@
 module
-public import CutObstruction
-public import MovingEnd
+public import Affine.CutObstruction
+public import Affine.MovingEnd
 public import ArithmeticAssembly
 
 /-! # A single finite test
